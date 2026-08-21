@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+coverage/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Vercel project links
+.vercel/
+
+# Tooling and operating-system files
+*.tsbuildinfo
+*.log
+.DS_Store
