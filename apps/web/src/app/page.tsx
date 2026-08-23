@@ -1,5 +1,6 @@
 import { ChallengeSections } from "@/components/challenge-sections";
 import { Hero } from "@/components/hero";
+import { Partners } from "@/components/partners";
 import { PrizesJudging } from "@/components/prizes-judging";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <ChallengeSections />
       <PrizesJudging />
+      <Partners />
     </main>
   );
 }
