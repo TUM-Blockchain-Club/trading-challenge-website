@@ -1,3 +1,8 @@
+export const clubLinks = {
+  website: "https://www.tum-blockchain.com/",
+  imprint: "https://www.tum-blockchain.com/imprint",
+} as const;
+
 export const navigation = [
   { label: "Format", href: "#format" },
   { label: "Scoring", href: "#scoring" },
