@@ -5,6 +5,6 @@ export function SiteHeader() {
   return <header className="absolute inset-x-0 top-0 z-40 px-4 pt-4 sm:px-7 sm:pt-6"><nav aria-label="Primary navigation" className="mx-auto flex max-w-[88rem] items-center justify-between rounded-2xl border border-white/12 bg-black/30 px-4 py-3 backdrop-blur-xl sm:px-5">
     <a href="#top" className="flex items-center gap-3 rounded-sm" aria-label="TUM Blockchain Club Trading Challenge home"><Image src="/brand/tbc-mark-white.png" alt="" width={34} height={34} className="size-8 object-contain" priority /><span className="border-l border-white/15 pl-3 text-sm font-medium tracking-[-.02em]">Trading Challenge</span></a>
     <div className="hidden items-center gap-7 md:flex">{navigation.map((item) => <a key={item.href} href={item.href} className="text-sm text-white/58 transition-colors hover:text-white">{item.label}</a>)}</div>
-    <a href="#register" className="rounded-full border border-white/15 bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-red-400 focus-visible:outline-red-400 sm:text-sm">Get updates</a>
+    <a href="#register" className="rounded-full border border-white/15 bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-red-400 focus-visible:outline-red-400 sm:text-sm">Launch status</a>
   </nav></header>;
 }
