@@ -1,0 +1,14 @@
+# TBC brand assets
+
+These organization-level TUM Blockchain Club marks were copied from
+[`TUM-Blockchain-Club/hackathon-website`](https://github.com/TUM-Blockchain-Club/hackathon-website)
+at commit `60c3c16fb48ef0e4f711693d9f2b44aed0211708`.
+
+| Local file | Upstream path | SHA-256 |
+| --- | --- | --- |
+| `tbc-wordmark.svg` | `assets/logos/tbc-wordmark.svg` | `277d81ab85c5c90f553a59a594c7043e6bc3b96e952140c7e1f49a94924f80ce` |
+| `tbc-mark-white.png` | `assets/c26-assets/logos/tbc-logo.png` | `9598858e92148ee06b119c50875736cab122ef50da74cc0528f69caec7a28313` |
+| `tbc-mark-gradient.png` | `assets/logos/tbc-logo-header.png` | `a9a40940f4bb5ba562f75da2a4c128332ae5f40cb1d3905bca39d9ca10489692` |
+
+These files are general club marks. Hackathon, conference, year-specific, and
+`mark-plus` assets were intentionally not copied.
