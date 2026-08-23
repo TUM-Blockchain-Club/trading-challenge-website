@@ -53,5 +53,5 @@ export function Auralis({ className, colors = ["#ef4444", "#7c3aed", "#b91c1c"],
     return () => { observer.disconnect(); window.cancelAnimationFrame(frame); gl.deleteBuffer(buffer); gl.deleteShader(vertex); gl.deleteShader(fragment); gl.deleteProgram(program); };
   }, [colors, grain, speed]);
 
-  return <div ref={containerRef} className={cn("bg-[radial-gradient(circle_at_70%_45%,rgba(124,58,237,.2),transparent_28%),radial-gradient(circle_at_35%_35%,rgba(185,28,28,.18),transparent_36%),#010103]", className)} aria-hidden="true"><canvas ref={canvasRef} className={cn("absolute inset-0 size-full transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} /></div>;
+  return <div ref={containerRef} className={cn("auralis-fallback", className)} aria-hidden="true"><canvas ref={canvasRef} className={cn("absolute inset-0 size-full transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} /></div>;
 }

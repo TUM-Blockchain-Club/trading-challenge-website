@@ -65,6 +65,13 @@ summary {
   border-color: var(--line);
 }
 
+.auralis-fallback {
+  background-color: var(--void);
+  background-image:
+    radial-gradient(circle at 70% 45%, rgb(124 58 237 / 0.2), transparent 28%),
+    radial-gradient(circle at 35% 35%, rgb(185 28 28 / 0.18), transparent 36%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
