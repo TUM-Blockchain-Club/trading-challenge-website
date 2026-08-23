@@ -3,7 +3,7 @@ import { scoring, timeline, tracks } from "@/lib/content";
 
 export function ChallengeSections() {
   return <>
-    <SectionShell id="format" eyebrow="The challenge" title="A market test with a second scoreboard." intro="One starting point. Two views of performance. A final conversation about the decisions behind the curve.">
+    <SectionShell id="format" eyebrow="The challenge" title="A market test with a second scoreboard.">
       <div className="grid border-y border-white/12 lg:grid-cols-[.75fr_1.25fr]">
         <div className="border-b border-white/12 py-8 lg:border-b-0 lg:border-r lg:pr-10">
           <p className="font-mono text-[.65rem] uppercase tracking-[.18em] text-white/35">Why it exists</p>

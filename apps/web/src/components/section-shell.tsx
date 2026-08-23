@@ -31,7 +31,7 @@ export function SectionShell({
         <header className="mb-10 grid gap-5 border-t border-white/12 pt-5 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)]">
           <div>
             {eyebrow && (
-              <p className="mb-5 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-red-400">
+              <p className="mb-5 font-mono text-[0.76rem] uppercase tracking-[0.2em] text-red-400">
                 {eyebrow}
               </p>
             )}
