@@ -34,6 +34,11 @@ standard workflows change.
 │   └── README.md             # Context index and known content conflicts
 ├── apps/
 │   └── web/                  # Next.js landing website deployed to Vercel
+│       ├── public/brand/     # Approved TBC marks and provenance
+│       └── src/
+│           ├── app/          # Route, metadata, fonts, and global design tokens
+│           ├── components/   # Landing sections and interactive visuals
+│           └── lib/          # Content model and shared utilities
 ├── packages/                 # Future shared packages (empty until needed)
 ├── package.json              # Root workspace commands
 ├── pnpm-workspace.yaml       # pnpm monorepo membership
@@ -116,6 +121,23 @@ change.
 - Hosting: Vercel. Configure the Vercel project root directory as `apps/web`.
 - Shared code belongs in `packages/` only after a second consumer makes the
   boundary useful. Avoid premature package extraction.
+
+## Current landing-page implementation
+
+- `apps/web/src/app/page.tsx` composes the single-page experience.
+- `apps/web/src/lib/content.ts` is the central place for navigation, track
+  concepts, scoring, timeline, and FAQ copy.
+- `apps/web/src/components/hero.tsx` establishes the visual direction and
+  contains the main calls to action.
+- `apps/web/src/components/ui/auralis.tsx` is the isolated WebGL client
+  boundary. `apps/web/src/app/globals.css` provides its static fallback.
+- `apps/web/src/components/strategy-chart.tsx` contains deterministic demo data
+  and the interactive SVG strategy trace.
+- `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
+  `final-sections.tsx` contain the remaining page sections.
+- Registration, dates, eligibility, platform, prize amounts, judge identities,
+  and partner identities remain deliberately marked TBA. Replace these only
+  when the user confirms a source of truth.
 
 ## Commands
 
