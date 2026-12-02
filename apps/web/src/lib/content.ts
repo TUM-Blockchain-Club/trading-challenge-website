@@ -12,74 +12,31 @@ export const navigation = [
 
 export const heroFacts = [
   { label: "Capital", value: "Simulated" },
-  { label: "Rankings", value: "PnL + risk" },
-  { label: "Finale", value: "Live stage" },
+  { label: "Rankings", value: "Return + Sharpe" },
+  { label: "Finale", value: "April 3 · Munich" },
 ] as const;
 
-export const tracks = [
-  {
-    code: "CRY",
-    title: "Crypto markets",
-    description:
-      "Build a thesis, execute it with simulated capital, and show how your process holds up when the market moves.",
-    status: "Scope TBA",
-  },
-  {
-    code: "SYS",
-    title: "Systematic strategies",
-    description:
-      "Translate a repeatable idea into disciplined decisions. The final format and supported tooling are still being finalized.",
-    status: "Format TBA",
-  },
-  {
-    code: "MUL",
-    title: "Multi-asset",
-    description:
-      "Explore how ideas transfer across markets while keeping position sizing, risk, and reasoning visible.",
-    status: "Markets TBA",
-  },
+export const participants = [
+  { code: "01", title: "Student traders", description: "Test a market view over three weeks. Keep a record of what you bought, when you changed course, and why." },
+  { code: "02", title: "Quant societies", description: "Compare how different ideas perform under the same conditions, then discuss the risks behind the returns." },
+  { code: "03", title: "University communities", description: "Finance clubs and professors can bring the challenge to their students and follow the rankings together." },
 ] as const;
 
 export const scoring = [
-  {
-    metric: "PnL",
-    title: "Absolute performance",
-    description: "How effectively did the strategy grow its simulated starting capital?",
-  },
-  {
-    metric: "Risk",
-    title: "Risk-adjusted return",
-    description: "How much return did the strategy earn for the volatility it accepted?",
-  },
-  {
-    metric: "Thesis",
-    title: "Strategy reasoning",
-    description: "Finalists explain what they traded, why it worked, and what they learned.",
-  },
+  { metric: "Return", title: "Highest absolute return", description: "This ranking follows the percentage growth of each simulated portfolio over the trading period." },
+  { metric: "Sharpe", title: "Best Sharpe ratio", description: "This ranking compares excess return with the variability of returns. A steadier portfolio can finish ahead of one with a larger gain." },
 ] as const;
 
 export const timeline = [
-  { phase: "Register", detail: "Build your profile and choose a challenge route.", state: "Date TBA" },
-  { phase: "Compete", detail: "Trade with equal simulated capital during the online round.", state: "Duration TBA" },
-  { phase: "Qualify", detail: "Top performers across both rankings advance.", state: "Criteria TBA" },
-  { phase: "Defend", detail: "Present your strategy and reasoning live at the finale.", state: "Conference stage" },
+  { phase: "Register", detail: "Entry rules and the registration link will appear here before trading begins.", state: "Opening TBA" },
+  { phase: "Trade online", detail: "Build your portfolio with virtual capital on the club’s planned trading platform.", state: "March 1–21, 2027" },
+  { phase: "Review", detail: "Organizers review the rankings and contact finalists before the Munich event.", state: "After March 21" },
+  { phase: "Meet in Munich", detail: "Winners explain their strategies. The programme also plans for workshops, company stands and awards.", state: "April 3, 2027" },
 ] as const;
 
 export const faqs = [
-  {
-    question: "Is this real-money trading?",
-    answer: "No. The challenge uses simulated capital so participants can compete on a comparable starting point without putting personal funds at risk.",
-  },
-  {
-    question: "Who can participate?",
-    answer: "Final eligibility, geography, and team-size rules are still being confirmed. Join the interest list to receive the published rules first.",
-  },
-  {
-    question: "Which markets and platform will be used?",
-    answer: "The final market scope and platform provider are not confirmed yet. The competition format will be published before registration opens.",
-  },
-  {
-    question: "How are winners selected?",
-    answer: "The current concept combines absolute performance, risk-adjusted performance, and a live strategy explanation. Exact formulas and judging criteria remain TBA.",
-  },
+  { question: "Do I need to deposit money?", answer: "Trading uses virtual capital. Everyone starts from the same amount." },
+  { question: "Who is the challenge for?", answer: "We aim to reach students and trading communities worldwide. The rulebook will set out eligibility and entry requirements before registration opens." },
+  { question: "Which markets can I trade?", answer: "TUM Blockchain Club is developing the platform. The final asset list and market data provider are still to be confirmed." },
+  { question: "Where is the finale?", answer: "The finale takes place in Munich on April 3, 2027. The planned venue is the TUM Audimax and foyer, with booking still pending." },
 ] as const;

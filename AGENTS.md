@@ -47,28 +47,12 @@ standard workflows change.
 
 ## Product context
 
-The repository will host the landing website for the TUM Blockchain Club
-Trading Challenge. The materials consistently describe simulated trading,
-performance-based and risk-adjusted evaluation, and a finale at the TUM
-Blockchain Conference.
+The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/p/40e486d1154d8035b151fe41dfe30729). Its [November 30 weekly decisions](https://app.notion.com/p/428486d1154d81da8d26fbf8c17b76d0) supersede the dates in the main page and older proposals.
 
-The following details are not yet a single confirmed source of truth:
-
-- Duration: source materials say two months or three months.
-- Market scope: sources describe crypto-only, crypto plus stocks, or three
-  tracks covering crypto, on-chain/DeFi, and equities/multi-asset.
-- Dates: one banner contains 2025 placeholders; 2026 materials cite a September
-  1 start and conference dates around October 29-31.
-- Partners: Optiver and Bitvavo appear in partner-specific drafts. Do not imply
-  a confirmed partnership without explicit approval.
-- Platform: Roostoo is named in the Bitvavo proposal, while the broader vision
-  intentionally leaves the provider unnamed.
-- Eligibility and geography: drafts vary between university-wide,
-  Europe-wide, worldwide, and open-to-everyone language.
-
-Keep public copy neutral on these points until the user resolves them. When a
-decision is made, update this section and `context-files/README.md` in the same
-change.
+- Online trading runs March 1–21, 2027. The Munich finale is April 3. The Audimax and foyer booking is pending.
+- Two rankings use virtual capital: highest absolute return and best Sharpe ratio. The club plans its own platform. Final markets, data provider and eligibility rules remain open.
+- Worldwide outreach targets roughly 600 traders and 200 finale guests. These are targets. The proposed €6,000 prize pool and travel grants depend on sponsorship.
+- The Challenge has no legacy sponsors. Historical partner credits refer to the 2025 TUM Blockchain Conference; see the [club’s sponsor announcements](https://app.notion.com/p/258486d1154d803fa625f8ae860bb4e8). Package prices and benefits in the draft deck are illustrative.
 
 ## Current website direction
 
@@ -135,9 +119,7 @@ change.
   and the interactive SVG strategy trace.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
-- Registration, dates, eligibility, platform, prize amounts, judge identities,
-  and partner identities remain deliberately marked TBA. Replace these only
-  when the user confirms a source of truth.
+- Use the 2027 product context above for current event details.
 
 ## Commands
 

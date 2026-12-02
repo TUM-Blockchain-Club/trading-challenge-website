@@ -40,21 +40,15 @@ conflicts with the narrower sponsor drafts and remains subject to confirmation.
 - The organizer is the TUM Blockchain Club.
 - Trading uses simulated capital rather than participant funds.
 - Evaluation includes both absolute performance and a risk-adjusted measure.
-- A conference-stage finale gives shortlisted participants a chance to explain
+- An in-person finale gives shortlisted participants a chance to explain
   their strategy and reasoning.
 - The experience should support learning as well as competition.
 
-## Open content decisions
+## 2027 planning sources
 
-Before publishing detailed landing-page claims, confirm:
+The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/p/40e486d1154d8035b151fe41dfe30729). Its [November 30 weekly decisions](https://app.notion.com/p/428486d1154d81da8d26fbf8c17b76d0) supersede the dates in the main page and older proposals.
 
-1. Final duration and start/end dates.
-2. Final tracks and supported asset classes.
-3. Eligibility, geography, and team-size rules.
-4. Confirmed trading platform/provider.
-5. Confirmed sponsors, naming rights, logos, and prize amounts.
-6. Registration URL, opening date, and participant call to action.
-7. Final scoring definitions, minimum-activity rules, and judging criteria.
-
-Record confirmed answers in the root `AGENTS.md` and update this index so future
-tasks do not have to reconcile the same conflicts again.
+- Online trading runs March 1–21, 2027. The Munich finale is April 3. The Audimax and foyer booking is pending.
+- Two rankings use virtual capital: highest absolute return and best Sharpe ratio. The club plans its own platform. Final markets, data provider and eligibility rules remain open.
+- Worldwide outreach targets roughly 600 traders and 200 finale guests. These are targets. The proposed €6,000 prize pool and travel grants depend on sponsorship.
+- The Challenge has no legacy sponsors. Historical partner credits refer to the 2025 TUM Blockchain Conference; see the [club’s sponsor announcements](https://app.notion.com/p/258486d1154d803fa625f8ae860bb4e8). Package prices and benefits in the draft deck are illustrative.

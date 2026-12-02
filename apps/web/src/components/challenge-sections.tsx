@@ -1,5 +1,5 @@
 import { SectionShell } from "@/components/section-shell";
-import { scoring, timeline, tracks } from "@/lib/content";
+import { scoring, timeline, participants } from "@/lib/content";
 
 export function ChallengeSections() {
   return <>
@@ -16,17 +16,17 @@ export function ChallengeSections() {
       </div>
     </SectionShell>
 
-    <SectionShell eyebrow="Challenge routes" title="Different edges. One discipline." intro="The source materials outline several possible market routes. Their final scope is still under review, so these cards show the intended direction—not confirmed categories.">
+    <SectionShell eyebrow="Who we want to reach" title="From the classroom to the trading floor." intro="We’re inviting university communities worldwide, with outreach through European quant societies, finance clubs and professors.">
       <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 lg:grid-cols-3">
-        {tracks.map((track) => <article key={track.code} className="group min-h-[25rem] bg-[#08070b] p-7 transition-colors hover:bg-[#100c13] lg:p-9">
-          <div className="flex items-center justify-between"><span className="font-mono text-xs tracking-[.15em] text-red-400">{track.code}</span><span className="rounded-full border border-white/12 px-3 py-1 font-mono text-[.58rem] uppercase tracking-[.12em] text-white/38">{track.status}</span></div>
+        {participants.map((track) => <article key={track.code} className="group min-h-[25rem] bg-[#08070b] p-7 transition-colors hover:bg-[#100c13] lg:p-9">
+          <div className="flex items-center justify-between"><span className="font-mono text-xs tracking-[.15em] text-red-400">{track.code}</span></div>
           <div className="mt-28"><div className="mb-6 h-px w-10 bg-gradient-to-r from-red-500 to-violet-500 transition-all group-hover:w-20" /><h3 className="text-3xl font-medium tracking-[-.045em]">{track.title}</h3><p className="mt-5 max-w-sm leading-7 text-white/50">{track.description}</p></div>
         </article>)}
       </div>
     </SectionShell>
 
-    <SectionShell id="scoring" eyebrow="Scoring" title="Return is a result. Risk is part of the story." intro="The challenge concept intentionally separates raw performance from risk-adjusted performance, then adds human judgment at the finale.">
-      <div className="grid border-t border-white/12 lg:grid-cols-3">
+    <SectionShell id="scoring" eyebrow="Scoring" title="Return is a result. Risk is part of the story." intro="The challenge concept intentionally separates raw performance from risk-adjusted performance, with a live presentation by winners at the finale.">
+      <div className="grid border-t border-white/12 lg:grid-cols-2">
         {scoring.map((item, index) => <article key={item.metric} className="border-b border-white/12 py-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
           <div className="flex items-center justify-between"><span className="font-mono text-[.65rem] uppercase tracking-[.18em] text-white/35">Metric 0{index + 1}</span><span className="font-mono text-sm text-red-400">{item.metric}</span></div>
           <h3 className="mt-20 text-2xl font-medium tracking-[-.04em]">{item.title}</h3><p className="mt-4 max-w-sm leading-7 text-white/52">{item.description}</p>

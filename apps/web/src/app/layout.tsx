@@ -14,16 +14,16 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "TBC Trading Challenge", template: "%s · TBC Trading Challenge" },
+  title: { default: "TBC Trading Challenge 2027", template: "%s · TBC Trading Challenge 2027" },
   description:
     "Compete with simulated capital, measure performance and risk, and defend your trading strategy live.",
-  applicationName: "TBC Trading Challenge",
+  applicationName: "TBC Trading Challenge 2027",
   keywords: ["trading challenge", "TUM Blockchain Club", "student trading", "simulated trading"],
-  openGraph: { title: "TBC Trading Challenge", description: "Read the market. Defend your edge.", type: "website" },
-  twitter: { card: "summary", title: "TBC Trading Challenge", description: "Read the market. Defend your edge." },
+  openGraph: { title: "TBC Trading Challenge 2027", description: "Read the market. Defend your edge.", type: "website" },
+  twitter: { card: "summary", title: "TBC Trading Challenge 2027", description: "Read the market. Defend your edge." },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
