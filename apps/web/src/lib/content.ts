@@ -13,7 +13,7 @@ export const navigation = [
 export const heroFacts = [
   { label: "Capital", value: "Simulated" },
   { label: "Rankings", value: "Return + Sharpe" },
-  { label: "Finale", value: "April 3 · Munich" },
+  { label: "Finale", value: "April 30 · TUM Audimax" },
 ] as const;
 
 export const participants = [
@@ -31,12 +31,12 @@ export const timeline = [
   { phase: "Register", detail: "Entry rules and the registration link will appear here before trading begins.", state: "Opening TBA" },
   { phase: "Trade online", detail: "Build your portfolio with virtual capital on the club’s planned trading platform.", state: "March 1–21, 2027" },
   { phase: "Review", detail: "Organizers review the rankings and contact finalists before the Munich event.", state: "After March 21" },
-  { phase: "Meet in Munich", detail: "Winners explain their strategies. The programme also plans for workshops, company stands and awards.", state: "April 3, 2027" },
+  { phase: "Meet in Munich", detail: "Winners explain their strategies. The programme also plans for workshops, company stands and awards.", state: "April 30, 2027" },
 ] as const;
 
 export const faqs = [
   { question: "Do I need to deposit money?", answer: "Trading uses virtual capital. Everyone starts from the same amount." },
   { question: "Who is the challenge for?", answer: "We aim to reach students and trading communities worldwide. The rulebook will set out eligibility and entry requirements before registration opens." },
   { question: "Which markets can I trade?", answer: "TUM Blockchain Club is developing the platform. The final asset list and market data provider are still to be confirmed." },
-  { question: "Where is the finale?", answer: "The finale takes place in Munich on April 3, 2027. The planned venue is the TUM Audimax and foyer, with booking still pending." },
+  { question: "Where is the finale?", answer: "The finale takes place at the TUM Audimax in Munich on April 30, 2027." },
 ] as const;

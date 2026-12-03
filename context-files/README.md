@@ -48,7 +48,7 @@ conflicts with the narrower sponsor drafts and remains subject to confirmation.
 
 The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/p/40e486d1154d8035b151fe41dfe30729). Its [November 30 weekly decisions](https://app.notion.com/p/428486d1154d81da8d26fbf8c17b76d0) supersede the dates in the main page and older proposals.
 
-- Online trading runs March 1–21, 2027. The Munich finale is April 3. The Audimax and foyer booking is pending.
+- Online trading runs March 1–21, 2027. The organizer updated the finale to April 30, 2027 at the TUM Audimax in Munich. This supersedes the finale in the November 30 notes.
 - Two rankings use virtual capital: highest absolute return and best Sharpe ratio. The club plans its own platform. Final markets, data provider and eligibility rules remain open.
 - Worldwide outreach targets roughly 600 traders and 200 finale guests. These are targets. The proposed €6,000 prize pool and travel grants depend on sponsorship.
 - The Challenge has no legacy sponsors. Historical partner credits refer to the 2025 TUM Blockchain Conference; see the [club’s sponsor announcements](https://app.notion.com/p/258486d1154d803fa625f8ae860bb4e8). Package prices and benefits in the draft deck are illustrative.
