@@ -112,12 +112,12 @@ summary {
   mask-image: radial-gradient(ellipse 42% 76% at center, black 10%, transparent 98%);
 }
 
-.club-emblem {
+.club-wordmark {
   position: relative;
-  height: 100%;
-  aspect-ratio: 1;
+  width: min(85%, 21rem);
+  aspect-ratio: 509 / 176;
   background: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
-  mask: url("/brand/tbc-mark-white.png") center / contain no-repeat;
+  mask: url("/brand/tbc-wordmark.svg") center / contain no-repeat;
 }
 
 .trading-band {
