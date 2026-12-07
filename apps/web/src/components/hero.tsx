@@ -15,11 +15,6 @@ export function Hero() {
       <TradingCountdown />
       <div className="grid items-center gap-8 py-10 md:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)] lg:gap-12 lg:py-12">
         <div>
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}
-            className="mb-6 flex w-fit max-w-full flex-col items-end gap-1">
-            <span className="text-3xl font-medium leading-none tracking-tight text-red-300 sm:text-4xl">Trading Challenge</span>
-            <span className="text-sm italic text-white/75">(by TUM Blockchain Club)</span>
-          </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .08, duration: .65 }} className="max-w-[58rem] text-balance text-[clamp(3.4rem,5.4vw,5.75rem)] font-medium leading-[.84] tracking-[-.07em]">Read the market. <span className="text-signal block">Defend your edge.</span></motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .18, duration: .55 }} className="mt-7 max-w-xl text-pretty text-base leading-7 text-white/62 sm:text-lg">Trade with virtual capital from March 1–21, 2027. Finalists present their strategies on April 30 at the TUM Audimax in Munich.</motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .26, duration: .5 }} className="mt-8 flex flex-wrap gap-3"><a href="#register" className="rounded-full bg-red-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_35px_rgba(239,68,68,.28)] transition hover:bg-red-400">See launch status <span aria-hidden="true">↗</span></a><a href="#format" className="rounded-full border border-white/18 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">See the format</a></motion.div>
