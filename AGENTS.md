@@ -51,7 +51,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 
 - Online trading runs March 1–21, 2027. The organizer updated the finale to April 30, 2027 at the TUM Audimax in Munich. This supersedes the finale in the November 30 notes.
 - Two rankings use virtual capital: highest absolute return and best Sharpe ratio. The club plans its own platform. Final markets, data provider and eligibility rules remain open.
-- Worldwide outreach targets roughly 600 traders and 200 finale guests. These are targets. The proposed €6,000 prize pool and travel grants depend on sponsorship.
+- Public scale figures are 600 registrations, 400 activated trading accounts and 200 finale attendees. Describe them as figures used to organize the event. Outreach focuses on European university finance clubs and trading societies. The club is seeking €6,000 for prizes across both rankings. Individual payouts and programme details await confirmation.
 - The Challenge has no legacy sponsors. Historical partner credits refer to the 2025 TUM Blockchain Conference; see the [club’s sponsor announcements](https://app.notion.com/p/258486d1154d803fa625f8ae860bb4e8). Package prices and benefits in the draft deck are illustrative.
 
 ## Current website direction

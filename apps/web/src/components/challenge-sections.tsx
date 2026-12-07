@@ -16,7 +16,7 @@ export function ChallengeSections() {
       </div>
     </SectionShell>
 
-    <SectionShell eyebrow="Who we want to reach" title="From the classroom to the trading floor." intro="We’re inviting university communities worldwide, with outreach through European quant societies, finance clubs and professors.">
+    <SectionShell eyebrow="University outreach" title="From the classroom to the trading floor." intro="The club is using three figures to organize the 2027 challenge: 600 registrations, 400 activated trading accounts and 200 attendees at the Munich finale. Outreach will focus on university finance clubs and trading societies across Europe.">
       <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 lg:grid-cols-3">
         {participants.map((track) => <article key={track.code} className="group min-h-[25rem] bg-[#08070b] p-7 transition-colors hover:bg-[#100c13] lg:p-9">
           <div className="flex items-center justify-between"><span className="font-mono text-xs tracking-[.15em] text-red-400">{track.code}</span></div>
@@ -25,7 +25,7 @@ export function ChallengeSections() {
       </div>
     </SectionShell>
 
-    <SectionShell id="scoring" eyebrow="Scoring" title="Return is a result. Risk is part of the story." intro="The challenge concept intentionally separates raw performance from risk-adjusted performance, with a live presentation by winners at the finale.">
+    <SectionShell id="scoring" eyebrow="Scoring" title="Return is a result. Risk is part of the story." intro="One leaderboard ranks portfolios by percentage return. The other ranks them by Sharpe ratio, a measure of return relative to risk.">
       <div className="grid border-t border-white/12 lg:grid-cols-2">
         {scoring.map((item, index) => <article key={item.metric} className="border-b border-white/12 py-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
           <div className="flex items-center justify-between"><span className="font-mono text-[.65rem] uppercase tracking-[.18em] text-white/35">Metric 0{index + 1}</span><span className="font-mono text-sm text-red-400">{item.metric}</span></div>
