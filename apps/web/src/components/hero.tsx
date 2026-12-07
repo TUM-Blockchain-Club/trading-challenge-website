@@ -16,7 +16,7 @@ export function Hero() {
             <p className="wordmark-lettering whitespace-nowrap text-[clamp(1.25rem,8.5cqw,4.75rem)] font-bold uppercase leading-none tracking-tight">
               Trading Challenge
             </p>
-            <p className="wordmark-lettering mt-2 self-end text-sm font-medium italic">By TUM Blockchain Club</p>
+            <p className="wordmark-lettering mt-2 self-end text-lg font-medium italic sm:text-2xl">By TUM Blockchain Club</p>
           </div>
         </div>
       </div>
