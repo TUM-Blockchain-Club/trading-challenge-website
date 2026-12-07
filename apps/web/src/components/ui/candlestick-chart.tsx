@@ -22,8 +22,8 @@ const sessions: OHLCDataPoint[] = closes.map((close, i) => {
 });
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
-const width = 416;
-const plotWidth = width;
+const width = 480;
+const plotWidth = 416;
 const slotWidth = plotWidth / sessions.length;
 const bandWidth = slotWidth * 0.58;
 const bottom = 158;
@@ -50,10 +50,10 @@ export function CandlestickChart() {
             <span className="font-mono text-sm text-violet-200">{change >= 0 ? "+" : ""}{change.toFixed(2)}%</span>
           </p>
         </div>
-        <span className="mt-1 font-mono text-sm uppercase tracking-wider text-white/65">{day}</span>
+        <span className="mt-1 font-mono text-sm uppercase tracking-wider text-white/65">{day} · 1D</span>
       </figcaption>
       <div className="relative my-3">
-        <svg viewBox={`0 0 ${width} 168`} className="block w-full font-mono" aria-hidden="true">
+        <svg viewBox={`0 0 ${width} 188`} className="block w-full font-mono" aria-hidden="true">
           <defs>
             <linearGradient id={id + "-up"} x1="0" x2="0" y1="0" y2="1">
               <stop stopColor="#e9ddff" /><stop offset="1" stopColor="#a782ed" />
@@ -80,6 +80,19 @@ export function CandlestickChart() {
           })}
           <line x1={x(selected)} x2={plotWidth + 4} y1={y(point.close)} y2={y(point.close)} stroke="#deccff" strokeDasharray="3 4" />
         </svg>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-sm">
+          {ticks.filter(price => Math.abs(y(price) - y(point.close)) > 28).map(price => (
+            <span key={price} className="absolute right-0 -translate-y-1/2 text-white/65" style={{ top: y(price) / 188 * 100 + "%" }}>{price}</span>
+          ))}
+          <span className="absolute right-0 -translate-y-1/2 rounded bg-violet-200 px-1 text-stone-900" style={{ top: y(point.close) / 188 * 100 + "%" }}>
+            {point.close.toFixed(2)}
+          </span>
+          {[0, 7, 14, last].map(index => (
+            <span key={index} className={`absolute bottom-0 whitespace-nowrap text-white/65 ${index ? "-translate-x-1/2" : ""}`} style={{ left: x(index) / width * 100 + "%" }}>
+              {dateFormat.format(sessions[index].date)}
+            </span>
+          ))}
+        </div>
         <input type="range" min={0} max={last} value={selected}
           aria-label="Inspect simulated daily candle"
           aria-valuetext={day + ", " + fields.map(key => key + " " + point[key].toFixed(2)).join(", ")}
@@ -93,6 +106,12 @@ export function CandlestickChart() {
           style={{ width: (plotWidth / width) * 100 + "%" }} />
         <span className="pointer-events-none absolute inset-0 hidden rounded border border-violet-300 [:focus-visible+&]:block" />
       </div>
+      <dl className="grid grid-cols-4 border-t border-white/12 pt-3 font-mono">
+        {fields.map(key => <div key={key}>
+          <dt className="text-sm uppercase tracking-widest text-white/55">{key}</dt>
+          <dd className="mt-1 text-sm tabular-nums text-white/85">{point[key].toFixed(2)}</dd>
+        </div>)}
+      </dl>
     </figure>
   );
 }

@@ -2,11 +2,17 @@ import { SectionShell } from "@/components/section-shell";
 
 export function PrizesJudging() {
   return (
-    <SectionShell id="prizes" title="Prize funding">
-      <p className="flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-3xl border border-white/12 bg-gradient-to-br from-violet-950/45 to-black p-7 sm:p-10">
-        <strong className="text-6xl font-medium tracking-tight">€6,000</strong>
-        <span className="text-lg text-white/75">in sponsorship sought for prizes across both rankings.</span>
-      </p>
+    <SectionShell id="prizes" eyebrow="Prizes" title="Prizes for both rankings.">
+      <div className="grid gap-8 rounded-3xl border border-white/12 bg-gradient-to-br from-violet-950/45 to-black p-8 sm:p-12 md:grid-cols-2">
+        <div>
+          <p className="font-mono text-sm text-red-300">Sponsor funding sought</p>
+          <p className="mt-4 text-6xl font-medium tracking-tight">€6,000</p>
+        </div>
+        <div>
+          <h3 className="mb-4 text-xl">Prize funding</h3>
+          <p className="mt-4 max-w-md text-white/65">Funding will support prizes across both leaderboards. Individual awards depend on sponsorship.</p>
+        </div>
+      </div>
     </SectionShell>
   );
 }

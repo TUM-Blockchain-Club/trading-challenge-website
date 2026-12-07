@@ -1,21 +1,13 @@
 import Image from "next/image";
-import { clubLinks } from "@/lib/content";
+import { SectionShell } from "@/components/section-shell";
+import { clubLinks, faqs, navigation } from "@/lib/content";
 
 export function FinalSections() {
   return <>
-    <section id="register" className="mx-auto w-full max-w-[90rem] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
-      <div className="rounded-3xl bg-red-700 p-7 sm:p-12">
-        <h2 className="text-4xl font-medium tracking-tight sm:text-5xl">Registration</h2>
-        <p className="mt-4 max-w-xl text-lg">The opening date, entry rules and eligible markets will be announced here.</p>
-      </div>
-    </section>
-    <footer className="border-t border-white/12">
-      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-6 px-5 py-8 sm:px-8 lg:px-12">
-        <a href={clubLinks.website} aria-label="TUM Blockchain Club website">
-          <Image src="/brand/tbc-wordmark.svg" alt="TUM Blockchain Club" width={220} height={55} className="h-auto w-48" />
-        </a>
-        <a href={clubLinks.imprint} className="text-white/70 hover:text-white">Imprint</a>
-      </div>
-    </footer>
+    <SectionShell id="faq" eyebrow="FAQ" title="Before the opening bell.">
+      <div className="ml-auto max-w-4xl border-t border-white/12">{faqs.map((item, index) => <details key={item.question} className="group border-b border-white/12 py-1"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-6 text-left text-lg font-medium tracking-[-.025em] marker:content-none sm:text-xl"><span><span className="mr-5 font-mono text-sm text-red-400">0{index + 1}</span>{item.question}</span><span className="text-2xl font-light text-white/35 transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p className="max-w-2xl pb-7 pl-10 leading-7 text-white/50">{item.answer}</p></details>)}</div>
+    </SectionShell>
+    <section id="register" className="mx-auto w-full max-w-[90rem] scroll-mt-20 px-5 pb-20 pt-8 sm:px-8 sm:pb-28 lg:px-12"><div className="relative overflow-hidden rounded-[2rem] border border-red-400/20 bg-red-500 p-7 text-white sm:p-12 lg:p-16"><div className="data-grid absolute inset-0 opacity-15" aria-hidden="true" /><div className="absolute -right-16 -top-32 size-96 rounded-full bg-violet-600/35 blur-3xl" aria-hidden="true" /><div className="relative grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end"><div><p className="font-mono text-sm uppercase tracking-[.2em] text-white/70">Registration status</p><h2 className="mt-5 max-w-4xl text-balance text-5xl font-medium leading-[.92] tracking-[-.06em] sm:text-6xl lg:text-8xl">Registration is coming.</h2><p className="mt-6 max-w-xl text-base leading-7 text-white/78">Online trading runs March 1–21, 2027. Check back here for the entry rules and registration link.</p></div><span className="w-fit rounded-full border border-white/30 bg-black/15 px-6 py-3 text-sm font-semibold backdrop-blur">Opening date TBA</span></div></div></section>
+    <footer className="border-t border-white/12 bg-[#08070b]"><div className="mx-auto grid w-full max-w-[90rem] gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_auto] lg:px-12"><div><a href={clubLinks.website} target="_blank" rel="noreferrer" className="block w-fit rounded-sm" aria-label="Open the TUM Blockchain Club website"><Image src="/brand/tbc-wordmark.svg" alt="TUM Blockchain Club" width={220} height={55} className="h-auto w-48" /></a><p className="mt-5 max-w-md text-sm leading-6 text-white/40">A simulated trading challenge built around performance, risk, and the reasoning behind both.</p></div><div className="flex flex-wrap gap-x-7 gap-y-3 lg:justify-end">{navigation.map((item) => <a key={item.href} href={item.href} className="text-sm text-white/50 transition hover:text-white">{item.label}</a>)}<a href={clubLinks.imprint} target="_blank" rel="noreferrer" className="text-sm text-white/50 transition hover:text-white">Imprint</a></div><div className="border-t border-white/10 pt-5 font-mono text-sm uppercase tracking-[.13em] text-white/60 lg:col-span-2 lg:flex lg:justify-between"><p>© {new Date().getFullYear()} TUM Blockchain Club</p><p className="mt-2 lg:mt-0">Trading Challenge details subject to confirmation</p></div></div></footer>
   </>;
 }
