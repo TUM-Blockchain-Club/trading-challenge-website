@@ -23,7 +23,7 @@ export function Hero() {
           <CandlestickChart />
         </motion.div>
       </div>
-      <div className="grid border-t border-white/14 sm:grid-cols-3">{heroFacts.map((fact) => <div key={fact.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-white/10 py-3 sm:block sm:border-b-0 sm:border-r sm:px-5 sm:py-4 sm:first:pl-0 sm:last:border-r-0"><p className="font-mono text-sm uppercase tracking-[.12em] text-white/65">{fact.label}</p><p className="mt-0 text-sm text-white/82 sm:mt-2">{fact.value}</p></div>)}</div>
+      <div className="grid border-t border-white/14 sm:grid-cols-3">{heroFacts.map((fact) => <div key={fact.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-white/10 py-3 sm:block sm:border-b-0 sm:border-r sm:px-5 sm:py-4 sm:first:pl-0 sm:last:border-r-0"><p className="font-mono text-sm font-medium uppercase tracking-[.12em] text-white/80">{fact.label}</p><p className="mt-0 text-base font-semibold leading-snug text-white/95 sm:mt-2 sm:text-lg">{fact.value}</p></div>)}</div>
     </div>
   </section>;
 }
