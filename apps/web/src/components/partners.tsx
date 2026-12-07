@@ -23,7 +23,7 @@ export function Partners() {
         </li>
       ))}
     </ul>
-    <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-white/12 pt-6 sm:flex-row sm:items-center"><div><p className="font-mono text-sm uppercase tracking-[.16em] text-white/60">Organized by</p><a href={clubLinks.website} target="_blank" rel="noreferrer" className="mt-4 block w-fit rounded-sm" aria-label="Open the TUM Blockchain Club website"><Image src="/brand/tbc-wordmark.svg" alt="TUM Blockchain Club" width={210} height={50} className="h-auto w-48 sm:w-52" /></a></div>
+    <div className="mt-10 flex flex-col items-start justify-between gap-6 pt-6 sm:flex-row sm:items-center"><div><p className="font-mono text-sm uppercase tracking-[.16em] text-white/60">Organized by</p><a href={clubLinks.website} target="_blank" rel="noreferrer" className="mt-4 block w-fit rounded-sm" aria-label="Open the TUM Blockchain Club website"><Image src="/brand/tbc-wordmark.svg" alt="TUM Blockchain Club" width={210} height={50} className="h-auto w-48 sm:w-52" /></a></div>
       <a href="mailto:relations@tum-blockchain.com?subject=Trading%20Challenge%202027%20partnership%20inquiry"
         className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-red-300">
         Partner with us

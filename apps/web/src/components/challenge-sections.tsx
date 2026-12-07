@@ -27,7 +27,7 @@ const audienceIcons = {
 export function ChallengeSections() {
   return <>
     <SectionShell id="format" eyebrow="The challenge" title="A market test with a second scoreboard.">
-      <div className="grid border-y border-white/12 lg:grid-cols-[.75fr_1.25fr]">
+      <div className="grid lg:grid-cols-[.75fr_1.25fr]">
         <div className="border-b border-white/12 py-8 lg:border-b-0 lg:border-r lg:pr-10">
           <p className="font-mono text-sm uppercase tracking-[.12em] text-white/65">Why it exists</p>
           <p className="mt-8 max-w-md text-2xl leading-tight tracking-[-.035em] text-white/88 sm:text-3xl">Markets reward outcomes. Good traders also understand the path that produced them.</p>
@@ -52,8 +52,8 @@ export function ChallengeSections() {
     </SectionShell>
 
     <SectionShell id="scoring" eyebrow="Scoring" title="Return is a result. Risk is part of the story." intro="One leaderboard ranks portfolios by percentage return. The other ranks them by Sharpe ratio, a measure of return relative to risk.">
-      <div className="grid border-t border-white/12 lg:grid-cols-2">
-        {scoring.map((item, index) => <article key={item.metric} className="border-b border-white/12 py-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
+      <div className="grid lg:grid-cols-2">
+        {scoring.map((item, index) => <article key={item.metric} className="border-b border-white/12 py-8 last:border-b-0 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
           <div className="flex items-center justify-between"><span className="font-mono text-sm uppercase tracking-[.12em] text-white/65">Metric 0{index + 1}</span><span className="font-mono text-sm text-red-400">{item.metric}</span></div>
           <h3 className="mt-20 text-2xl font-medium tracking-[-.04em]">{item.title}</h3><p className="mt-4 max-w-sm leading-7 text-white/52">{item.description}</p>
         </article>)}
@@ -62,7 +62,7 @@ export function ChallengeSections() {
     </SectionShell>
 
     <SectionShell eyebrow="How it works" title="From first position to final defense.">
-      <ol className="border-y border-white/12">
+      <ol>
         {timeline.map((item, index) => <li key={item.phase} className="grid gap-5 border-b border-white/10 py-6 last:border-b-0 sm:grid-cols-[4rem_10rem_1fr_auto] sm:items-center">
           <span className="font-mono text-sm text-white/60">0{index + 1}</span><h3 className="text-xl font-medium tracking-[-.03em]">{item.phase}</h3><p className="text-sm leading-6 text-white/48">{item.detail}</p>{"date" in item ? (
             <time dateTime={item.date} aria-label={item.state} className="finale-date">
