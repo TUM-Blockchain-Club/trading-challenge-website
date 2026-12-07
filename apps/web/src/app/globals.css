@@ -72,6 +72,17 @@ summary {
     radial-gradient(circle at 35% 35%, rgb(185 28 28 / 0.18), transparent 36%);
 }
 
+.challenge-background {
+  --violet-glow: color-mix(in srgb, var(--violet) 23%, transparent);
+  --crimson-glow: color-mix(in srgb, var(--crimson) 21%, transparent);
+  background-image:
+    radial-gradient(ellipse 75% 34rem at 100% 5%, var(--violet-glow), transparent),
+    radial-gradient(ellipse 62% 40rem at 0% 26%, var(--crimson-glow), transparent),
+    radial-gradient(ellipse 80% 46rem at 100% 48%, var(--violet-glow), transparent),
+    radial-gradient(ellipse 65% 38rem at 0% 69%, var(--crimson-glow), transparent),
+    radial-gradient(ellipse 72% 38rem at 95% 88%, var(--violet-glow), transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

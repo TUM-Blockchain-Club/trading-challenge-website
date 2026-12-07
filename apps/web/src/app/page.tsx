@@ -8,10 +8,12 @@ export default function Home() {
   return (
     <main id="main-content" className="overflow-hidden bg-[#010103] text-[#f7f4ef]">
       <Hero />
-      <ChallengeSections />
-      <PrizesJudging />
-      <Partners />
-      <FinalSections />
+      <div className="challenge-background">
+        <ChallengeSections />
+        <PrizesJudging />
+        <Partners />
+        <FinalSections />
+      </div>
     </main>
   );
 }
