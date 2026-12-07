@@ -26,3 +26,7 @@ The local PNGs are trimmed of transparent margins and resized for web use.
 | base.png | base_logo.png |
 | xrpl-commons.png | xrpl.png |
 | polkadot.png | Polkadot_Logo.png |
+
+## 2026 conference credits
+
+The names, tiers and logo mappings follow the [2026 conference roster](https://github.com/TUM-Blockchain-Club/c26-website/blob/3fb556d17e0b8d0ca896071afd648618e258700c/constants/sponsors26.ts). The files in `conference-2026/` come from `public/sponsors26/` at that commit, with matching filenames. PNGs are trimmed and resized on white, the background specified by the source.

@@ -52,7 +52,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - Online trading runs March 1–21, 2027. The organizer updated the finale to April 30, 2027 at the TUM Audimax in Munich. This supersedes the finale in the November 30 notes.
 - Two rankings use virtual capital: highest absolute return and best Sharpe ratio. The club plans its own platform. Final markets, data provider and eligibility rules remain open.
 - Public scale figures are 600 registrations, 400 activated trading accounts and 200 finale attendees. Describe them as figures used to organize the event. Outreach focuses on European university finance clubs and trading societies. The club is seeking €6,000 for prizes across both rankings. Individual payouts and programme details await confirmation.
-- The Challenge has no legacy sponsors. Historical partner credits refer to the 2025 TUM Blockchain Conference; see the [club’s sponsor announcements](https://app.notion.com/p/258486d1154d803fa625f8ae860bb4e8). Package prices and benefits in the draft deck are illustrative.
+- The Challenge has no legacy sponsors. Historical credits use the [2026 conference sponsor roster](https://github.com/TUM-Blockchain-Club/c26-website/blob/3fb556d17e0b8d0ca896071afd648618e258700c/constants/sponsors26.ts). The club reported 1,000+ registrations, 155 speakers, 80 talks and panels, and 19 sponsors in its [post-event recap](https://de.linkedin.com/company/tum-blockchain-club). Package prices and benefits in the draft deck are illustrative.
 
 ## Current website direction
 
@@ -79,7 +79,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The TUM Blockchain Club hackathon repository may be consulted for reusable
   layout patterns and official TBC brand assets, as explicitly authorized by
   the user.
-- The user approved the Ledger, Base, XRPL Commons, and Polkadot logos for the 2025 conference credits. Their sources are documented in `apps/web/public/brand/README.md`.
+- The 2026 conference section features selected Gold, Silver and Bronze conference sponsors. Their sources are documented in `apps/web/public/brand/README.md`.
 - For club branding, only copy organization-level TBC marks. Never use hackathon, conference,
   year-specific, or `mark-plus` wordmarks for this site.
 - Store approved brand files under `apps/web/public/brand/` and document their
