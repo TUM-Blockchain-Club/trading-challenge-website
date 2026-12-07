@@ -31,13 +31,13 @@ export function TradingCountdown() {
   return (
     <div className="trading-band">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[.16em] text-red-300">Online trading</p>
+        <p className="font-mono text-sm uppercase tracking-[.16em] text-red-300">Online trading</p>
         <p className="mt-1 text-sm text-white/70">March 1–21, 2027</p>
       </div>
       {remaining !== null && remaining > 0 && (
         <p className="flex items-center gap-3">
           <strong className="text-signal text-5xl font-medium leading-none tracking-[-.07em] tabular-nums">{remaining}</strong>
-          <span className="max-w-16 font-mono text-[.62rem] uppercase tracking-[.12em] text-white/65">{remaining === 1 ? "day" : "days"} to open</span>
+          <span className="max-w-20 text-sm text-white/65">{remaining === 1 ? "day" : "days"} to open</span>
         </p>
       )}
     </div>

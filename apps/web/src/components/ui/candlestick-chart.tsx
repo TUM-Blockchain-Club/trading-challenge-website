@@ -22,8 +22,8 @@ const sessions: OHLCDataPoint[] = closes.map((close, i) => {
 });
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
-const width = 480;
-const plotWidth = 416;
+const width = 416;
+const plotWidth = width;
 const slotWidth = plotWidth / sessions.length;
 const bandWidth = slotWidth * 0.58;
 const bottom = 158;
@@ -44,16 +44,16 @@ export function CandlestickChart() {
     <figure className="overflow-hidden rounded-2xl border border-white/15 bg-[#0c0911]/95 p-4 sm:p-5">
       <figcaption className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-[.62rem] uppercase tracking-[.15em] text-violet-300">Simulated index</p>
+          <p className="font-mono text-sm uppercase tracking-[.15em] text-violet-300">Simulated index</p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
             <strong className="text-4xl font-medium tracking-tight tabular-nums">{point.close.toFixed(2)}</strong>
-            <span className="font-mono text-xs text-violet-200">{change >= 0 ? "+" : ""}{change.toFixed(2)}%</span>
+            <span className="font-mono text-sm text-violet-200">{change >= 0 ? "+" : ""}{change.toFixed(2)}%</span>
           </p>
         </div>
-        <span className="mt-1 font-mono text-[.65rem] uppercase tracking-wider text-white/65">{day} · 1D</span>
+        <span className="mt-1 font-mono text-sm uppercase tracking-wider text-white/65">{day}</span>
       </figcaption>
       <div className="relative my-3">
-        <svg viewBox={`0 0 ${width} 188`} className="block w-full font-mono" aria-hidden="true">
+        <svg viewBox={`0 0 ${width} 168`} className="block w-full font-mono" aria-hidden="true">
           <defs>
             <linearGradient id={id + "-up"} x1="0" x2="0" y1="0" y2="1">
               <stop stopColor="#e9ddff" /><stop offset="1" stopColor="#a782ed" />
@@ -62,9 +62,6 @@ export function CandlestickChart() {
           {ticks.map(price => (
             <g key={price}>
               <line x2={plotWidth} y1={y(price)} y2={y(price)} stroke="white" opacity=".11" />
-              {Math.abs(y(price) - y(point.close)) > 17 && (
-                <text x={width - 4} y={y(price) + 4} textAnchor="end" fill="var(--muted)" fontSize="12">{price}</text>
-              )}
             </g>
           ))}
           <rect x={x(selected) - slotWidth / 2} width={slotWidth} y="12" height={bottom - 12} fill="#dccaff" opacity=".07" />
@@ -82,9 +79,6 @@ export function CandlestickChart() {
             );
           })}
           <line x1={x(selected)} x2={plotWidth + 4} y1={y(point.close)} y2={y(point.close)} stroke="#deccff" strokeDasharray="3 4" />
-          <rect x={plotWidth + 4} y={y(point.close) - 9} width="59" height="18" rx="3" fill="#e2d2fb" />
-          <text x={plotWidth + 34} y={y(point.close) + 4} textAnchor="middle" fill="#201329" fontSize="12">{point.close.toFixed(2)}</text>
-          {[0, 7, 14, last].map(index => <text key={index} x={x(index)} y="182" textAnchor={index === 0 ? "start" : "middle"} fill="#aaa1b4" fontSize="12">{dateFormat.format(sessions[index].date).toUpperCase()}</text>)}
         </svg>
         <input type="range" min={0} max={last} value={selected}
           aria-label="Inspect simulated daily candle"
@@ -99,12 +93,6 @@ export function CandlestickChart() {
           style={{ width: (plotWidth / width) * 100 + "%" }} />
         <span className="pointer-events-none absolute inset-0 hidden rounded border border-violet-300 [:focus-visible+&]:block" />
       </div>
-      <dl className="grid grid-cols-4 border-t border-white/12 pt-3 font-mono">
-        {fields.map(key => <div key={key}>
-          <dt className="text-[.6rem] uppercase tracking-widest text-white/55">{key}</dt>
-          <dd className="mt-1 text-xs tabular-nums text-white/85">{point[key].toFixed(2)}</dd>
-        </div>)}
-      </dl>
     </figure>
   );
 }

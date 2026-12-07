@@ -110,8 +110,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 ## Current landing-page implementation
 
 - `apps/web/src/app/page.tsx` composes the single-page experience.
-- `apps/web/src/lib/content.ts` is the central place for navigation, track
-  concepts, scoring, timeline, and FAQ copy.
+- `apps/web/src/lib/content.ts` is the central place for navigation and ranking definitions.
 - `apps/web/src/components/hero.tsx` establishes the visual direction and
   contains the main calls to action.
 - `apps/web/src/components/ui/auralis.tsx` is the isolated WebGL client
@@ -120,7 +119,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
 - The hero pairs a gradient-masked club mark and a fading grid with a day-count band above the interactive chart. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
-- Use the 2027 product context above for current event details.
+- Keep public copy minimal. The schedule, rankings, prize funding request, historical conference sponsors and registration status each have a single section. Use at least 14px for visible interface text.
 
 ## Commands
 

@@ -1,52 +1,31 @@
 import { SectionShell } from "@/components/section-shell";
-import { scoring, timeline, participants } from "@/lib/content";
+import { scoring } from "@/lib/content";
 
 export function ChallengeSections() {
   return <>
-    <SectionShell id="format" eyebrow="The challenge" title="A market test with a second scoreboard.">
-      <div className="grid border-y border-white/12 lg:grid-cols-[.75fr_1.25fr]">
-        <div className="border-b border-white/12 py-8 lg:border-b-0 lg:border-r lg:pr-10">
-          <p className="font-mono text-[.65rem] uppercase tracking-[.18em] text-white/35">Why it exists</p>
-          <p className="mt-8 max-w-md text-2xl leading-tight tracking-[-.035em] text-white/88 sm:text-3xl">Markets reward outcomes. Good traders also understand the path that produced them.</p>
-        </div>
-        <div className="grid sm:grid-cols-2">
-          <article className="border-b border-white/12 p-7 sm:border-b-0 sm:border-r lg:p-10"><span className="font-mono text-xs text-red-400">01 / EXECUTE</span><h3 className="mt-16 text-2xl font-medium tracking-[-.04em]">Trade the thesis</h3><p className="mt-4 leading-7 text-white/52">Every participant begins with simulated capital and competes in the same market environment.</p></article>
-          <article className="p-7 lg:p-10"><span className="font-mono text-xs text-violet-300">02 / EXPLAIN</span><h3 className="mt-16 text-2xl font-medium tracking-[-.04em]">Defend the process</h3><p className="mt-4 leading-7 text-white/52">Shortlisted traders move beyond the leaderboard to explain decisions, risk, and lessons live.</p></article>
-        </div>
-      </div>
-    </SectionShell>
-
-    <SectionShell eyebrow="University outreach" title="From the classroom to the trading floor." intro="The club is using three figures to organize the 2027 challenge: 600 registrations, 400 activated trading accounts and 200 attendees at the Munich finale. Outreach will focus on university finance clubs and trading societies across Europe.">
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 lg:grid-cols-3">
-        {participants.map((track) => <article key={track.code} className="group min-h-[25rem] bg-[#08070b] p-7 transition-colors hover:bg-[#100c13] lg:p-9">
-          <div className="flex items-center justify-between"><span className="font-mono text-xs tracking-[.15em] text-red-400">{track.code}</span></div>
-          <div className="mt-28"><div className="mb-6 h-px w-10 bg-gradient-to-r from-red-500 to-violet-500 transition-all group-hover:w-20" /><h3 className="text-3xl font-medium tracking-[-.045em]">{track.title}</h3><p className="mt-5 max-w-sm leading-7 text-white/50">{track.description}</p></div>
-        </article>)}
-      </div>
-    </SectionShell>
-
-    <SectionShell id="scoring" eyebrow="Scoring" title="Return is a result. Risk is part of the story." intro="One leaderboard ranks portfolios by percentage return. The other ranks them by Sharpe ratio, a measure of return relative to risk.">
-      <div className="grid border-t border-white/12 lg:grid-cols-2">
-        {scoring.map((item, index) => <article key={item.metric} className="border-b border-white/12 py-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
-          <div className="flex items-center justify-between"><span className="font-mono text-[.65rem] uppercase tracking-[.18em] text-white/35">Metric 0{index + 1}</span><span className="font-mono text-sm text-red-400">{item.metric}</span></div>
-          <h3 className="mt-20 text-2xl font-medium tracking-[-.04em]">{item.title}</h3><p className="mt-4 max-w-sm leading-7 text-white/52">{item.description}</p>
-        </article>)}
-      </div>
-      <p className="mt-5 font-mono text-[.62rem] uppercase tracking-[.13em] text-white/30">Exact formulas, weighting, and minimum-activity rules are TBA.</p>
-    </SectionShell>
-
-    <SectionShell eyebrow="How it works" title="From first position to final defense.">
-      <ol className="border-y border-white/12">
-        {timeline.map((item, index) => <li key={item.phase} className="grid gap-5 border-b border-white/10 py-6 last:border-b-0 sm:grid-cols-[4rem_10rem_1fr_auto] sm:items-center">
-          <span className="font-mono text-xs text-white/28">0{index + 1}</span><h3 className="text-xl font-medium tracking-[-.03em]">{item.phase}</h3><p className="text-sm leading-6 text-white/48">{item.detail}</p>{"date" in item ? (
-            <time dateTime={item.date} aria-label={item.state} className="finale-date">
-              <span>April</span><strong>30</strong><span>2027</span>
-            </time>
-          ) : (
-            <span className="w-fit rounded-full border border-white/12 px-3 py-1.5 font-mono text-[.58rem] uppercase tracking-[.12em] text-white/40">{item.state}</span>
-          )}
-        </li>)}
+    <SectionShell id="format" title="Event schedule">
+      <ol className="grid gap-8 sm:grid-cols-2">
+        <li>
+          <h3 className="mb-3 text-xl">Online trading</h3>
+          <p className="font-mono text-lg text-violet-200">March 1–21, 2027</p>
+        </li>
+        <li>
+          <h3 className="mb-3 text-xl">Finale at TUM Audimax, Munich</h3>
+          <time dateTime="2027-04-30" className="finale-date">
+            <span>April</span><strong>30</strong><span>2027</span>
+          </time>
+        </li>
       </ol>
+    </SectionShell>
+    <SectionShell id="scoring" title="Two rankings">
+      <div className="grid gap-6 sm:grid-cols-2">
+        {scoring.map((item) => (
+          <article key={item.title} className="border-l border-violet-300/50 pl-5">
+            <h3 className="text-2xl font-medium">{item.title}</h3>
+            <p className="mt-2 text-white/70">{item.description}</p>
+          </article>
+        ))}
+      </div>
     </SectionShell>
   </>;
 }
