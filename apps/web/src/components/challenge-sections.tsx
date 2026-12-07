@@ -38,7 +38,13 @@ export function ChallengeSections() {
     <SectionShell eyebrow="How it works" title="From first position to final defense.">
       <ol className="border-y border-white/12">
         {timeline.map((item, index) => <li key={item.phase} className="grid gap-5 border-b border-white/10 py-6 last:border-b-0 sm:grid-cols-[4rem_10rem_1fr_auto] sm:items-center">
-          <span className="font-mono text-xs text-white/28">0{index + 1}</span><h3 className="text-xl font-medium tracking-[-.03em]">{item.phase}</h3><p className="text-sm leading-6 text-white/48">{item.detail}</p><span className="w-fit rounded-full border border-white/12 px-3 py-1.5 font-mono text-[.58rem] uppercase tracking-[.12em] text-white/40">{item.state}</span>
+          <span className="font-mono text-xs text-white/28">0{index + 1}</span><h3 className="text-xl font-medium tracking-[-.03em]">{item.phase}</h3><p className="text-sm leading-6 text-white/48">{item.detail}</p>{"date" in item ? (
+            <time dateTime={item.date} aria-label={item.state} className="finale-date">
+              <span>April</span><strong>30</strong><span>2027</span>
+            </time>
+          ) : (
+            <span className="w-fit rounded-full border border-white/12 px-3 py-1.5 font-mono text-[.58rem] uppercase tracking-[.12em] text-white/40">{item.state}</span>
+          )}
         </li>)}
       </ol>
     </SectionShell>

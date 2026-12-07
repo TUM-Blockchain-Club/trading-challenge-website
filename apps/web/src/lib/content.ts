@@ -31,7 +31,7 @@ export const timeline = [
   { phase: "Register", detail: "Entry rules and the registration link will appear here before trading begins.", state: "Opening TBA" },
   { phase: "Trade online", detail: "Build your portfolio with virtual capital and follow both rankings.", state: "March 1–21, 2027" },
   { phase: "Review", detail: "Organizers review the rankings and contact finalists before the Munich event.", state: "After March 21" },
-  { phase: "Meet in Munich", detail: "Finalists present their strategies at the TUM Audimax and explain the decisions behind their results.", state: "April 30, 2027" },
+  { phase: "Meet in Munich", detail: "Finalists present their strategies at the TUM Audimax and explain the decisions behind their results.", state: "April 30, 2027", date: "2027-04-30" },
 ] as const;
 
 export const faqs = [

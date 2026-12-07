@@ -1,5 +1,6 @@
 import * as motion from "motion/react-client";
 import { heroFacts } from "@/lib/content";
+import { TradingCountdown } from "./trading-countdown";
 import { SiteHeader } from "./site-header";
 import { StrategyChart } from "./strategy-chart";
 import { Auralis } from "./ui/auralis";
@@ -14,7 +15,10 @@ export function Hero() {
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .18, duration: .55 }} className="mt-7 max-w-xl text-pretty text-base leading-7 text-white/62 sm:text-lg">Trade with virtual capital from March 1–21, 2027. On April 30, finalists will present their strategies at the TUM Audimax in Munich and explain which decisions shaped their results.</motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .26, duration: .5 }} className="mt-8 flex flex-wrap gap-3"><a href="#register" className="rounded-full bg-red-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_35px_rgba(239,68,68,.28)] transition hover:bg-red-400">See launch status <span aria-hidden="true">↗</span></a><a href="#format" className="rounded-full border border-white/18 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">See the format</a></motion.div>
         </div>
-        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .3, duration: .65 }}><StrategyChart /></motion.div>
+        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .3, duration: .65 }}><div className="club-emblem-field" aria-hidden="true"><span className="club-emblem" /></div>
+          <TradingCountdown />
+          <StrategyChart />
+        </motion.div>
       </div>
       <div className="grid border-t border-white/14 sm:grid-cols-3">{heroFacts.map((fact) => <div key={fact.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-white/10 py-3 sm:block sm:border-b-0 sm:border-r sm:px-5 sm:py-4 sm:first:pl-0 sm:last:border-r-0"><p className="font-mono text-[.6rem] uppercase tracking-[.18em] text-white/35">{fact.label}</p><p className="mt-0 text-sm text-white/82 sm:mt-2">{fact.value}</p></div>)}</div>
     </div>

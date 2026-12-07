@@ -120,6 +120,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
   and the interactive SVG strategy trace.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
+- The hero pairs a gradient-masked club mark and a fading grid with a day-count band above the interactive chart. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
 - Use the 2027 product context above for current event details.
 
 ## Commands

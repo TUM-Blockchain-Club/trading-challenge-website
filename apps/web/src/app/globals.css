@@ -93,3 +93,60 @@ summary {
     transition-duration: 0.01ms !important;
   }
 }
+
+.club-emblem-field {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(8rem, 17vh, 12rem);
+  isolation: isolate;
+}
+
+.club-emblem-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 42% 76% at center, black 10%, transparent 98%);
+}
+
+.club-emblem {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
+  mask: url("/brand/tbc-mark-white.png") center / contain no-repeat;
+}
+
+.trading-band {
+  display: flex;
+  min-height: 5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(100deg, transparent, rgb(124 58 237 / .09));
+}
+
+.finale-date {
+  display: inline-flex;
+  width: fit-content;
+  align-items: baseline;
+  gap: .65rem;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.finale-date strong {
+  margin-right: .25rem;
+  font: 500 clamp(3.75rem, 6vw, 6rem)/1 var(--font-space-grotesk), sans-serif;
+  letter-spacing: -.08em;
+  color: var(--warm-white);
+  text-shadow: 2px 3px var(--crimson), 4px 6px var(--violet);
+}
