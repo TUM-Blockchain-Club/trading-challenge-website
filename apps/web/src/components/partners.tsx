@@ -13,7 +13,7 @@ const conferenceSponsors = [
 
 export function Partners() {
   return <SectionShell eyebrow="Club partnerships" title="Sponsors of the 2026 TUM Blockchain Conference" intro="The club recorded 1,000+ registrations, 155 speakers, 80 talks and panels, and 19 sponsors across its three-day event in Munich, October 29–31.">
-    <h3 className="mb-5 text-xl font-medium">Selected conference sponsors</h3>
+    <h3 className="mb-5 text-xl font-medium">Some of past conference sponsors</h3>
     <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
       {conferenceSponsors.map((partner) => (
         <li key={partner.file} className="flex items-center justify-center rounded-2xl bg-white px-3 py-6">
