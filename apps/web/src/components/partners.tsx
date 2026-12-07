@@ -3,12 +3,12 @@ import { SectionShell } from "@/components/section-shell";
 import { clubLinks } from "@/lib/content";
 
 const conferenceSponsors = [
-  { name: "Cardano Foundation", file: "cardano.png", tier: "Gold" },
-  { name: "Crypto Finance Group", file: "crypto-finance.png", tier: "Gold" },
-  { name: "Staking Facilities", file: "staking-facilities.png", tier: "Silver" },
-  { name: "softstack", file: "softstack.svg", tier: "Bronze" },
-  { name: "Talos", file: "talos.png", tier: "Bronze" },
-  { name: "Tangany", file: "tangany.png", tier: "Bronze" },
+  { name: "Cardano Foundation", file: "cardano.png" },
+  { name: "Crypto Finance Group", file: "crypto-finance.png" },
+  { name: "Staking Facilities", file: "staking-facilities.png" },
+  { name: "softstack", file: "softstack.svg" },
+  { name: "Talos", file: "talos.png" },
+  { name: "Tangany", file: "tangany.png" },
 ] as const;
 
 export function Partners() {
@@ -16,11 +16,10 @@ export function Partners() {
     <h3 className="mb-5 text-xl font-medium">Selected conference sponsors</h3>
     <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
       {conferenceSponsors.map((partner) => (
-        <li key={partner.file} className="flex flex-col items-center gap-5 rounded-2xl bg-white px-3 py-6 text-center">
+        <li key={partner.file} className="flex items-center justify-center rounded-2xl bg-white px-3 py-6">
           <div className="relative h-12 w-full max-w-44">
             <Image src={`/brand/conference-2026/${partner.file}`} alt={partner.name} fill sizes="176px" className="object-contain" />
           </div>
-          <span className="font-mono text-sm uppercase tracking-widest text-stone-600">{partner.tier}</span>
         </li>
       ))}
     </ul>

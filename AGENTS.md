@@ -79,7 +79,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The TUM Blockchain Club hackathon repository may be consulted for reusable
   layout patterns and official TBC brand assets, as explicitly authorized by
   the user.
-- The 2026 conference section features selected Gold, Silver and Bronze conference sponsors. Their sources are documented in `apps/web/public/brand/README.md`.
+- The 2026 conference section shows selected sponsor logos together without tier labels. Their sources are documented in `apps/web/public/brand/README.md`.
 - For club branding, only copy organization-level TBC marks. Never use hackathon, conference,
   year-specific, or `mark-plus` wordmarks for this site.
 - Store approved brand files under `apps/web/public/brand/` and document their
