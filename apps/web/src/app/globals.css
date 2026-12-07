@@ -114,7 +114,7 @@ summary {
 
 .club-wordmark {
   position: relative;
-  width: min(90%, 26rem);
+  width: clamp(8.5rem, 14vw, 11rem);
   aspect-ratio: 509 / 176;
   background: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
   mask: url("/brand/tbc-wordmark.svg") center / contain no-repeat;

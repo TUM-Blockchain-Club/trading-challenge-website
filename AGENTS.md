@@ -118,7 +118,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive hero chart with 21 simulated daily candles. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
-- The hero centers the TUM Blockchain Club wordmark over a full-width day-count band. Below it, the headline and interactive chart sit side by side on tablet and desktop and stack on mobile. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
+- The hero centers the Trading Challenge title with a smaller lower-right organizer credit using the TUM Blockchain Club wordmark over a full-width day-count band. Below it, the headline and interactive chart sit side by side on tablet and desktop and stack on mobile. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
 - Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. The university outreach cards pair each audience description with its own icon. Use at least 14px for visible interface text.
 
 ## Commands
