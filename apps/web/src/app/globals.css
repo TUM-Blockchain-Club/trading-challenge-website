@@ -98,7 +98,7 @@ summary {
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(8rem, 17vh, 12rem);
+  padding-block: clamp(1rem, 2.5vh, 2rem);
   isolation: isolate;
 }
 
@@ -114,7 +114,7 @@ summary {
 
 .club-wordmark {
   position: relative;
-  width: min(85%, 21rem);
+  width: min(90%, 26rem);
   aspect-ratio: 509 / 176;
   background: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
   mask: url("/brand/tbc-wordmark.svg") center / contain no-repeat;
@@ -126,8 +126,7 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
-  padding: .8rem 1rem;
+  padding: .8rem clamp(.5rem, 3vw, 3rem);
   border-block: 1px solid var(--line);
   background: linear-gradient(100deg, transparent, rgb(124 58 237 / .09));
 }
