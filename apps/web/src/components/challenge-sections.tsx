@@ -39,7 +39,7 @@ export function ChallengeSections() {
       </div>
     </SectionShell>
 
-    <SectionShell eyebrow="University outreach" title="From the classroom to the trading floor." intro="The club is planning for 600 registrations, 400 activated trading accounts and 200 finale attendees. Outreach focuses on European university finance clubs and trading societies.">
+    <SectionShell eyebrow="University outreach" title="From the classroom to the trading floor." intro="We’re reaching out to university finance clubs and trading societies across Europe. Our goals are 600 registrations, 400 activated trading accounts and 200 attendees at the Munich finale.">
       <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 lg:grid-cols-3">
         {participants.map((track) => <article key={track.code} className="group min-h-[25rem] bg-[#08070b] p-7 transition-colors hover:bg-[#100c13] lg:p-9">
           <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.8"
