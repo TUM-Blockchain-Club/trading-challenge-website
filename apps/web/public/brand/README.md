@@ -12,3 +12,17 @@ at commit `60c3c16fb48ef0e4f711693d9f2b44aed0211708`.
 
 These files are general club marks. Hackathon, conference, year-specific, and
 `mark-plus` assets were intentionally not copied.
+
+## 2025 conference partner credits
+
+The four files in `conference-2025/` use the logo mappings from
+[the Hackathon website’s sponsor list](https://github.com/TUM-Blockchain-Club/hackathon-website/blob/3b21cad93201f02c97959c89f95ef5914c660c9f/src/content/sponsors.ts).
+The source files below are in `assets/c26-assets/sponsors/` at that commit.
+The local PNGs are trimmed of transparent margins and resized for web use.
+
+| Local file | Source file |
+| --- | --- |
+| ledger.png | ledger_logo.png |
+| base.png | base_logo.png |
+| xrpl-commons.png | xrpl.png |
+| polkadot.png | Polkadot_Logo.png |

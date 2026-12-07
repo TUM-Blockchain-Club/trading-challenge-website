@@ -79,7 +79,8 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The TUM Blockchain Club hackathon repository may be consulted for reusable
   layout patterns and official TBC brand assets, as explicitly authorized by
   the user.
-- Only copy organization-level TBC marks. Never use hackathon, conference,
+- The user approved the Ledger, Base, XRPL Commons, and Polkadot logos for the 2025 conference credits. Their sources are documented in `apps/web/public/brand/README.md`.
+- For club branding, only copy organization-level TBC marks. Never use hackathon, conference,
   year-specific, or `mark-plus` wordmarks for this site.
 - Store approved brand files under `apps/web/public/brand/` and document their
   upstream repository commit and source paths in that folder.
