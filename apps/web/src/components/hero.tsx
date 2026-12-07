@@ -2,7 +2,7 @@ import * as motion from "motion/react-client";
 import { heroFacts } from "@/lib/content";
 import { TradingCountdown } from "./trading-countdown";
 import { SiteHeader } from "./site-header";
-import { StrategyChart } from "./strategy-chart";
+import { CandlestickChart } from "./ui/candlestick-chart";
 import { Auralis } from "./ui/auralis";
 
 export function Hero() {
@@ -17,7 +17,7 @@ export function Hero() {
         </div>
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .3, duration: .65 }}><div className="club-emblem-field" aria-hidden="true"><span className="club-emblem" /></div>
           <TradingCountdown />
-          <StrategyChart />
+          <CandlestickChart />
         </motion.div>
       </div>
       <div className="grid border-t border-white/14 sm:grid-cols-3">{heroFacts.map((fact) => <div key={fact.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-white/10 py-3 sm:block sm:border-b-0 sm:border-r sm:px-5 sm:py-4 sm:first:pl-0 sm:last:border-r-0"><p className="font-mono text-[.6rem] uppercase tracking-[.18em] text-white/35">{fact.label}</p><p className="mt-0 text-sm text-white/82 sm:mt-2">{fact.value}</p></div>)}</div>

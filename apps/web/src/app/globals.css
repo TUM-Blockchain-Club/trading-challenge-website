@@ -150,3 +150,16 @@ summary {
   color: var(--warm-white);
   text-shadow: 2px 3px var(--crimson), 4px 6px var(--violet);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-candle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: candle-enter 420ms ease-out var(--delay) backwards;
+  }
+
+  @keyframes candle-enter {
+    from { opacity: 0; transform: scaleY(.35); }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+}

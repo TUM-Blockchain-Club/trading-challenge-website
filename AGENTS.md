@@ -61,7 +61,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
   the competition credibly and drive registration interest.
 - The hero is the design baseline for the whole site: near-black trading-screen
   surfaces, signal red and TBC violet light, warm-white type, restrained glass
-  panels, and a single animated strategy trace as the signature visual.
+  panels, and an animated daily candlestick chart as the signature visual.
 - Use Space Grotesk for display/body copy and IBM Plex Mono for market data,
   labels, and utility text. Keep the interface editorial and precise rather
   than resembling a generic crypto dashboard.
@@ -116,8 +116,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
   contains the main calls to action.
 - `apps/web/src/components/ui/auralis.tsx` is the isolated WebGL client
   boundary. `apps/web/src/app/globals.css` provides its static fallback.
-- `apps/web/src/components/strategy-chart.tsx` contains deterministic demo data
-  and the interactive SVG strategy trace.
+- `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive hero chart with 21 simulated daily candles. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
 - The hero pairs a gradient-masked club mark and a fading grid with a day-count band above the interactive chart. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
