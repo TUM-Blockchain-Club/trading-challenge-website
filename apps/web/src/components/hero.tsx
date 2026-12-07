@@ -13,8 +13,8 @@ export function Hero() {
         <div className="challenge-wordmark">
           <span className="club-emblem-divider" aria-hidden="true" />
           <div className="flex flex-col items-start">
-            <p className="wordmark-lettering text-[clamp(1.45rem,7vw,2.4rem)] font-bold uppercase leading-none tracking-tight">
-              Trading <span className="block">Challenge</span>
+            <p className="wordmark-lettering whitespace-nowrap text-[clamp(1.25rem,8.5cqw,4.75rem)] font-bold uppercase leading-none tracking-tight">
+              Trading Challenge
             </p>
             <p className="wordmark-lettering mt-2 self-end text-sm font-medium italic">By TUM Blockchain Club</p>
           </div>

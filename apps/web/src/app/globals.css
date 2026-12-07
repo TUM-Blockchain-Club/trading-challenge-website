@@ -95,6 +95,7 @@ summary {
 }
 
 .club-emblem-field {
+  container-type: inline-size;
   position: relative;
   display: grid;
   place-items: center;
@@ -116,10 +117,10 @@ summary {
   --wordmark-shine: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
   position: relative;
   display: grid;
-  grid-template-columns: 38% 1fr;
+  grid-template-columns: clamp(2.4rem, 14cqw, 9.875rem) auto;
   align-items: center;
-  gap: 4%;
-  width: min(100%, 26rem);
+  gap: clamp(.5rem, 2cqw, 1.5rem);
+  width: fit-content;
 }
 
 .club-emblem-divider {
