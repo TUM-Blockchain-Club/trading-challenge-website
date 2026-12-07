@@ -30,9 +30,15 @@ export function TradingCountdown() {
 
   return (
     <div className="trading-band">
-      <div>
-        <p className="font-mono text-sm uppercase tracking-[.16em] text-red-300">Online trading</p>
-        <p className="mt-1 text-sm text-white/70">March 1–21, 2027</p>
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-10">
+        <div>
+          <p className="font-mono text-sm uppercase tracking-[.16em] text-red-300">Online trading</p>
+          <p className="mt-1 text-sm text-white/70">March 1–21, 2027</p>
+        </div>
+        <div>
+          <p className="font-mono text-sm uppercase tracking-[.16em] text-red-300">Finale</p>
+          <time dateTime="2027-04-30" className="mt-1 block text-sm text-white/70">April 30, 2027</time>
+        </div>
       </div>
       {remaining !== null && remaining > 0 && (
         <p className="flex items-center gap-3">
