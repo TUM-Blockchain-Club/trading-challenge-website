@@ -10,13 +10,14 @@ export function Hero() {
     <Auralis className="absolute inset-0 -z-30" /><div className="data-grid absolute inset-0 -z-20 opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_82%)]" aria-hidden="true" /><div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(1,1,3,.88)_0%,rgba(1,1,3,.54)_48%,rgba(1,1,3,.2)_100%)]" aria-hidden="true" /><SiteHeader />
     <div className="mx-auto flex min-h-[56rem] w-full max-w-[90rem] flex-col justify-center px-5 pb-7 pt-24 sm:px-8 lg:min-h-screen lg:px-12 lg:pb-9">
       <div className="club-emblem-field">
-        <div className="relative flex w-fit max-w-full flex-col items-end gap-2">
-          <p className="text-[clamp(2rem,7vw,5rem)] font-medium leading-none tracking-[-.055em]">Trading Challenge</p>
-          <p className="flex items-center gap-1.5 text-sm italic text-white/75">
-            <span>(by</span>
-            <span className="club-wordmark" role="img" aria-label="TUM Blockchain Club" />
-            <span>)</span>
-          </p>
+        <div className="challenge-wordmark">
+          <span className="club-emblem-divider" aria-hidden="true" />
+          <div className="flex flex-col items-start">
+            <p className="wordmark-lettering text-[clamp(1.45rem,7vw,2.4rem)] font-bold uppercase leading-none tracking-tight">
+              Trading <span className="block">Challenge</span>
+            </p>
+            <p className="wordmark-lettering mt-2 self-end text-sm font-medium italic">By TUM Blockchain Club</p>
+          </div>
         </div>
       </div>
       <TradingCountdown />

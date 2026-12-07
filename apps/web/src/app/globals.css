@@ -112,12 +112,27 @@ summary {
   mask-image: radial-gradient(ellipse 42% 76% at center, black 10%, transparent 98%);
 }
 
-.club-wordmark {
+.challenge-wordmark {
+  --wordmark-shine: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
   position: relative;
-  width: clamp(8.5rem, 14vw, 11rem);
-  aspect-ratio: 509 / 176;
-  background: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
-  mask: url("/brand/tbc-wordmark.svg") center / contain no-repeat;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  align-items: center;
+  gap: 4%;
+  width: min(100%, 26rem);
+}
+
+.club-emblem-divider {
+  /* Show the emblem and divider from the original 509 × 176 wordmark. */
+  aspect-ratio: 194 / 176;
+  background: var(--wordmark-shine);
+  mask: url("/brand/tbc-wordmark.svg") left center / auto 100% no-repeat;
+}
+
+.wordmark-lettering {
+  background: var(--wordmark-shine);
+  background-clip: text;
+  color: transparent;
 }
 
 .trading-band {
