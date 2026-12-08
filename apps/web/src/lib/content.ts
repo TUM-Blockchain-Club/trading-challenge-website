@@ -13,7 +13,7 @@ export const navigation = [
 export const heroFacts = [
   { label: "Capital", value: "Simulated" },
   { label: "Rankings", value: "Return + Sharpe" },
-  { label: "Finale", value: "April 30 · TUM Audimax" },
+  { label: "Finale", value: "April 3 · TUM Audimax" },
 ] as const;
 
 export const participants = [
@@ -31,12 +31,12 @@ export const timeline = [
   { phase: "Register", detail: "Check the registration section for entry rules and the signup link.", state: "Opening TBA" },
   { phase: "Trade online", detail: "Build your portfolio with virtual capital and follow both rankings.", state: "March 1–21, 2027" },
   { phase: "Review", detail: "Organizers review the rankings and contact finalists before the Munich event.", state: "After March 21" },
-  { phase: "Meet in Munich", detail: "Finalists explain their trading decisions at the TUM Audimax.", state: "April 30, 2027", date: "2027-04-30" },
+  { phase: "Meet in Munich", detail: "Finalists explain their trading decisions at the TUM Audimax.", state: "April 3, 2027", date: "2027-04-03" },
 ] as const;
 
 export const faqs = [
   { question: "Do I need to deposit money?", answer: "Trading uses virtual capital. Everyone starts from the same amount." },
   { question: "Who is the challenge for?", answer: "Outreach focuses on university finance clubs and trading societies across Europe. The club hasn’t published the entry rules yet." },
   { question: "Which markets can I trade?", answer: "The club hasn’t announced which markets you can trade." },
-  { question: "Where is the finale?", answer: "The finale takes place at the TUM Audimax in Munich on April 30, 2027." },
+  { question: "Where is the finale?", answer: "The finale takes place at the TUM Audimax in Munich on April 3, 2027." },
 ] as const;

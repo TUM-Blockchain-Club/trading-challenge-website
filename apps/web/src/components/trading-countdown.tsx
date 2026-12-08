@@ -37,7 +37,7 @@ export function TradingCountdown() {
         </div>
         <div>
           <p className="font-mono text-sm uppercase tracking-[.16em] text-red-300">Finale</p>
-          <time dateTime="2027-04-30" className="mt-1 block text-sm text-white/70">April 30, 2027</time>
+          <time dateTime="2027-04-03" className="mt-1 block text-sm text-white/70">April 3, 2027</time>
         </div>
       </div>
       {remaining !== null && remaining > 0 && (
