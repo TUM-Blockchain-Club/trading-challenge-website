@@ -23,15 +23,15 @@ export function SectionShell({
     <section
       id={id}
       className={cn(
-        "mx-auto w-full max-w-[90rem] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:px-12",
+        "mx-auto w-full max-w-[90rem] scroll-mt-24 px-5 py-10 sm:px-8 md:py-20 lg:py-28 lg:px-12",
         className,
       )}
     >
       {(eyebrow || title || intro) && (
-        <header className="mb-10 grid gap-5 pt-5 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)]">
+        <header className="mb-6 grid gap-4 md:mb-10 md:gap-5 md:pt-5 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)]">
           <div>
             {eyebrow && (
-              <p className="mb-5 font-mono text-sm uppercase tracking-[0.2em] text-red-400">
+              <p className="mb-3 font-mono md:mb-5 text-sm uppercase tracking-[0.2em] text-red-400">
                 {eyebrow}
               </p>
             )}
