@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "project": {
+    "name": "trading-challenge-website",
+    "productType": "Trading competition landing page",
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4",
+      "motion"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "apps/web/src/app/globals.css"
+    ],
+    "components": [
+      "apps/web/src/components"
+    ],
+    "assets": [
+      "apps/web/public/brand"
+    ],
+    "instructions": [
+      "AGENTS.md",
+      "apps/web/AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {},
+    "typography": {
+      "--font-sans": {
+        "value": "var(--font-space-grotesk)",
+        "source": "apps/web/src/app/globals.css"
+      },
+      "--font-mono": {
+        "value": "var(--font-ibm-plex-mono)",
+        "source": "apps/web/src/app/globals.css"
+      }
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    "Adapt 21st Adaptive Notch Navigation Bar (25735) with three desktop panels, one compact mobile menu and persistent Registration. Keep the existing Trading Challenge palette, Space Grotesk and IBM Plex Mono."
+  ],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    }
+  ],
+  "generatedAt": "2026-12-14T11:15:55.502Z"
+}
