@@ -54,7 +54,7 @@
     "avoid": []
   },
   "decisions": [
-    "Adapt 21st Adaptive Notch Navigation Bar (25735) with one centered desktop notch, standalone club wordmark and Registration button, and one compact mobile menu. Keep the existing Trading Challenge palette, Space Grotesk and IBM Plex Mono."
+    "Adapt 21st Adaptive Notch Navigation Bar (25735) with a centered desktop notch containing the club emblem, section links and Registration button, and one compact mobile menu. Keep the existing Trading Challenge palette, Space Grotesk and IBM Plex Mono."
   ],
   "evidence": [
     {

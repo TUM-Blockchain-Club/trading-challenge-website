@@ -1,19 +1,8 @@
-/* Keep the club mark legible as light page elements pass behind it. */
-@media (width >= 64rem) {
-  .header {
-    background: linear-gradient(var(--void) 3.25rem, transparent);
-    padding-bottom: 1.5rem;
-  }
-}
-
 .nav {
   grid-template-columns: auto 1fr auto;
   column-gap: 0.5rem;
   width: min(25rem, 100% - 2rem);
   padding: 0.5rem;
-}
-
-.nav, .links {
   position: relative;
   pointer-events: auto;
   background: var(--panel);
@@ -22,9 +11,9 @@
   border-radius: 0 0 1.5rem 1.5rem;
 }
 
-/* Inverted corners continue the hairline from each notch to the top edge. */
-:is(.nav, .links)::before,
-:is(.nav, .links)::after {
+/* Inverted corners continue the hairline from the notch to the top edge. */
+.nav::before,
+.nav::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -37,26 +26,21 @@
     var(--panel) 1rem);
 }
 
-:is(.nav, .links)::before {
+.nav::before {
   right: 100%;
 }
 
-:is(.nav, .links)::after {
+.nav::after {
   left: 100%;
   transform: scaleX(-1);
 }
 
 @media (width < 64rem) {
-  .links::before, .links::after {
-    content: none;
-  }
-
   .links {
     max-height: calc(100dvh - 4.5rem);
     overflow-y: auto;
     margin-top: 0.5rem;
-    border-width: 1px 0 0;
-    border-radius: 0;
+    border-top: 1px solid var(--line);
     padding: 0.5rem 0.25rem 0.25rem;
     animation: reveal 180ms ease-out;
   }
@@ -68,20 +52,8 @@
 
 @media (width >= 64rem) {
   .nav {
-    width: min(86rem, 100%);
-    padding: 0 3rem;
-    align-items: center;
-    grid-template-columns: 1fr auto 1fr;
-    pointer-events: none;
-    border: 0;
-    background: none;
-  }
-
-  .nav::before, .nav::after {
-    content: none;
-  }
-
-  .links {
-    padding: 0.5rem 0.75rem;
+    grid-template-columns: auto auto auto;
+    width: fit-content;
+    padding-inline: 0.75rem;
   }
 }
