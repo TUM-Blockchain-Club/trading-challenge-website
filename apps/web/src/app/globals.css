@@ -258,3 +258,19 @@ button, summary {
     display: none;
   }
 }
+
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size .25s ease, content-visibility .25s allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type CSSProperties, type PointerEvent } from "react";
+import { sampleCloses } from "@/lib/simulation";
 
 export interface OHLCDataPoint {
   date: Date;
@@ -10,9 +11,8 @@ export interface OHLCDataPoint {
   close: number;
 }
 
-const closes = [101.4, 102.2, 101.1, 103.6, 105.3, 104.7, 106.5, 105.1, 102.8, 103.5, 101.8, 104.3, 106.4, 105.6, 108.1, 110.2, 109.0, 107.7, 109.3, 111.5, 112.8];
-const sessions: OHLCDataPoint[] = closes.map((close, i) => {
-  const open = closes[i - 1] ?? 100;
+const sessions: OHLCDataPoint[] = sampleCloses.map((close, i) => {
+  const open = sampleCloses[i - 1] ?? 100;
   return {
     date: new Date(Date.UTC(2027, 2, i + 1)),
     open, close,
@@ -106,7 +106,7 @@ export function CandlestickChart() {
               <stop stopColor="#a782ed" stopOpacity=".4" /><stop offset="1" stopColor="#7c3aed" stopOpacity="0" />
             </linearGradient>
             <clipPath id={id + "-window"}>
-              <rect width={slotWidth * (current + 1)} height={bottom} />
+              <rect width={x(current)} height={bottom} />
             </clipPath>
           </defs>
           {ticks.map(price => (

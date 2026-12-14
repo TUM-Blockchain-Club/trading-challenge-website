@@ -10,7 +10,7 @@ export function SiteHeader() {
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    const sections = [...navigation.map(item => item.href), "#register"].map(href => document.querySelector(href)!);
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
     function update() {
       const current = sections.findLast(section => section.getBoundingClientRect().top <= 145);
       setActive(current ? "#" + current.id : "");
@@ -47,7 +47,7 @@ export function SiteHeader() {
             </a>
           ))}
         </div>
-        <a href="#register" className="col-start-2 row-start-1 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-white px-3 py-2 text-sm font-semibold text-black transition hover:bg-red-300 md:px-5">Registration</a>
+        <a href="#register" aria-current={active === "#register" ? "location" : undefined} className="col-start-2 row-start-1 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-white px-3 py-2 text-sm font-semibold text-black transition hover:bg-red-300 md:px-5">Registration</a>
       </nav>
     </header>
   );

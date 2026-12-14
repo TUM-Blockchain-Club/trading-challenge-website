@@ -17,15 +17,23 @@ export const participants = [
 ] as const;
 
 export const scoring = [
-  { metric: "Return", title: "Highest absolute return", description: "Portfolios are ranked by percentage growth over the trading period." },
-  { metric: "Sharpe", title: "Best Sharpe ratio", description: "The Sharpe ratio measures excess return per unit of volatility. A steadier portfolio can finish ahead of one with a larger gain." },
+  {
+    metric: "Return",
+    title: "Who gained the most?",
+    description: "The highest percentage return wins. Momentum gained 12.8% despite a sharp drop in week two.",
+  },
+  {
+    metric: "Sharpe",
+    title: "Who led on Sharpe?",
+    description: "Steady earned less, but its smaller swings gave it more excess return per unit of volatility.",
+  },
 ] as const;
 
 export const timeline = [
-  { phase: "Register", detail: "Check the registration section for entry rules and the signup link.", state: "Opening TBA" },
-  { phase: "Trade online", detail: "Build your portfolio with virtual capital and follow both rankings.", state: "March 1–21, 2027" },
-  { phase: "Review", detail: "Organizers review the rankings and contact finalists before the Munich event.", state: "After March 21" },
-  { phase: "Meet in Munich", detail: "Finalists explain their trading decisions at the TUM Audimax.", state: "April 3, 2027", date: "2027-04-03" },
+  { phase: "Register", detail: "The club will publish entry rules and a signup link here.", state: "Opening TBA" },
+  { phase: "Trade online", detail: "Start with the same virtual capital as everyone else. Follow both rankings.", state: "March 1–21, 2027" },
+  { phase: "Review", detail: "Organizers check the rankings and contact finalists.", state: "After March 21" },
+  { phase: "Meet in Munich", detail: "Finalists explain their trades and the risks they took at the TUM Audimax.", state: "April 3, 2027", date: "2027-04-03" },
 ] as const;
 
 export const faqs = [

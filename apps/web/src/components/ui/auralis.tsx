@@ -76,5 +76,5 @@ export function Auralis({ className, colors = defaultColors, speed = 0.32, grain
     };
   }, [colors, grain, speed]);
 
-  return <div ref={containerRef} className={cn("auralis-fallback", className)} aria-hidden="true"><canvas ref={canvasRef} className={cn("absolute inset-0 size-full transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} /></div>;
+  return <div ref={containerRef} className={cn("auralis-fallback", className)} aria-hidden="true"><canvas ref={canvasRef} className={cn("absolute inset-0 size-full transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")} /></div>;
 }
