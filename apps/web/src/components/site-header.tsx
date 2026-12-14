@@ -88,7 +88,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
+    <header className={cn(styles.header, "pointer-events-none fixed inset-x-0 top-0 z-40")}>
       {open && (
         <div
           aria-hidden="true"
@@ -101,21 +101,17 @@ export function SiteHeader() {
         aria-label="Primary navigation"
         className={cn(styles.nav, "mx-auto grid items-start text-sm font-medium")}
       >
-        <div className={cn(styles.brand, "flex items-center gap-2")}>
-          <a
-            href={clubLinks.website}
-            target="_blank"
-            rel="noreferrer"
-            className="grid size-11 place-items-center rounded-full"
-            aria-label="Open the TUM Blockchain Club website"
-            onClick={() => setOpen(false)}
-          >
-            <Image src="/brand/tbc-mark-white.png" alt="" width={34} height={34} className="size-8 object-contain" priority />
-          </a>
-          <a href="#top" className="hidden min-h-11 items-center font-semibold tracking-tight lg:flex">
-            Trading Challenge
-          </a>
-        </div>
+        <a
+          href={clubLinks.website}
+          target="_blank"
+          rel="noreferrer"
+          className="pointer-events-auto grid size-11 place-items-center justify-self-start rounded-sm transition-opacity hover:opacity-80 lg:w-auto"
+          aria-label="Open the TUM Blockchain Club website"
+          onClick={() => setOpen(false)}
+        >
+          <Image src="/brand/tbc-mark-white.png" alt="" width={34} height={34} className="size-8 object-contain lg:hidden" />
+          <Image src="/brand/tbc-wordmark.svg" alt="" width={122} height={42} className="hidden h-auto lg:block" />
+        </a>
 
         <button
           ref={trigger}
@@ -163,16 +159,21 @@ export function SiteHeader() {
           ))}
         </div>
 
-        <div className={cn(styles.action, "col-start-3 row-start-1")}>
-          <a
-            href="#register"
-            aria-current={active === "#register" ? "location" : undefined}
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center justify-center rounded-full bg-white px-3 font-semibold text-black transition-colors hover:bg-red-300 aria-[current=location]:bg-red-300 sm:px-5"
+        <a
+          href="#register"
+          aria-current={active === "#register" ? "location" : undefined}
+          onClick={() => setOpen(false)}
+          className="group pointer-events-auto col-start-3 row-start-1 flex min-h-11 items-center justify-self-end gap-2 rounded-full bg-white px-3 font-semibold text-black transition-colors hover:bg-red-300 aria-[current=location]:bg-red-300 sm:px-5"
+        >
+          Registration
+          <svg
+            aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+            strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+            className="hidden size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:translate-y-0.5 lg:block"
           >
-            Registration
-          </a>
-        </div>
+            <path d="M3 3l10 10M4 13h9V4" />
+          </svg>
+        </a>
       </nav>
     </header>
   );
