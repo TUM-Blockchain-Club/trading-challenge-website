@@ -88,7 +88,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className={cn(styles.header, "pointer-events-none fixed inset-x-0 top-0 z-40")}>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
       {open && (
         <div
           aria-hidden="true"
@@ -99,18 +99,17 @@ export function SiteHeader() {
       <nav
         ref={nav}
         aria-label="Primary navigation"
-        className={cn(styles.nav, "mx-auto grid items-start text-sm font-medium")}
+        className={cn(styles.nav, "mx-auto grid items-center text-sm font-medium")}
       >
         <a
           href={clubLinks.website}
           target="_blank"
           rel="noreferrer"
-          className="pointer-events-auto grid size-11 place-items-center justify-self-start rounded-sm transition-opacity hover:opacity-80 lg:w-auto"
+          className="grid size-11 place-items-center rounded-full transition-opacity hover:opacity-80"
           aria-label="Open the TUM Blockchain Club website"
           onClick={() => setOpen(false)}
         >
-          <Image src="/brand/tbc-mark-white.png" alt="" width={34} height={34} className="size-8 object-contain lg:hidden" />
-          <Image src="/brand/tbc-wordmark.svg" alt="" width={122} height={42} className="hidden h-auto lg:block" />
+          <Image src="/brand/tbc-mark-white.png" alt="" width={40} height={40} className="size-8 object-contain lg:size-10" />
         </a>
 
         <button
@@ -163,7 +162,7 @@ export function SiteHeader() {
           href="#register"
           aria-current={active === "#register" ? "location" : undefined}
           onClick={() => setOpen(false)}
-          className="group pointer-events-auto col-start-3 row-start-1 flex min-h-11 items-center justify-self-end gap-2 rounded-full bg-white px-3 font-semibold text-black transition-colors hover:bg-red-300 aria-[current=location]:bg-red-300 sm:px-5"
+          className="group col-start-3 row-start-1 flex min-h-11 items-center justify-self-end gap-2 rounded-full bg-white px-3 font-semibold text-black transition-colors hover:bg-red-300 aria-[current=location]:bg-red-300 sm:px-5"
         >
           Registration
           <svg
