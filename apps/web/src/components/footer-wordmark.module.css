@@ -1,0 +1,80 @@
+.wordmark {
+  container-type: inline-size;
+  font-weight: 700;
+  line-height: 0.78;
+  user-select: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  overflow: clip;
+  font-size: 20cqw;
+}
+
+.letter {
+  /* Each letter samples its part of the hero gradient as it rises. */
+  --slice: calc(100% * var(--index) / (var(--count) - 1)) center;
+  background-image: var(--wordmark-shine);
+  background-size: 100cqw 100%;
+  background-position: var(--slice);
+  background-clip: text;
+  color: transparent;
+}
+
+.reflection {
+  overflow: hidden;
+  height: 7cqw;
+  border-top: 1px solid var(--line);
+  mask-image: linear-gradient(black, transparent);
+}
+
+.reflection .row {
+  transform: scaleY(-1);
+  opacity: 0.16;
+  filter: blur(1px);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .wordmark {
+    --stagger: 70ms;
+    --rise: 620ms;
+    --lead: 100ms;
+  }
+
+  .wordmark > .row .letter {
+    transition: transform var(--rise) cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--lead) + var(--index) * var(--stagger));
+  }
+
+  .reflection .row {
+    transition: opacity 400ms ease-out;
+    transition-delay: calc(var(--lead) + var(--rise) + (var(--count) - 1) * var(--stagger));
+  }
+
+  .wordmark[data-visible="false"] > .row .letter {
+    transform: translateY(110%);
+  }
+
+  .wordmark[data-visible="false"] .reflection .row {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wordmark > .row .letter:hover {
+    background-image: linear-gradient(110deg, transparent 43%, var(--warm-white) 50%, transparent 57%), var(--wordmark-shine);
+    background-size: 250% 100%, 100cqw 100%;
+    animation: glint 640ms ease-out both;
+  }
+}
+
+@keyframes glint {
+  from { background-position: 100% center, var(--slice); }
+  to { background-position: 0% center, var(--slice); }
+}
+
+@media (forced-colors: active) {
+  .letter { color: CanvasText; }
+  .reflection { display: none; }
+}

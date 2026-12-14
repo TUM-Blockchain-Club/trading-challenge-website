@@ -12,6 +12,7 @@
   --line: rgb(247 244 239 / 0.12);
   --background: var(--void);
   --foreground: var(--warm-white);
+  --wordmark-shine: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
 }
 
 @theme inline {
@@ -115,7 +116,6 @@ summary {
 }
 
 .challenge-wordmark {
-  --wordmark-shine: linear-gradient(132deg, #f3989e 18%, #ffb4ad 40%, #fff8f0 48%, white 51%, #c5a7ff 62%, #9b70ed 84%);
   position: relative;
   display: grid;
   grid-template-columns: clamp(2.4rem, 14cqw, 7.875rem) auto;

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FooterWordmark } from "@/components/footer-wordmark";
 import { SectionShell } from "@/components/section-shell";
 import { clubLinks, faqs, navigation } from "@/lib/content";
 
@@ -37,12 +38,12 @@ export function FinalSections() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#08070b]">
+      <footer className="border-t border-white/10 bg-(--carbon)">
         <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-6 px-5 py-10 sm:px-8 lg:px-12">
           <a href={clubLinks.website} target="_blank" rel="noreferrer" aria-label="Open the TUM Blockchain Club website">
             <Image src="/brand/tbc-wordmark.svg" alt="TUM Blockchain Club" width={220} height={55} className="h-auto w-44" />
           </a>
-          <div className="flex flex-wrap gap-x-5 gap-y-1">
+          <div className="flex w-full flex-wrap justify-between gap-x-2 gap-y-1 sm:w-auto sm:gap-x-5">
             {navigation.map(item => (
               <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center text-sm text-white/75 transition hover:text-white">{item.label}</a>
             ))}
@@ -50,6 +51,7 @@ export function FinalSections() {
           </div>
           <p className="text-sm text-white/65">© {new Date().getFullYear()} TUM Blockchain Club</p>
         </div>
+        <FooterWordmark />
       </footer>
     </>
   );
