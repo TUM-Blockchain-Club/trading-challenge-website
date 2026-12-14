@@ -48,13 +48,9 @@ export function ChallengeSections() {
 
     <SectionShell id="scoring" eyebrow="Scoring" title="One portfolio, two rankings" intro="Switch between return and Sharpe ratio to see who wins.">
       <ScoringDemo />
-      <p className="mt-5 max-w-3xl text-sm leading-6 text-white/60">
-        This example uses 21 simulated days and a daily Sharpe ratio with a zero risk-free rate.
-        The club has yet to confirm scoring formulas and minimum trading activity.
-      </p>
     </SectionShell>
 
-    <SectionShell eyebrow="University outreach" title="Who it’s for" intro="Our goals across European universities are 600 registrations, 400 activated trading accounts and 200 attendees in Munich.">
+    <SectionShell eyebrow="University outreach" title="Who it’s for">
       <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 lg:grid-cols-3">
         {participants.map((track) => <article key={track.code} className="grid grid-cols-[2.5rem_1fr] items-start gap-4 lg:block bg-[#08070b] p-5 transition-colors hover:bg-[#100c13] lg:p-9">
           <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.8"
