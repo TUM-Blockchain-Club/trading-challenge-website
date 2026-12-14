@@ -54,7 +54,7 @@
     "avoid": []
   },
   "decisions": [
-    "Adapt 21st Wordmark Reveal Footer (44843) for TBCTRADE in Space Grotesk with the hero gradient, staggered entrance and a faint reflection.",
+    "Adapt 21st Wordmark Reveal Footer (44843) for edge-to-edge TBCTRADE in tall, tightly spaced Space Grotesk with the hero gradient, staggered entrance and a faint reflection.",
     "Adapt 21st Adaptive Notch Navigation Bar (25735) with one centered desktop notch, standalone club wordmark and Registration button, and one compact mobile menu. Keep the existing Trading Challenge palette, Space Grotesk and IBM Plex Mono."
   ],
   "evidence": [

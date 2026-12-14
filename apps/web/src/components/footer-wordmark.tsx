@@ -14,6 +14,7 @@ export function FooterWordmark() {
     <span
       key={index}
       className={styles.letter}
+      data-letter={letter}
       style={{ "--index": index } as CSSProperties}
     >
       {letter}
@@ -21,7 +22,7 @@ export function FooterWordmark() {
   ));
 
   return (
-    <div className="mx-auto max-w-[86rem] px-5 sm:px-8 lg:px-12">
+    <>
       <span className="sr-only">{wordmark}</span>
       <div
         ref={root}
@@ -35,6 +36,6 @@ export function FooterWordmark() {
           <div className={styles.row}>{letters}</div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

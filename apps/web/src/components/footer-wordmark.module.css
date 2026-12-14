@@ -1,7 +1,7 @@
 .wordmark {
   container-type: inline-size;
   font-weight: 700;
-  line-height: 0.78;
+  line-height: 1.1;
   user-select: none;
 }
 
@@ -9,10 +9,22 @@
   display: flex;
   justify-content: space-between;
   overflow: clip;
-  font-size: 20cqw;
+  font-size: 22cqw;
 }
 
+/* Remove Space Grotesk Bold's side bearings before distributing the gaps.
+   Let the outside strokes bleed slightly to cover subpixel rounding. */
+.letter[data-letter="T"] { margin-inline: -0.024em; }
+.letter[data-letter="B"] { margin-inline: -0.046em -0.042em; }
+.letter[data-letter="C"] { margin-inline: -0.05em -0.042em; }
+.letter[data-letter="R"] { margin-inline: -0.066em -0.044em; }
+.letter[data-letter="A"] { margin-inline: -0.018em; }
+.letter[data-letter="D"] { margin-inline: -0.046em -0.044em; }
+.letter[data-letter="E"] { margin-inline: -0.066em -0.048em; }
+.letter:first-child { margin-inline-start: -0.04em; }
+
 .letter {
+  scale: 1 1.42;
   /* Each letter samples its part of the hero gradient as it rises. */
   --slice: calc(100% * var(--index) / (var(--count) - 1)) center;
   background-image: var(--wordmark-shine);
