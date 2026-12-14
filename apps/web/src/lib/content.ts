@@ -10,12 +10,6 @@ export const navigation = [
   { label: "FAQ", href: "#faq" },
 ] as const;
 
-export const heroFacts = [
-  { label: "Capital", value: "Simulated" },
-  { label: "Rankings", value: "Return + Sharpe" },
-  { label: "Finale", value: "April 3 · TUM Audimax" },
-] as const;
-
 export const participants = [
   { code: "01", title: "Student traders", description: "Test a market view over three weeks. Track what you traded and why." },
   { code: "02", title: "Quant societies", description: "Compare strategies under the same conditions and discuss the risks behind the returns." },

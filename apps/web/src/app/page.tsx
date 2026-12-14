@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/site-header";
 import { ChallengeSections } from "@/components/challenge-sections";
 import { FinalSections } from "@/components/final-sections";
 import { Hero } from "@/components/hero";
@@ -6,14 +7,17 @@ import { PrizesJudging } from "@/components/prizes-judging";
 
 export default function Home() {
   return (
-    <main id="main-content" className="overflow-hidden bg-[#010103] text-[#f7f4ef]">
-      <Hero />
-      <div className="challenge-background">
-        <ChallengeSections />
-        <PrizesJudging />
-        <Partners />
-        <FinalSections />
-      </div>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main-content" className="overflow-clip">
+        <Hero />
+        <div className="challenge-background">
+          <ChallengeSections />
+          <PrizesJudging />
+          <Partners />
+          <FinalSections />
+        </div>
+      </main>
+    </>
   );
 }

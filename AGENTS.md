@@ -110,16 +110,16 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 ## Current landing-page implementation
 
 - `apps/web/src/app/page.tsx` composes the single-page experience.
-- `apps/web/src/lib/content.ts` is the central place for navigation, hero facts, audiences, rankings, timeline and FAQ copy.
+- `apps/web/src/lib/content.ts` is the central place for navigation, audiences, rankings, timeline and FAQ copy.
 - `apps/web/src/components/hero.tsx` establishes the visual direction and
   contains the main calls to action.
 - `apps/web/src/components/ui/auralis.tsx` is the isolated WebGL client
   boundary. `apps/web/src/app/globals.css` provides its static fallback.
-- `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive hero chart with 21 simulated daily candles. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
+- `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive hero chart with 21 simulated daily candles, line view, playback and a keyboard-accessible day slider. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
 - The hero centers the original TBC emblem and divider beside large single-line Trading Challenge lettering and a smaller italic organizer credit over a full-width day-count band. Below it, the headline and interactive chart sit side by side on tablet and desktop and stack on mobile. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
-- On phones, the header shows the four section links in a second row with 44px touch targets. Audience cards use compact icon-and-text rows.
+- The fixed header tracks the current section. On phones, it shows the four section links in a second row with 44px touch targets. Audience cards use compact icon-and-text rows.
 - Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. The university outreach cards pair each audience description with its own icon. Use at least 14px for visible interface text.
 
 ## Commands

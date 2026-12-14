@@ -13,7 +13,9 @@ void main(){vec2 uv=vUv;float ratio=u_resolution.x/max(u_resolution.y,1.);vec2 p
 type AuralisProps = { className?: string; colors?: [string, string, string]; speed?: number; grain?: number };
 const hexToRgb = (hex: string) => { const value = hex.replace("#", ""); return [0, 2, 4].map((index) => Number.parseInt(value.slice(index, index + 2), 16) / 255); };
 
-export function Auralis({ className, colors = ["#ef4444", "#7c3aed", "#b91c1c"], speed = 0.32, grain = 0.38 }: AuralisProps) {
+const defaultColors: [string, string, string] = ["#ef4444", "#7c3aed", "#b91c1c"];
+
+export function Auralis({ className, colors = defaultColors, speed = 0.32, grain = 0.38 }: AuralisProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -21,7 +23,8 @@ export function Auralis({ className, colors = ["#ef4444", "#7c3aed", "#b91c1c"],
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!canvas || !container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || !container) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const gl = canvas.getContext("webgl", { alpha: true, antialias: false });
     if (!gl) return;
     const makeShader = (type: number, source: string) => {
@@ -49,8 +52,28 @@ export function Auralis({ className, colors = ["#ef4444", "#7c3aed", "#b91c1c"],
     const observer = new ResizeObserver(resize); observer.observe(container); resize();
     let frame = 0;
     const render = (timestamp: number) => { gl.uniform2f(resolution, canvas.width, canvas.height); gl.uniform1f(time, timestamp * .001 * speed); gl.uniform1f(grainLocation, grain); gl.uniform3fv(colorLocation, colorValues); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); frame = window.requestAnimationFrame(render); };
-    setReady(true); frame = window.requestAnimationFrame(render);
-    return () => { observer.disconnect(); window.cancelAnimationFrame(frame); gl.deleteBuffer(buffer); gl.deleteShader(vertex); gl.deleteShader(fragment); gl.deleteProgram(program); };
+    let visible = false;
+    const update = () => {
+      window.cancelAnimationFrame(frame);
+      setReady(!reducedMotion.matches);
+      if (visible && !reducedMotion.matches) frame = window.requestAnimationFrame(render);
+    };
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    visibility.observe(container);
+    reducedMotion.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+      reducedMotion.removeEventListener("change", update);
+      window.cancelAnimationFrame(frame);
+      gl.deleteBuffer(buffer);
+      gl.deleteShader(vertex);
+      gl.deleteShader(fragment);
+      gl.deleteProgram(program);
+    };
   }, [colors, grain, speed]);
 
   return <div ref={containerRef} className={cn("auralis-fallback", className)} aria-hidden="true"><canvas ref={canvasRef} className={cn("absolute inset-0 size-full transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} /></div>;
