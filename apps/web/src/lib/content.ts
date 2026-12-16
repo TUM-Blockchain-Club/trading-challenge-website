@@ -9,6 +9,7 @@ export const navigation = [
   { label: "Format", href: "#format" },
   { label: "Scoring", href: "#scoring" },
   { label: "Prizes", href: "#prizes" },
+  { label: "Venue", href: "#venue" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 

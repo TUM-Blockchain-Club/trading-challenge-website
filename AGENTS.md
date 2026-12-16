@@ -35,6 +35,7 @@ standard workflows change.
 ├── apps/
 │   └── web/                  # Next.js landing website deployed to Vercel
 │       ├── public/brand/     # Approved TBC marks and provenance
+│       ├── public/venue/     # Audimax photos, maps and attribution
 │       └── src/
 │           ├── app/          # Route, metadata, fonts, and global design tokens
 │           ├── components/   # Landing sections and interactive visuals
@@ -117,6 +118,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The hero pairs `public/market-bull.webp` (original generated artwork) with the trading and finale dates, Register and Partner with us. The countdown uses Munich calendar days. Keep the partnership email and club links in `src/lib/content.ts`.
 - The format timeline follows the hero. `scoring-demo.tsx` compares two simulated portfolios using `src/lib/simulation.ts`. The daily Sharpe example is illustrative. Official scoring rules remain open.
 - The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Register button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Register link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.
+- `venue.tsx` links to Google Maps and [TUM room 0509.EG.980](https://nav.tum.de/room/0509.EG.980). `venue-views.tsx` pairs manual photo controls with Munich and campus map views. Preserve the 4:3 map extent, marker coordinates and visible credits. See `apps/web/public/venue/README.md`.
 - Audience cards use compact icon-and-text rows.
 - Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. The university outreach cards pair each audience description with its own icon. Use at least 14px for visible interface text.
 

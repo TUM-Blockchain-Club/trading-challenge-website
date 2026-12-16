@@ -4,6 +4,7 @@ import { FinalSections } from "@/components/final-sections";
 import { Hero } from "@/components/hero";
 import { Partners } from "@/components/partners";
 import { PrizesJudging } from "@/components/prizes-judging";
+import { Venue } from "@/components/venue";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
         <ChallengeSections />
         <PrizesJudging />
         <Partners />
+        <Venue />
         <FinalSections />
       </main>
     </>
