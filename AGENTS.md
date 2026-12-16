@@ -60,15 +60,12 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
   discretionary, and systematic traders; the landing page's job is to explain
   the competition credibly and drive registration interest.
 - The hero is the design baseline for the whole site: near-black trading-screen
-  surfaces, signal red and TBC violet light, warm-white type, restrained glass
-  panels, and an animated daily candlestick chart as the signature visual.
-- Use Space Grotesk for display/body copy and IBM Plex Mono for market data,
+  surfaces, signal red and TBC violet light on a black chrome market bull,
+  solid warm-white type and prominent event dates. Avoid gradients on text.
+- Use Montserrat for display/body copy and IBM Plex Mono for market data,
   labels, and utility text. Keep the interface editorial and precise rather
   than resembling a generic crypto dashboard.
-- The ambient hero background may be adapted from the supplied Auralis WebGL
-  component. It must include a non-WebGL fallback and respect reduced-motion
-  preferences.
-- The hero chart may adapt interaction mechanics from the supplied chart prompt
+- The format chart may adapt interaction mechanics from the supplied chart prompt
   (SVG line/area, grid, crosshair, tooltip), but it must use local deterministic
   data. Do not add CoinGecko, CORS proxies, or other live market dependencies.
 - Apply the hero's visual language to all later sections. Do not mix in the
@@ -113,16 +110,13 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `apps/web/src/lib/content.ts` is the central place for navigation, audiences, rankings, timeline and FAQ copy.
 - `apps/web/src/components/hero.tsx` establishes the visual direction and
   contains the main calls to action.
-- `apps/web/src/components/ui/auralis.tsx` is the isolated WebGL client
-  boundary. `apps/web/src/app/globals.css` provides its static fallback.
-- `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive hero chart with 21 simulated daily candles, line view, playback and a keyboard-accessible day slider. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
+- `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive format chart with 21 simulated daily candles, line view, playback and a keyboard-accessible day slider. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
-- `footer-wordmark.tsx` and its CSS module adapt [21st Wordmark Reveal Footer](https://21st.dev/@dhxwhy/components/wordmark-reveal-footer). The tall, tightly spaced TBCTRADE wordmark runs from screen edge to screen edge, outside the footer links’ width constraint. It rises once as it enters view, then its reflection fades in. The footer and hero share `--wordmark-shine`. Keep the wordmark visible without animation for reduced motion.
+- The compact static footer contains the club wordmark, copyright, imprint and a back-to-top link. Registration points visitors to the club’s existing newsletter form until entries open. A newsletter subscription does not enter the competition.
+- The hero pairs `public/market-bull.webp` (original generated artwork) with the trading and finale dates, Register and Partner with us. The countdown uses Munich calendar days. Keep the partnership email and club links in `src/lib/content.ts`.
 - The format timeline follows the hero. `scoring-demo.tsx` compares two simulated portfolios using `src/lib/simulation.ts`. The daily Sharpe example is illustrative. Official scoring rules remain open.
-- `apps/web/public/trading-challenge-2027.ics` is the local calendar download in the registration section. Keep its two all-day events in sync with confirmed dates. Calendar end dates are exclusive.
-- The hero centers the original TBC emblem and divider beside large single-line Trading Challenge lettering and a smaller italic organizer credit over a full-width day-count band. Below it, the headline and interactive chart sit side by side on tablet and desktop and stack on mobile. The countdown uses Munich calendar days. The timeline gives the Munich finale a two-color dimensional date.
-- The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Registration button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Registration link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.
+- The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Register button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Register link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.
 - Audience cards use compact icon-and-text rows.
 - Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. The university outreach cards pair each audience description with its own icon. Use at least 14px for visible interface text.
 

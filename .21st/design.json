@@ -30,7 +30,7 @@
     "colors": {},
     "typography": {
       "--font-sans": {
-        "value": "var(--font-space-grotesk)",
+        "value": "var(--font-montserrat)",
         "source": "apps/web/src/app/globals.css"
       },
       "--font-mono": {
@@ -54,8 +54,8 @@
     "avoid": []
   },
   "decisions": [
-    "Adapt 21st Wordmark Reveal Footer (44843) for edge-to-edge TBCTRADE in tall, tightly spaced Space Grotesk with the hero gradient, staggered entrance and a faint reflection.",
-    "Adapt 21st Adaptive Notch Navigation Bar (25735) with a centered desktop notch containing the club emblem, section links and Registration button, and one compact mobile menu. Keep the existing Trading Challenge palette, Space Grotesk and IBM Plex Mono."
+    "Keep the centered 21st Adaptive Notch Navigation Bar (25735) and give the club link a TBC label and outbound arrow.",
+    "Use Montserrat with solid lettering and IBM Plex Mono for dates, labels and market data. Pair the bull artwork with prominent trading and finale dates, Register and Partner with us. Keep the footer compact and static."
   ],
   "evidence": [
     {

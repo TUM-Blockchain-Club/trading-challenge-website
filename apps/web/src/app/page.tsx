@@ -11,12 +11,10 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" className="overflow-clip">
         <Hero />
-        <div className="challenge-background">
-          <ChallengeSections />
-          <PrizesJudging />
-          <Partners />
-          <FinalSections />
-        </div>
+        <ChallengeSections />
+        <PrizesJudging />
+        <Partners />
+        <FinalSections />
       </main>
     </>
   );

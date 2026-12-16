@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { FooterWordmark } from "@/components/footer-wordmark";
 import { SectionShell } from "@/components/section-shell";
-import { clubLinks, faqs, navigation } from "@/lib/content";
+import { clubLinks, faqs } from "@/lib/content";
 
 export function FinalSections() {
   return (
@@ -18,40 +17,34 @@ export function FinalSections() {
         ))}
       </SectionShell>
 
-      <section id="register" className="mx-auto w-full max-w-[86rem] px-5 pt-6 pb-16 sm:px-8 lg:px-12">
-        <div className="relative overflow-hidden rounded-3xl border border-red-300/25 bg-linear-to-br from-[#681420] via-[#371021] to-[#231140] p-6 sm:p-12">
-          <div className="data-grid absolute inset-0 opacity-35" aria-hidden="true" />
-          <div className="relative flex flex-wrap items-center justify-between gap-6">
-            <div>
-              <h2 className="text-balance text-3xl font-medium tracking-tight sm:text-5xl">Registration isn’t open yet</h2>
-              <p className="mt-4 max-w-xl leading-7 text-white/80">
-                The opening date is still to come. Save March 1–21 for online trading and April 3 for the Munich finale.
-              </p>
-            </div>
-            <a href="/trading-challenge-2027.ics" download className="inline-flex min-h-11 items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-violet-200">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <rect x="2" y="4" width="16" height="14" rx="3" /><path d="M6 2v4m8-4v4M2 9h16m-8 2v5m-2.5-2.5h5" />
-              </svg>
-              Save dates (.ics)
-            </a>
+      <section id="register" className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-12">
+          <div>
+            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Registration</h2>
+            <p className="mt-4 max-w-xl text-pretty leading-7 text-white/75">
+              Registration hasn’t opened yet. Join the TUM Blockchain Club newsletter for event updates. You’ll still need to register here when entries open.
+            </p>
           </div>
+          <a href={clubLinks.newsletter} className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-black transition-colors hover:bg-red-200">
+            Join the newsletter
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
+              <path d="M3 13 13 3M4 3h9v9" />
+            </svg>
+          </a>
         </div>
       </section>
 
       <footer className="border-t border-white/10 bg-(--carbon)">
-        <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-6 px-5 py-10 sm:px-8 lg:px-12">
-          <a href={clubLinks.website} target="_blank" rel="noreferrer" aria-label="Open the TUM Blockchain Club website">
-            <Image src="/brand/tbc-wordmark.svg" alt="TUM Blockchain Club" width={220} height={55} className="h-auto w-44" />
+        <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-6 text-sm text-white/70 sm:px-8 lg:px-12">
+          <a href={clubLinks.website} aria-label="TUM Blockchain Club">
+            <Image src="/brand/tbc-wordmark.svg" alt="" width={509} height={176} className="h-auto w-36" />
           </a>
-          <div className="flex w-full flex-wrap justify-between gap-x-2 gap-y-1 sm:w-auto sm:gap-x-5">
-            {navigation.map(item => (
-              <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center text-sm text-white/75 transition hover:text-white">{item.label}</a>
-            ))}
-            <a href={clubLinks.imprint} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm text-white/75 transition hover:text-white">Imprint</a>
+          <p>© {new Date().getFullYear()} TUM Blockchain Club</p>
+          <div className="flex items-center gap-6">
+            <a href={clubLinks.imprint} className="inline-flex min-h-11 items-center hover:text-white">Imprint</a>
+            <a href="#top" className="inline-flex min-h-11 items-center gap-2 hover:text-white">Back to top <span aria-hidden="true">↑</span></a>
           </div>
-          <p className="text-sm text-white/65">© {new Date().getFullYear()} TUM Blockchain Club</p>
         </div>
-        <FooterWordmark />
       </footer>
     </>
   );

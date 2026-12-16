@@ -1,5 +1,7 @@
 export const clubLinks = {
   website: "https://www.tum-blockchain.com/",
+  newsletter: "https://www.tum-blockchain.com/#newsletter",
+  partnership: "mailto:trading@tum-blockchain.com?subject=Trading%20Challenge%202027%20partnership%20inquiry",
   imprint: "https://www.tum-blockchain.com/imprint",
 } as const;
 

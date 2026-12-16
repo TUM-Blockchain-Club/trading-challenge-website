@@ -1,6 +1,6 @@
 import { SectionShell } from "@/components/section-shell";
 import { ScoringDemo } from "./scoring-demo";
-import { TimelineTrack } from "./timeline-track";
+import { CandlestickChart } from "./ui/candlestick-chart";
 import { timeline, participants } from "@/lib/content";
 
 const audienceIcons = {
@@ -29,21 +29,23 @@ const audienceIcons = {
 export function ChallengeSections() {
   return <>
     <SectionShell id="format" eyebrow="Format" title="How it works">
-      <ol className="relative grid lg:grid-cols-4">
-          {timeline.map((item, index) => <li key={item.phase} className="relative flex flex-col items-start gap-2 pb-6 pl-7 last:pb-0 lg:pt-8 lg:pb-0 lg:pl-0 lg:pr-7">
-            {index < timeline.length - 1 && <TimelineTrack index={index} />}
-            <span aria-hidden="true" className="absolute top-1 left-0 size-3 rounded-full border-2 border-red-300 bg-[#160f17] lg:top-0" />
-            <h3 className="text-2xl font-medium tracking-tight">{item.phase}</h3>
-            <p className="max-w-lg leading-6 lg:min-h-18 text-white/70">{item.detail}</p>
-            {"date" in item ? (
-              <time dateTime={item.date} aria-label={item.state} className="finale-date mt-2">
-                <span>April</span><strong>3</strong><span>2027</span>
-              </time>
-            ) : (
-              <span className="mt-2 font-mono text-sm tracking-wider text-red-200 uppercase">{item.state}</span>
-            )}
-          </li>)}
-      </ol>
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <ol>
+          {timeline.map((item) => (
+            <li key={item.phase} className="relative border-l border-white/15 pb-6 pl-7 last:border-transparent last:pb-0">
+              <span aria-hidden="true" className="absolute top-2 -left-1.5 size-3 rounded-full border-2 border-red-300 bg-(--carbon)" />
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 className="text-xl font-semibold tracking-tight">{item.phase}</h3>
+                <span className="font-mono text-sm text-red-200">
+                  {"date" in item ? <time dateTime={item.date}>{item.state}</time> : item.state}
+                </span>
+              </div>
+              <p className="mt-1 max-w-lg leading-6 text-white/70">{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+        <CandlestickChart />
+      </div>
     </SectionShell>
 
     <SectionShell id="scoring" eyebrow="Scoring" title="One portfolio, two rankings" intro="Switch between return and Sharpe ratio to see who wins.">

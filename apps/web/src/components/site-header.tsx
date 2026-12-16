@@ -105,11 +105,15 @@ export function SiteHeader() {
           href={clubLinks.website}
           target="_blank"
           rel="noreferrer"
-          className="grid size-11 place-items-center rounded-full transition-opacity hover:opacity-80"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full transition-opacity hover:opacity-80 lg:pr-3"
           aria-label="Open the TUM Blockchain Club website"
           onClick={() => setOpen(false)}
         >
-          <Image src="/brand/tbc-mark-white.png" alt="" width={40} height={40} className="size-8 object-contain lg:size-10" />
+          <Image src="/brand/tbc-mark-white.png" alt="" width={40} height={40} className="size-8 object-contain lg:size-9" />
+          <span>TBC</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-3.5 text-white/75">
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
         </a>
 
         <button
@@ -164,7 +168,7 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
           className="group col-start-3 row-start-1 flex min-h-11 items-center justify-self-end gap-2 rounded-full bg-white px-3 font-semibold text-black transition-colors hover:bg-red-300 aria-[current=location]:bg-red-300 sm:px-5"
         >
-          Registration
+          Register
           <svg
             aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"

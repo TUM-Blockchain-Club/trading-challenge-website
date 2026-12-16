@@ -28,7 +28,7 @@ export function SectionShell({
       )}
     >
       {(eyebrow || title || intro) && (
-        <header className="mb-6 grid gap-4 md:mb-9 md:gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)]">
+        <header className={cn("mb-6 grid gap-4 md:mb-9 md:gap-5", intro && "lg:grid-cols-[minmax(0,1fr)_minmax(18rem,30rem)]")}>
           <div>
             {eyebrow && (
               <p className="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-red-400">
@@ -36,7 +36,7 @@ export function SectionShell({
               </p>
             )}
             {title && (
-              <h2 className="max-w-3xl text-balance text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-5xl lg:text-[3.4rem]">
+              <h2 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-[3.4rem]">
                 {title}
               </h2>
             )}
