@@ -50,6 +50,7 @@ standard workflows change.
 
 The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/p/40e486d1154d8035b151fe41dfe30729). Its [November 30 weekly decisions](https://app.notion.com/p/428486d1154d81da8d26fbf8c17b76d0) supersede the dates in the main page and older proposals.
 
+- The organizer’s public name is **TUM Blockchain**. Use `organizerName` in `apps/web/src/lib/content.ts` for the full name and retain TBC as the abbreviation. The legacy SVG wordmark includes the former name. Use the white emblem with live text instead.
 - Online trading runs March 1–21, 2027. On December 8, the organizer confirmed the November 30 finale date of April 3, 2027 at the TUM Audimax in Munich.
 - Two rankings use virtual capital: highest absolute return and best Sharpe ratio. The club plans its own platform. Final markets, data provider and eligibility rules remain open.
 - Public scale figures are 600 registrations, 400 activated trading accounts and 200 finale attendees. Describe them as figures used to organize the event. Outreach focuses on European university finance clubs and trading societies. The club is seeking €6,000 for prizes across both rankings. Individual payouts and programme details await confirmation.
@@ -74,7 +75,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 
 ## External component and asset policy
 
-- The TUM Blockchain Club hackathon repository may be consulted for reusable
+- The TUM Blockchain hackathon repository may be consulted for reusable
   layout patterns and official TBC brand assets, as explicitly authorized by
   the user.
 - The 2026 conference section shows selected sponsor logos together without tier labels. Their sources are documented in `apps/web/public/brand/README.md`.
@@ -114,7 +115,7 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive format chart with 21 simulated daily candles, line view, playback and a keyboard-accessible day slider. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
-- The compact static footer contains the club wordmark, copyright, imprint and a back-to-top link. Registration points visitors to the club’s existing newsletter form until entries open. A newsletter subscription does not enter the competition.
+- The compact static footer contains the white emblem, organizer name, copyright, imprint and a back-to-top link. Registration points visitors to the club’s existing newsletter form until entries open. A newsletter subscription does not enter the competition.
 - The hero pairs `public/market-bull.webp` (original generated artwork) with the trading and finale dates, Register and Partner with us. The countdown uses Munich calendar days. Keep the partnership email and club links in `src/lib/content.ts`.
 - The format timeline follows the hero. `scoring-demo.tsx` compares two simulated portfolios using `src/lib/simulation.ts`. The daily Sharpe example is illustrative. Official scoring rules remain open.
 - The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Register button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Register link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { clubLinks } from "@/lib/content";
+import { clubLinks, organizerName } from "@/lib/content";
 import { TradingCountdown } from "./trading-countdown";
 import styles from "./hero.module.css";
 
@@ -10,7 +10,7 @@ export function Hero() {
         <div className={styles.heading}>
           <div className="flex items-center gap-3 text-sm font-medium sm:text-base">
             <Image src="/brand/tbc-mark-white.png" alt="" width={36} height={36} className="size-8 object-contain sm:size-9" />
-            TUM Blockchain Club
+            {organizerName}
             <span className="border-l border-white/30 pl-3 font-mono text-red-400">2027</span>
           </div>
           <h1 className="mt-3 font-bold tracking-[-.055em] sm:mt-7">

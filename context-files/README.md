@@ -37,7 +37,7 @@ conflicts with the narrower sponsor drafts and remains subject to confirmation.
 
 ## Shared, relatively stable concepts
 
-- The organizer is the TUM Blockchain Club.
+- The organizer is TUM Blockchain. Older source documents use its former name.
 - Trading uses simulated capital rather than participant funds.
 - Evaluation includes both absolute performance and a risk-adjusted measure.
 - An in-person finale gives shortlisted participants a chance to explain

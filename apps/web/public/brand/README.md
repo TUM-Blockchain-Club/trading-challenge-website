@@ -1,6 +1,6 @@
 # TBC brand assets
 
-These organization-level TUM Blockchain Club marks were copied from
+These organization-level TUM Blockchain marks were copied from
 [`TUM-Blockchain-Club/hackathon-website`](https://github.com/TUM-Blockchain-Club/hackathon-website)
 at commit `60c3c16fb48ef0e4f711693d9f2b44aed0211708`.
 
@@ -10,7 +10,7 @@ at commit `60c3c16fb48ef0e4f711693d9f2b44aed0211708`.
 | `tbc-mark-white.png` | `assets/c26-assets/logos/tbc-logo.png` | `9598858e92148ee06b119c50875736cab122ef50da74cc0528f69caec7a28313` |
 | `tbc-mark-gradient.png` | `assets/logos/tbc-logo-header.png` | `a9a40940f4bb5ba562f75da2a4c128332ae5f40cb1d3905bca39d9ca10489692` |
 
-These files are general club marks. Hackathon, conference, year-specific, and
+The legacy `tbc-wordmark.svg` includes the former name. Use `tbc-mark-white.png` with the current name in live text. Hackathon, conference, year-specific, and
 `mark-plus` assets were intentionally not copied.
 
 ## 2025 conference partner credits

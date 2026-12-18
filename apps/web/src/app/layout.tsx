@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Montserrat } from "next/font/google";
+import { organizerName } from "@/lib/content";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   description:
     "Compete with simulated capital, measure performance and risk, and defend your trading strategy live.",
   applicationName: "TBC Trading Challenge 2027",
-  keywords: ["trading challenge", "TUM Blockchain Club", "student trading", "simulated trading"],
+  keywords: ["trading challenge", organizerName, "student trading", "simulated trading"],
   openGraph: { title: "TBC Trading Challenge 2027", description: "Read the market. Defend your edge.", type: "website" },
   twitter: { card: "summary", title: "TBC Trading Challenge 2027", description: "Read the market. Defend your edge." },
 };

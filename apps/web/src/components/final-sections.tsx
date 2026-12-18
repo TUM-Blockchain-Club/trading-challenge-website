@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { SectionShell } from "@/components/section-shell";
-import { clubLinks, faqs } from "@/lib/content";
+import { clubLinks, faqs, organizerName } from "@/lib/content";
 
 export function FinalSections() {
   return (
@@ -22,7 +22,7 @@ export function FinalSections() {
           <div>
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Registration</h2>
             <p className="mt-4 max-w-xl text-pretty leading-7 text-white/75">
-              Registration hasn’t opened yet. Join the TUM Blockchain Club newsletter for event updates. You’ll still need to register here when entries open.
+              Registration hasn’t opened yet. Join the {organizerName} newsletter for event updates. You’ll still need to register here when entries open.
             </p>
           </div>
           <a href={clubLinks.newsletter} className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-black transition-colors hover:bg-red-200">
@@ -36,10 +36,10 @@ export function FinalSections() {
 
       <footer className="border-t border-white/10 bg-(--carbon)">
         <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-6 text-sm text-white/70 sm:px-8 lg:px-12">
-          <a href={clubLinks.website} aria-label="TUM Blockchain Club">
-            <Image src="/brand/tbc-wordmark.svg" alt="" width={509} height={176} className="h-auto w-36" />
+          <a href={clubLinks.website} className="inline-flex min-h-11 items-center gap-3 hover:text-white">
+            <Image src="/brand/tbc-mark-white.png" alt="" width={40} height={40} className="size-10 object-contain" />
+            © {new Date().getFullYear()} {organizerName}
           </a>
-          <p>© {new Date().getFullYear()} TUM Blockchain Club</p>
           <div className="flex items-center gap-6">
             <a href={clubLinks.imprint} className="inline-flex min-h-11 items-center hover:text-white">Imprint</a>
             <a href="#top" className="inline-flex min-h-11 items-center gap-2 hover:text-white">Back to top <span aria-hidden="true">↑</span></a>

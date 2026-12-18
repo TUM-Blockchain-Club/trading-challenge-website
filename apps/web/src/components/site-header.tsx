@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { clubLinks, navigation } from "@/lib/content";
+import { clubLinks, navigation, organizerName } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import styles from "./site-header.module.css";
 
@@ -107,7 +107,7 @@ export function SiteHeader() {
           target="_blank"
           rel="noreferrer"
           className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full transition-opacity hover:opacity-80 lg:pr-3"
-          aria-label="Open the TUM Blockchain Club website"
+          aria-label={`Open the ${organizerName} website`}
           onClick={() => setOpen(false)}
         >
           <Image src="/brand/tbc-mark-white.png" alt="" width={40} height={40} className="size-8 object-contain lg:size-9" />

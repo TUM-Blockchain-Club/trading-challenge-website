@@ -1,6 +1,6 @@
 # TBC Trading Challenge website
 
-Monorepo for the TUM Blockchain Club Trading Challenge landing website.
+Monorepo for the TUM Blockchain Trading Challenge landing website.
 
 ## Quick start
 

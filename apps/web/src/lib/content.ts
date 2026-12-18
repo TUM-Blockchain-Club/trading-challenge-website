@@ -1,3 +1,5 @@
+export const organizerName = "TUM Blockchain";
+
 export const clubLinks = {
   website: "https://www.tum-blockchain.com/",
   newsletter: "https://www.tum-blockchain.com/#newsletter",
@@ -33,7 +35,7 @@ export const scoring = [
 ] as const;
 
 export const timeline = [
-  { phase: "Register", detail: "The club will publish entry rules and a signup link here.", state: "Opening TBA" },
+  { phase: "Register", detail: "We’ll publish entry rules and a signup link here.", state: "Opening TBA" },
   { phase: "Trade online", detail: "Start with the same virtual capital as everyone else. Follow both rankings.", state: "March 1–21, 2027" },
   { phase: "Review", detail: "Organizers check the rankings and contact finalists.", state: "After March 21" },
   { phase: "Meet in Munich", detail: "Finalists explain their trades and the risks they took at the TUM Audimax.", state: "April 3, 2027", date: "2027-04-03" },
@@ -41,7 +43,7 @@ export const timeline = [
 
 export const faqs = [
   { question: "Do I need to deposit money?", answer: "Trading uses virtual capital. Everyone starts from the same amount." },
-  { question: "Who is the challenge for?", answer: "Outreach focuses on university finance clubs and trading societies across Europe. The club hasn’t published the entry rules yet." },
-  { question: "Which markets can I trade?", answer: "The club hasn’t announced which markets you can trade." },
+  { question: "Who is the challenge for?", answer: "Outreach focuses on university finance clubs and trading societies across Europe. We haven’t published the entry rules yet." },
+  { question: "Which markets can I trade?", answer: "We haven’t announced which markets you can trade." },
   { question: "Where is the finale?", answer: "The finale takes place at the TUM Audimax in Munich on April 3, 2027." },
 ] as const;
