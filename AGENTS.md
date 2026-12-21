@@ -36,6 +36,7 @@ standard workflows change.
 │   └── web/                  # Next.js landing website deployed to Vercel
 │       ├── ARTWORK.md        # Market grid bull renders and generation prompts
 │       ├── public/brand/     # Approved TBC marks and provenance
+│       ├── public/film/      # Self-hosted introduction, poster and English captions
 │       ├── public/venue/     # Audimax photos, maps and attribution
 │       └── src/
 │           ├── app/          # Route, metadata, fonts, and global design tokens
@@ -123,7 +124,8 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `trading-day.tsx` shares a single day across the hero, price chart and scoring demo. Start on day 21 and advance only on request, stepping every 350 ms until day 21. Seeking pauses playback. `use-chart-scrub.ts` separates horizontal scrubbing from vertical scrolling.
 - `challenge-format.tsx` swaps the trading chart and credited Audimax photograph. Its calendar preserves the gap between March 21 and April 3. The format countdown uses Munich calendar days.
 - `scoring-demo.tsx` uses `src/lib/simulation.ts` for cumulative returns, daily changes and rankings. Keep the day 21 table separate from the selected day. The daily Sharpe example is illustrative. Official scoring rules remain open.
-- The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Register button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Register link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.
+- The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar) to the Market grid. It uses shared rules, an animated rose square and a Watch film link. Below 64rem the compact notch keeps the emblem, menu and Register visible. The menu contains the film link. Preserve 44px controls, active state, Escape dismissal and the fixed header offset.
+- The film poster below the hero and the Watch film link open `?video=challenge-introduction`. `challenge-film.tsx` uses a native dialog and video controls. Direct visits open paused. Load the MP4 only when opening the player and release it on close. Keep the 48-second film, captions and poster in `apps/web/public/film/` in sync. See [production notes](apps/web/ARTWORK.md#introduction-film).
 - `venue.tsx` links to Google Maps and [TUM room 0509.EG.980](https://nav.tum.de/room/0509.EG.980). `venue-views.tsx` pairs manual photo controls with Munich and campus map views. Preserve the 4:3 map extent, marker coordinates and visible credits. See `apps/web/public/venue/README.md`.
 - Audience columns use technical illustrations from `audience-drawing.tsx`. The wireframe cup in `prizes-judging.tsx` accompanies the sponsorship goal.
 - Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. Use at least 14px for visible interface text.

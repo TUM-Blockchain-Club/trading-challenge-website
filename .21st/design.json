@@ -20,7 +20,8 @@
     "assets": [
       "apps/web/public/brand",
       "apps/web/public/grid-bull.webp",
-      "apps/web/public/point-bull.webp"
+      "apps/web/public/point-bull.webp",
+      "apps/web/public/film"
     ],
     "instructions": [
       "AGENTS.md",
@@ -110,7 +111,7 @@
     "avoid": []
   },
   "decisions": [
-    "Keep the centered 21st Adaptive Notch Navigation Bar (25735) and give the club link a TBC label and outbound arrow.",
+    "Keep the centered Adaptive Notch structure. Separate the TBC link, section links, Watch film and Register with fine rules. Use a rose square to indicate the current section. Keep Watch film in the mobile menu.",
     "Use Montserrat with solid lettering and IBM Plex Mono for dates, labels and market data. Pair the bull artwork with prominent trading and finale dates, Register and Partner with us. Keep the footer compact and static.",
     "Adapt the 21st Location Card (7902), Expanded Map (21987) and Gallery 6 (682) for the Munich finale. Use locally rendered maps, a fixed Audimax pin and manual photo controls.",
     "Use the Market grid. Split the artwork into 3 / 6 / 3 columns above two equal text blocks. Put the title first on phones. Draw 24px graph paper on the artwork and separate sections with 1px rules.",
