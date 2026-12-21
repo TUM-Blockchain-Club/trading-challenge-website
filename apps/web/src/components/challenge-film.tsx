@@ -86,6 +86,17 @@ export function ChallengeFilm() {
       play(player);
     }
 
+    function focusFilmLink() {
+      const link = opener ?? document.querySelector<HTMLAnchorElement>(trigger);
+      link?.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    function afterBack() {
+      // Wait until the browser has restored the previous section anchor.
+      requestAnimationFrame(focusFilmLink);
+    }
+
     function syncLocation() {
       if (new URL(location.href).searchParams.get("video") === film) show();
       else if (modal.open) modal.close();
@@ -96,18 +107,19 @@ export function ChallengeFilm() {
       unload();
       setStatus("ready");
       syncPreview();
-      const link = opener ?? document.querySelector<HTMLAnchorElement>(trigger);
-      const menu = document.querySelector<HTMLElement>('button[aria-controls="challenge-links"]');
-      (link?.getClientRects().length ? link : menu)?.focus({ preventScroll: true });
 
       // Only a click from this page created a history entry we can safely go back to.
       const url = new URL(location.href);
-      if (url.searchParams.get("video") !== film) return;
-      if (history.state?.challengeFilm) history.back();
-      else {
+      if (url.searchParams.get("video") === film) {
+        if (history.state?.challengeFilm) {
+          window.addEventListener("popstate", afterBack, { once: true });
+          history.back();
+          return;
+        }
         url.searchParams.delete("video");
         history.replaceState(null, "", url);
       }
+      focusFilmLink();
     }
 
     document.addEventListener("click", followLink);
@@ -119,6 +131,7 @@ export function ChallengeFilm() {
       document.removeEventListener("visibilitychange", syncPreview);
       document.removeEventListener("click", followLink);
       window.removeEventListener("popstate", syncLocation);
+      window.removeEventListener("popstate", afterBack);
       modal.removeEventListener("close", onClose);
       if (modal.open) modal.close();
       unload();

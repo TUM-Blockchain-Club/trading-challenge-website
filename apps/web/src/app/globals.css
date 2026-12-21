@@ -16,9 +16,13 @@
   --graph-paper: linear-gradient(90deg, #f7f4ef0e 1px, transparent 1px),
     linear-gradient(#f7f4ef0e 1px, transparent 1px);
   --gutter: clamp(1.25rem, 3.8vw, 3rem);
-  --header-offset: 4.5rem;
+  --header-offset: 4rem;
   --background: var(--void);
   --foreground: var(--warm-white);
+}
+
+@media (width < 64rem) {
+  :root { --header-offset: 3.5rem; }
 }
 
 @theme inline {
