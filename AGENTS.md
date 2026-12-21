@@ -63,9 +63,11 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The subject is the TBC Trading Challenge. The audience is student,
   discretionary, and systematic traders; the landing page's job is to explain
   the competition credibly and drive registration interest.
-- Use the Market grid throughout. On desktop a chrome bull sits between two
-  portfolio plots in a 3 / 6 / 3 split, above two equal text columns. On phones
-  the title comes first. Keep near-black surfaces, solid warm-white headings,
+- Use the Market grid throughout. Fit the hero and fixed header into the first
+  viewport, with room to grow for enlarged text. Keep the film below the fold.
+  On desktop a chrome bull sits between two portfolio plots in a 3 / 6 / 3
+  split, above two equal text columns. Put the title first on portrait phones
+  and tablets. Keep near-black surfaces, solid warm-white headings,
   red and violet light, 1px rules and the 24px graph grid in the artwork.
   Keep Momentum rose with square markers and Steady violet with circles.
 - Use Montserrat for display/body copy and IBM Plex Mono for market data,
