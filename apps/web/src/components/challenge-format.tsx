@@ -45,7 +45,7 @@ export function ChallengeFormat() {
   }
 
   return (
-    <div className={styles.format}>
+    <div className={`market-frame ${styles.format}`}>
       <ol className={styles.timeline}>
         {timeline.map((item, index) => {
           const label = (

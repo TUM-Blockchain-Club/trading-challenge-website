@@ -70,6 +70,9 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
   and tablets. Keep near-black surfaces, solid warm-white headings,
   red and violet light, 1px rules and the 24px graph grid in the artwork.
   Keep Momentum rose with square markers and Steady violet with circles.
+- Center white squares on the 1px grid rules. Use the shared `--joint-size`
+  in `globals.css` (11px, 9px below 48rem). Keep these marks outside
+  clipped artwork and separate from the animated lines and trading markers.
 - Use Montserrat for display/body copy and IBM Plex Mono for market data,
   labels, and utility text. Keep the interface editorial and precise rather
   than resembling a generic crypto dashboard.

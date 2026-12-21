@@ -1,7 +1,6 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: 1px solid var(--line);
   scroll-margin-top: clamp(6.25rem, 11vw, 8.25rem);
 }
 
@@ -18,7 +17,7 @@
   transition: background-color .24s;
 }
 
-.card + .card { border-left: 1px solid var(--line); }
+.card + .card { border-left: 1px solid var(--grid-rule); }
 .card:nth-child(2) { --accent: var(--momentum); }
 
 .number {
@@ -151,7 +150,11 @@
     min-height: 18.5rem;
     --padding: clamp(1.25rem, 5vw, 2rem);
   }
-  .card + .card { border-left: 0; border-top: 1px solid var(--line); }
+  .card + .card { border-left: 0; border-top: 1px solid var(--grid-rule); }
+  .card + .card::after {
+    inset: var(--joint-outset) var(--joint-outset) auto;
+    border-right: var(--joint);
+  }
   .card button { font-size: clamp(1.25rem, 5.5vw, 1.5rem); }
   .stage { flex-basis: 6rem; margin-block: .5rem 1rem; }
 }

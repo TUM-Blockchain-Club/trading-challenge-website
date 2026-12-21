@@ -19,7 +19,7 @@ export function ChallengeSections() {
       </SectionShell>
 
       <SectionShell eyebrow="University outreach" title="Who it’s for">
-        <div id="audience" className={styles.grid}>
+        <div id="audience" className={`market-frame ${styles.grid}`}>
           {participants.map((track) => (
             <AudienceCard key={track.code} track={track}>
               <AudienceDrawing audience={track.title} />

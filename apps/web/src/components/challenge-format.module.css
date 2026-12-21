@@ -1,7 +1,6 @@
 .format {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-block: 1px solid var(--line);
 }
 
 .timeline {
@@ -199,11 +198,15 @@
 }
 
 @media (width < 56.25rem) {
-  .panel { border-top: 1px solid var(--line); }
+  .panel { border-top: 1px solid var(--grid-rule); }
+  .format .panel::after {
+    inset: var(--joint-outset) var(--joint-outset) auto;
+    border-right: var(--joint);
+  }
   .chevron { rotate: 90deg; }
 }
 
 @media (width >= 56.25rem) {
   .format { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .panel { border-left: 1px solid var(--line); }
+  .panel { border-left: 1px solid var(--grid-rule); }
 }

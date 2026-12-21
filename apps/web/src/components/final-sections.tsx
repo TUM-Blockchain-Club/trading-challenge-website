@@ -37,7 +37,7 @@ export function FinalSections() {
             </svg>
           </a>
         </div>
-        <div className="market-field border-y border-(--line)">
+        <div className="market-field">
           <Image src="/point-bull.webp" alt="" width={1774} height={887} unoptimized
             className="market-drawing w-full mix-blend-screen" />
         </div>

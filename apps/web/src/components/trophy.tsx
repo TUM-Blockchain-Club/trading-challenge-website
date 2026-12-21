@@ -48,7 +48,7 @@ export function Trophy() {
     <button
       type="button"
       aria-label="Rotate the trophy"
-      className="market-field group relative grid w-full cursor-pointer place-items-center border-y border-(--line) outline-offset-[-3px] md:border-x"
+      className="market-field group grid w-full cursor-pointer place-items-center outline-offset-[-3px]"
       onPointerMove={event => {
         if (reduced || event.pointerType === "touch") return;
         const { left, width } = event.currentTarget.getBoundingClientRect();

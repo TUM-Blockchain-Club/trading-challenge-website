@@ -1,4 +1,6 @@
 .hero {
+  --art-row: 1;
+  --side-panel: 25%;
   background: var(--void);
   /* Include the fixed header in the opening view. Let enlarged text extend it. */
   padding-top: var(--header-offset);
@@ -19,8 +21,33 @@
 }
 
 .heading {
-  border-right: 1px solid var(--line);
+  position: relative;
+  border-right: 1px solid var(--grid-rule);
   padding-right: 0;
+}
+
+/* Anchor the squares to the grid tracks, outside the clipped artwork. */
+.hero::after,
+.heading::before {
+  content: "";
+  position: absolute;
+  height: var(--joint-size);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero::after {
+  grid-column: 1 / -1;
+  grid-row: var(--art-row) / span 1;
+  bottom: calc(-1 * var(--joint-radius));
+  inset-inline: calc(var(--side-panel) - var(--joint-radius));
+  border-inline: var(--joint);
+}
+
+.heading::before {
+  top: var(--joint-outset);
+  right: var(--joint-outset);
+  border-right: var(--joint);
 }
 
 .organizer {
@@ -103,13 +130,13 @@
 
 .artwork {
   grid-column: 1 / -1;
-  grid-row: 1;
+  grid-row: var(--art-row);
   position: relative;
   display: grid;
   overflow: clip;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: var(--side-panel) 1fr var(--side-panel);
   grid-template-rows: minmax(0, 1fr);
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--grid-rule);
   background: black;
 }
 
@@ -135,19 +162,6 @@
   background-image: var(--graph-paper);
   background-size: 24px 24px;
 }
-
-.momentum::after, .steady::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  right: -4px;
-  height: 7px;
-  width: 7px;
-  background: var(--warm-white);
-  z-index: 1;
-}
-
-.steady::after { left: -4px; }
 
 .chart {
   position: absolute;
@@ -207,7 +221,7 @@
   min-height: 0;
   overflow: hidden;
   position: relative;
-  border-inline: 1px solid var(--line);
+  border-inline: 1px solid var(--grid-rule);
   background: black;
 }
 
@@ -299,6 +313,8 @@
 /* Portrait tablets have room for the same three rows as phones. */
 @media (width < 35rem), (width <= 70rem) and (orientation: portrait) {
   .hero {
+    --art-row: 2;
+    --side-panel: 21%;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr minmax(6.25rem, 1fr) 1.2fr;
   }
@@ -308,9 +324,9 @@
     gap: clamp(.5rem, 4svh - .95rem, 2rem);
   }
   .heading { border: 0; }
+  .heading::before { display: none; }
   .heading h1 { font-size: clamp(2.25rem, min(16.2vw, 15svh - 2rem), 8.5rem); }
   .intro { font-size: clamp(1rem, 3vw, 1.5rem); }
-  .artwork { grid-row: auto; grid-template-columns: 21% 58% 21%; }
   .bull {
     /* Leave the top corner clear for the changing return on narrow phones. */
     padding-block: 1.875rem .75rem;
