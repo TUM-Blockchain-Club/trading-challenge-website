@@ -32,7 +32,7 @@ function useCurrentSection() {
       // On tall screens several anchors can share the last scroll position.
       if (window.scrollY + root.clientHeight >= root.scrollHeight - 1) {
         const requested = targets.find(target => "#" + target.id === window.location.hash);
-        current = requested && requested.getBoundingClientRect().top >= 64 ? requested : targets.at(-1);
+        current = requested && requested.getBoundingClientRect().top >= 40 ? requested : targets.at(-1);
       }
       setActive(current ? "#" + current.id : "#top");
     }
@@ -112,7 +112,7 @@ export function SiteHeader() {
         >
           <Image src="/brand/tbc-mark-white.png" alt="" width={40} height={40} className="size-8 object-contain lg:size-9" />
           <span>TBC</span>
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-3.5 text-white/75">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-3.5 text-white/75 max-[350px]:hidden">
             <path d="M3 13 13 3M4 3h9v9" />
           </svg>
         </a>
@@ -154,7 +154,7 @@ export function SiteHeader() {
               <svg
                 aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-                className={cn("size-4", active === href && "text-red-400")}
+                className={cn("size-4", active === href && "text-(--momentum)")}
               >
                 <path d={icons[href]} />
               </svg>
@@ -167,7 +167,7 @@ export function SiteHeader() {
           href="#register"
           aria-current={active === "#register" ? "location" : undefined}
           onClick={() => setOpen(false)}
-          className="group col-start-3 row-start-1 flex min-h-11 items-center justify-self-end gap-2 rounded-full bg-white px-3 font-semibold text-black transition-colors hover:bg-red-300 aria-[current=location]:bg-red-300 sm:px-5"
+          className="group col-start-3 row-start-1 flex min-h-11 items-center justify-self-end gap-2 rounded-full bg-(--warm-white) px-3 font-semibold text-(--void) transition-colors hover:bg-(--momentum) aria-[current=location]:bg-(--momentum) sm:px-5"
         >
           Register
           <svg

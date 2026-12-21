@@ -1,0 +1,209 @@
+.format {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--line);
+}
+
+.timeline {
+  display: grid;
+  container-type: inline-size;
+}
+
+.timeline li {
+  display: grid;
+}
+
+.timeline li + li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-content: center;
+  align-items: center;
+  gap: .375rem .875rem;
+  padding: clamp(1.125rem, 4cqw, 1.65rem) clamp(.75rem, 4cqw, 1.75rem);
+  text-align: left;
+  transition: background-color 200ms;
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--action);
+  transform: scaleY(0);
+  transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.row[aria-pressed=true] {
+  background: rgb(255 87 92 / .055);
+}
+
+.row[aria-pressed=true]::before {
+  transform: scaleY(1);
+}
+
+.row:is(:hover, :focus-visible) {
+  background: rgb(247 244 239 / .06);
+}
+
+.number, .date, .calendar button {
+  font: 500 .875rem/1.45 var(--font-ibm-plex-mono), monospace;
+}
+
+.number, .row > svg {
+  color: var(--muted);
+}
+
+.row > svg {
+  grid-area: 1 / -2;
+  transition: color 180ms;
+}
+
+.row:is([aria-pressed=true], :hover, :focus-visible) :is(.number, svg) {
+  color: var(--momentum);
+}
+
+.phase {
+  font-size: clamp(1.25rem, 4.4cqw, 1.625rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.date {
+  grid-column: 2 / -1;
+  color: var(--steady);
+}
+
+.detail {
+  grid-column: 2 / -1;
+  color: rgb(247 244 239 / .75);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@container (min-width: 27rem) {
+  .row { grid-template-columns: auto 1fr auto auto; }
+  .date { grid-area: 1 / 3; }
+  .detail { grid-column-end: -2; }
+}
+
+.panel {
+  --inset: clamp(1rem, 2.5vw, 2rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  background: var(--panel);
+}
+
+.calendar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: .5rem var(--inset) 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.calendar button {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--muted);
+  transition: color 180ms;
+}
+
+.calendar button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  color: var(--warm-white);
+}
+
+.calendar button[aria-pressed=true] svg {
+  color: var(--momentum);
+}
+
+.scale {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scale span {
+  height: .75rem;
+  width: 1px;
+  background: rgb(247 244 239 / .35);
+  transition: background-color 240ms;
+}
+
+.scale span[data-break=true]:not(:last-of-type) {
+  height: .2rem;
+}
+
+.scale span[data-active=true] {
+  background: var(--momentum);
+}
+
+.scale i {
+  position: absolute;
+  translate: -50% 0;
+  width: .5rem;
+  height: .5rem;
+  background: var(--momentum);
+}
+
+.stage, .photo {
+  display: grid;
+  min-width: 0;
+}
+
+.stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.stage > [inert] {
+  opacity: 0;
+}
+
+.photo {
+  align-items: end;
+  position: relative;
+}
+
+.photo figcaption {
+  position: relative;
+  padding: 5rem var(--inset) var(--inset);
+  background: linear-gradient(transparent, rgb(0 0 0 / .84) 56%, #040406);
+}
+
+.venue {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .875rem;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+
+.venue:hover {
+  color: var(--momentum);
+}
+
+@media (width < 56.25rem) {
+  .panel { border-top: 1px solid var(--line); }
+  .chevron { rotate: 90deg; }
+}
+
+@media (width >= 56.25rem) {
+  .format { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .panel { border-left: 1px solid var(--line); }
+}

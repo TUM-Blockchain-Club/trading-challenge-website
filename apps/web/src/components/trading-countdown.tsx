@@ -29,7 +29,7 @@ export function TradingCountdown() {
   const remaining = useSyncExternalStore(subscribe, daysToOpening, () => null);
 
   return (
-    <p className="order-2 mt-4 min-h-5 text-sm text-white/65">
+    <p className="min-h-5 font-mono text-sm text-(--steady)">
       {remaining !== null && remaining > 0 && (
         <>Trading starts in {remaining} {remaining === 1 ? "day" : "days"}</>
       )}

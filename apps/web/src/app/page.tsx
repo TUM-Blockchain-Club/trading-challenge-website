@@ -5,14 +5,17 @@ import { Hero } from "@/components/hero";
 import { Partners } from "@/components/partners";
 import { PrizesJudging } from "@/components/prizes-judging";
 import { Venue } from "@/components/venue";
+import { TradingDayProvider } from "@/components/trading-day";
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="overflow-clip">
-        <Hero />
-        <ChallengeSections />
+      <main id="main-content" className="market-page">
+        <TradingDayProvider>
+          <Hero />
+          <ChallengeSections />
+        </TradingDayProvider>
         <PrizesJudging />
         <Partners />
         <Venue />
