@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { challengeIntro, clubLinks, organizerName } from "@/lib/content";
+import { challengeIntro, clubLinks, notificationLabel, organizerName } from "@/lib/content";
 import { MarketArtwork } from "./market-artwork";
 import styles from "./hero.module.css";
 
@@ -34,8 +34,8 @@ export function Hero() {
         </div>
         <div className={styles.actions}>
           <a href="#register" aria-haspopup="dialog" aria-controls="newsletter" className="market-action">
-            Register
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
+            {notificationLabel}
+            <svg aria-hidden="true" className="max-[20rem]:hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
               <path d="M8 1v13m-5-5 5 5 5-5" />
             </svg>
           </a>
