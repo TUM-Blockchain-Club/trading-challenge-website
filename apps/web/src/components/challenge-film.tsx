@@ -5,7 +5,6 @@ import styles from "./challenge-film.module.css";
 
 const film = "challenge-introduction";
 const source = "/film/introduction.mp4";
-const poster = "/film/poster.webp";
 const trigger = `a[href="?video=${film}"]`;
 
 function play(video: HTMLVideoElement) {
@@ -55,7 +54,6 @@ export function ChallengeFilm() {
       if (modal.open) return;
       overflow = root.style.overflow;
       root.style.overflow = "hidden";
-      player.poster = poster;
       player.src = source;
       modal.showModal();
       syncPreview();
@@ -65,7 +63,6 @@ export function ChallengeFilm() {
       if (overflow === undefined) return;
       player.pause();
       player.removeAttribute("src");
-      player.removeAttribute("poster");
       player.load();
       root.style.overflow = overflow;
       overflow = undefined;
@@ -146,13 +143,12 @@ export function ChallengeFilm() {
           ref={inline}
           aria-label="Trading Challenge 2027 introduction, 35 seconds"
           src={source}
-          poster={poster}
           width={1920}
           height={1080}
           muted
           playsInline
           controls
-          preload="none"
+          preload="metadata"
         >
           <a href={source}>Open the film</a>
         </video>
@@ -180,7 +176,7 @@ export function ChallengeFilm() {
             playsInline
             controls={status === "started"}
             tabIndex={status === "started" ? 0 : -1}
-            preload="none"
+            preload="metadata"
             onPlay={() => setStatus("started")}
             onError={event => {
               if (event.currentTarget.error) setStatus("error");

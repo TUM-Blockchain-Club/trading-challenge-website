@@ -2,7 +2,7 @@
 
 ## Introduction film
 
-The [35-second introduction](public/film/introduction.mp4) follows a participant from registration through the Munich finale. The interface and stage are illustrative. It uses the chrome bulls, the white TBC emblem, Montserrat and IBM Plex Mono. The [poster](public/film/poster.webp) is the closing title at 00:32.92.
+The [35-second introduction](public/film/introduction.mp4) opens with a metallic “21 DAYS” title and 21 animated candlesticks based on the sample Momentum portfolio. The title moves aside to reveal the March calendar. The film follows a participant from registration through the Munich finale and closes with the charging bull. The interface and stage are illustrative. The film uses the white TBC emblem, Montserrat and IBM Plex Mono. Both website players use the film directly without a separate poster.
 
 The web edition uses H.264, 1920 × 1080 at 60 frames per second, stereo AAC and a front-loaded MP4 index for streaming. It includes a synthesized male narration and the original electronic score “After Hours.” It has no subtitle track. Keep the 16:9 composition intact when sizing the players.
 
