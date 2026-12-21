@@ -5,6 +5,7 @@ import styles from "./challenge-film.module.css";
 
 const film = "challenge-introduction";
 const source = "/film/introduction.mp4";
+const poster = "/film/poster.webp";
 const trigger = `a[href="?video=${film}"]`;
 
 function play(video: HTMLVideoElement) {
@@ -13,6 +14,7 @@ function play(video: HTMLVideoElement) {
 }
 
 export function ChallengeFilm() {
+  const inline = useRef<HTMLVideoElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<"ready" | "started" | "error">("ready");
@@ -20,6 +22,31 @@ export function ChallengeFilm() {
   useEffect(() => {
     const modal = dialog.current!;
     const player = video.current!;
+    const preview = inline.current!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let autoplay = true;
+
+    function syncPreview() {
+      if (!visible || document.hidden || modal.open) {
+        if (!preview.paused) {
+          autoplay = preview.muted;
+          preview.pause();
+        }
+      } else if (autoplay && preview.paused && preview.muted && !reduced.matches) {
+        // A manual pause stays paused when the viewer scrolls away and back.
+        autoplay = false;
+        play(preview);
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.75;
+      syncPreview();
+    }, { threshold: 0.75 });
+    observer.observe(preview);
+    document.addEventListener("visibilitychange", syncPreview);
+
     const root = document.documentElement;
     let overflow: string | undefined;
     let opener: HTMLAnchorElement | null = null;
@@ -28,9 +55,10 @@ export function ChallengeFilm() {
       if (modal.open) return;
       overflow = root.style.overflow;
       root.style.overflow = "hidden";
-      player.poster = "/film/poster.webp";
+      player.poster = poster;
       player.src = source;
       modal.showModal();
+      syncPreview();
     }
 
     function unload() {
@@ -67,6 +95,7 @@ export function ChallengeFilm() {
       if (modal.open) return;
       unload();
       setStatus("ready");
+      syncPreview();
       const link = opener ?? document.querySelector<HTMLAnchorElement>(trigger);
       const menu = document.querySelector<HTMLElement>('button[aria-controls="challenge-links"]');
       (link?.getClientRects().length ? link : menu)?.focus({ preventScroll: true });
@@ -86,6 +115,8 @@ export function ChallengeFilm() {
     modal.addEventListener("close", onClose);
     syncLocation();
     return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPreview);
       document.removeEventListener("click", followLink);
       window.removeEventListener("popstate", syncLocation);
       modal.removeEventListener("close", onClose);
@@ -95,56 +126,71 @@ export function ChallengeFilm() {
   }, []);
 
   return (
-    <dialog
-      ref={dialog}
-      className={styles.dialog}
-      aria-labelledby="film-title"
-      onClick={event => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
-      }}
-    >
-      <div className={styles.stage}>
-        <div className={styles.toolbar}>
-          <h2 id="film-title">Challenge introduction</h2>
+    <>
+      <div className={styles.preview}>
+        <video
+          id="film"
+          ref={inline}
+          aria-label="Trading Challenge 2027 introduction, 35 seconds"
+          src={source}
+          poster={poster}
+          width={1920}
+          height={1080}
+          muted
+          playsInline
+          controls
+          preload="none"
+        >
+          <a href={source}>Open the film</a>
+        </video>
+      </div>
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-labelledby="film-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className={styles.stage}>
+          <h2 id="film-title" className="sr-only">Challenge introduction</h2>
           <button type="button" className={styles.close} aria-label="Close video" onClick={() => dialog.current?.close()}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
               <path d="M5 5l14 14M19 5 5 19" />
             </svg>
           </button>
+          <video
+            ref={video}
+            aria-labelledby="film-title"
+            width={1920}
+            height={1080}
+            playsInline
+            controls={status === "started"}
+            tabIndex={status === "started" ? 0 : -1}
+            preload="none"
+            onPlay={() => setStatus("started")}
+            onError={event => {
+              if (event.currentTarget.error) setStatus("error");
+            }}
+          />
+          {status === "ready" && (
+            <button type="button" className={styles.play} aria-label="Play introduction" onClick={() => {
+              video.current?.focus({ preventScroll: true });
+              play(video.current!);
+            }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 3v18l15-9z" />
+              </svg>
+            </button>
+          )}
+          {status === "error" && (
+            <p role="alert" className={styles.error}>
+              This video couldn’t play.
+              <a href={source} download>Download the MP4</a>
+            </p>
+          )}
         </div>
-        <video
-          ref={video}
-          aria-labelledby="film-title"
-          width={1920}
-          height={1080}
-          playsInline
-          controls={status === "started"}
-          tabIndex={status === "started" ? 0 : -1}
-          preload="none"
-          onPlay={() => setStatus("started")}
-          onError={event => {
-            if (event.currentTarget.error) setStatus("error");
-          }}
-        >
-          <track kind="captions" label="English" srcLang="en" src="/film/captions.vtt" />
-        </video>
-        {status === "ready" && (
-          <button type="button" className={styles.play} aria-label="Play introduction" onClick={() => {
-            video.current?.focus({ preventScroll: true });
-            play(video.current!);
-          }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 3v18l15-9z" />
-            </svg>
-          </button>
-        )}
-        {status === "error" && (
-          <p role="alert" className={styles.error}>
-            This video couldn’t play.
-            <a href={source} download>Download the MP4</a>
-          </p>
-        )}
-      </div>
-    </dialog>
+      </dialog>
+    </>
   );
 }

@@ -2,11 +2,11 @@
 
 ## Introduction film
 
-The [48-second introduction](public/film/introduction.mp4) pairs the site's simulated portfolios with original motion graphics and a synthesized instrumental score. The animation uses the two bull renders, the approved white TBC emblem, Montserrat and IBM Plex Mono. The [poster](public/film/poster.webp) uses the opening ribbon geometry. The [English captions](public/film/captions.vtt) describe the score and on-screen story.
+The [35-second introduction](public/film/introduction.mp4) follows a participant from registration through the Munich finale. The interface and stage are illustrative. It uses the chrome bulls, the white TBC emblem, Montserrat and IBM Plex Mono. The [poster](public/film/poster.webp) is the closing title at 00:32.92.
 
-The web edition uses H.264, 1920 × 1080 at 30 frames per second, AAC stereo and a front-loaded MP4 index for streaming. Preserve the financial example and the distinction between the trading dates and the Munich finale when editing the film.
+The web edition uses H.264, 1920 × 1080 at 60 frames per second, stereo AAC and a front-loaded MP4 index for streaming. It includes a synthesized male narration and the original electronic score “After Hours.” It has no subtitle track. Keep the 16:9 composition intact when sizing the players.
 
-The Audimax shot at 00:36–00:40 uses a crop of [Albert Ottenbacher’s photograph of the Wienandsbau](https://commons.wikimedia.org/wiki/File:TU_M%C3%BCnchen_Wienandsbau_101_4188.jpg), available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The photograph and its crop retain that license. The credit appears on screen and in the film metadata.
+The Audimax shot at 00:22–00:26 uses a tinted crop of [Albert Ottenbacher’s photograph of the Wienandsbau](https://commons.wikimedia.org/wiki/File:TU_M%C3%BCnchen_Wienandsbau_101_4188.jpg), available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The photograph and its crop retain that license. The credit appears on screen and in the film metadata.
 
 ## Bull renders
 
