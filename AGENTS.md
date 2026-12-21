@@ -34,6 +34,7 @@ standard workflows change.
 │   └── README.md             # Context index and known content conflicts
 ├── apps/
 │   └── web/                  # Next.js landing website deployed to Vercel
+│       ├── ARTWORK.md        # Market grid bull renders and generation prompts
 │       ├── public/brand/     # Approved TBC marks and provenance
 │       ├── public/venue/     # Audimax photos, maps and attribution
 │       └── src/
@@ -61,9 +62,11 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The subject is the TBC Trading Challenge. The audience is student,
   discretionary, and systematic traders; the landing page's job is to explain
   the competition credibly and drive registration interest.
-- The hero is the design baseline for the whole site: near-black trading-screen
-  surfaces, signal red and TBC violet light on a black chrome market bull,
-  solid warm-white type and prominent event dates. Avoid gradients on text.
+- Use the Market grid throughout. On desktop a chrome bull sits between two
+  portfolio plots in a 3 / 6 / 3 split, above two equal text columns. On phones
+  the title comes first. Keep near-black surfaces, solid warm-white headings,
+  red and violet light, 1px rules and the 24px graph grid in the artwork.
+  Keep Momentum rose with square markers and Steady violet with circles.
 - Use Montserrat for display/body copy and IBM Plex Mono for market data,
   labels, and utility text. Keep the interface editorial and precise rather
   than resembling a generic crypto dashboard.
@@ -116,12 +119,14 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
 - The compact static footer contains the white emblem, organizer name, copyright, imprint and a back-to-top link. Registration points visitors to the club’s existing newsletter form until entries open. A newsletter subscription does not enter the competition.
-- The hero pairs `public/market-bull.webp` (original generated artwork) with the trading and finale dates, Register and Partner with us. The countdown uses Munich calendar days. Keep the partnership email and club links in `src/lib/content.ts`.
-- The format timeline follows the hero. `scoring-demo.tsx` compares two simulated portfolios using `src/lib/simulation.ts`. The daily Sharpe example is illustrative. Official scoring rules remain open.
+- `hero.tsx` and `market-artwork.tsx` pair `public/grid-bull.webp` with the trading and finale dates, Register and Partner with us. Registration uses `public/point-bull.webp`. See [artwork notes](apps/web/ARTWORK.md). Keep the partnership email and club links in `src/lib/content.ts`.
+- `trading-day.tsx` shares a single day across the hero, price chart and scoring demo. Start on day 21 and advance only on request, stepping every 350 ms until day 21. Seeking pauses playback. `use-chart-scrub.ts` separates horizontal scrubbing from vertical scrolling.
+- `challenge-format.tsx` swaps the trading chart and credited Audimax photograph. Its calendar preserves the gap between March 21 and April 3. The format countdown uses Munich calendar days.
+- `scoring-demo.tsx` uses `src/lib/simulation.ts` for cumulative returns, daily changes and rankings. Keep the day 21 table separate from the selected day. The daily Sharpe example is illustrative. Official scoring rules remain open.
 - The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Register button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Register link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.
 - `venue.tsx` links to Google Maps and [TUM room 0509.EG.980](https://nav.tum.de/room/0509.EG.980). `venue-views.tsx` pairs manual photo controls with Munich and campus map views. Preserve the 4:3 map extent, marker coordinates and visible credits. See `apps/web/public/venue/README.md`.
-- Audience cards use compact icon-and-text rows.
-- Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. The university outreach cards pair each audience description with its own icon. Use at least 14px for visible interface text.
+- Audience columns use technical illustrations from `audience-drawing.tsx`. The wireframe cup in `prizes-judging.tsx` accompanies the sponsorship goal.
+- Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. Use at least 14px for visible interface text.
 
 ## Commands
 

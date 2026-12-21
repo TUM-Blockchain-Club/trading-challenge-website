@@ -10,7 +10,7 @@ const photos = [
   { name: "courtyard", id: 4215, alt: "Glass and concrete architecture looking up from the Audimax courtyard" },
 ];
 
-const frame = "relative aspect-4/3 overflow-hidden rounded-2xl bg-(--panel) ring-1 ring-white/15";
+const frame = "relative aspect-4/3 overflow-hidden bg-(--panel)";
 const credit = "mt-3 text-sm leading-6 text-white/65 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-white";
 
 export function VenueGallery() {
@@ -20,7 +20,11 @@ export function VenueGallery() {
   return (
     <figure aria-label="Audimax photos">
       <div className={frame}>
-        <Image src={`/venue/${photo.name}.webp`} alt={photo.alt} fill sizes="(min-width: 1376px) 632px, (min-width: 768px) 46vw, 95vw" className="object-cover" />
+        {photos.map((item, i) => (
+          <Image key={item.name} src={`/venue/${item.name}.webp`} alt={i === index ? item.alt : ""} fill
+            sizes="(min-width: 1376px) 640px, (min-width: 768px) 46vw, 95vw"
+            className={cn("object-cover motion-safe:transition-opacity motion-safe:duration-240", i !== index && "opacity-0")} />
+        ))}
         <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
           <span aria-live="polite" aria-atomic="true" className="rounded-full bg-black/85 px-3 py-1.5 font-mono text-sm">
             {index + 1} / {photos.length}
@@ -68,7 +72,7 @@ export function VenueMap() {
         <div className={frame}>
           {views.map(({ name, file, x, y, landmarks }, i) => (
             <div key={file} aria-hidden={selected !== i}
-              className={cn("absolute inset-0 motion-safe:transition-opacity motion-safe:duration-300", selected !== i && "opacity-0")}>
+              className={cn("absolute inset-0 motion-safe:transition-opacity motion-safe:duration-240", selected !== i && "opacity-0")}>
               <Image src={`/venue/${file}.webp`} alt={`TUM Audimax on the ${name} map`} fill unoptimized />
               {landmarks.map(({ label, x, y }, j) => (
                 <span key={label} style={{ left: x + "%", top: y + "%" }}
@@ -79,7 +83,7 @@ export function VenueMap() {
               ))}
               <span className="absolute size-4 -translate-1/2 rounded-full border-2 border-white bg-red-500 ring-8 ring-red-500/25"
                 style={{ left: x + "%", top: y + "%" }}>
-                <span className={cn("absolute rounded-lg bg-red-400 px-3 py-1 text-sm font-bold text-black shadow-lg",
+                <span className={cn("absolute bg-(--momentum) px-3 py-1 text-sm font-bold text-black",
                   file === "campus" ? "top-1/2 left-7 -translate-y-1/2" : "bottom-7 left-1/2 -translate-x-1/2")}>
                   Audimax
                 </span>
