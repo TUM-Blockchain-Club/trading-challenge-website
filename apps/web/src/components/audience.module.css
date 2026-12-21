@@ -1,0 +1,180 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  scroll-margin-top: clamp(6.25rem, 11vw, 8.25rem);
+}
+
+.card {
+  --padding: clamp(1.25rem, 2.2vw, 2rem);
+  --active: 0;
+  --accent: var(--steady);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(20rem, 27vw, 23rem);
+  padding: var(--padding);
+  background-color: color-mix(in srgb, var(--accent) calc(var(--active) * 6%), transparent);
+  transition: background-color .24s;
+}
+
+.card + .card { border-left: 1px solid var(--grid-rule); }
+.card:nth-child(2) { --accent: var(--momentum); }
+
+.number {
+  position: absolute;
+  top: var(--padding);
+  left: var(--padding);
+  font: 400 .875rem/1 var(--font-ibm-plex-mono), monospace;
+}
+
+.stage {
+  position: relative;
+  flex: 1 0 7rem;
+  margin-block: .5rem 1.25rem;
+  pointer-events: none;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--steady);
+}
+
+.card button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  text-wrap: balance;
+  gap: .75rem;
+  width: 100%;
+  min-height: 44px;
+  margin-block: -.5rem;
+  font-size: clamp(1.125rem, 1.9vw, 1.625rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  cursor: pointer;
+}
+
+.card button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card button svg {
+  flex: none;
+  transition: transform .3s ease-out;
+}
+
+.card[data-open="true"] button svg { transform: rotate(180deg); }
+.card button:focus-visible { outline: none; }
+.card:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.description {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows .35s ease, opacity .22s, visibility .35s;
+}
+
+.description p { overflow: hidden; min-height: 0; }
+.description span { display: block; padding-top: .75rem; line-height: 1.55; color: #d5ceda; text-wrap: pretty; }
+
+.card[data-open="true"] .description {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.card:is([data-open="true"], :has(:focus-visible)) { --active: 1; }
+@media (hover: hover) {
+  .card:hover { --active: 1; }
+}
+
+.card :is(.number, button svg) { color: color-mix(in srgb, var(--accent) calc(var(--active) * 100%), var(--warm-white)); }
+
+/* A narrow band of light follows the pointer across the 21 sessions.
+   The same range selects a contour on the surface and a campus column. */
+.slice {
+  --delta: calc(var(--i) - 10 * var(--x, 0));
+  --distance: max(var(--delta), -1 * var(--delta));
+  --light: calc(var(--active) * clamp(0, 1 - var(--distance) / 2.75, 1));
+}
+
+.candle rect:first-of-type { fill-opacity: calc(.22 + var(--light) * .78); }
+.guide { opacity: calc(var(--light) * var(--light) * .85); }
+.trend { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--active)); }
+.contour { stroke-width: 1; opacity: .78; }
+.plane { opacity: var(--light); fill-opacity: .3; }
+.construction { opacity: calc(.25 + var(--active) * .5); }
+.column { color: var(--momentum); stroke-width: calc(1px + var(--light) * .8px); }
+.column path:first-child { fill: color-mix(in srgb, currentColor calc(var(--light) * 45%), #231015); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .trend { transition: stroke-dashoffset .65s ease-in-out; }
+  .candle {
+    transform: translateY(calc(-10px * var(--light)));
+    transition: transform .16s ease-out;
+  }
+  .mesh {
+    transform-origin: 50% 67%;
+    transform: skewX(calc(var(--x, 0) * -9deg)) scaleY(calc(1 + var(--active) * .08 - var(--y, 0) * .1));
+    transition: transform .28s ease-out;
+  }
+  .roof, .steps, .column { transition: transform .35s cubic-bezier(.2,.8,.25,1); }
+  .roof {
+    transform: translate(calc(var(--x, 0) * 14px), calc(-7px * var(--active) + var(--y, 0) * 3px));
+  }
+  .steps { transform: translate(calc(var(--x, 0) * -8px), calc(15px * var(--active))); }
+  .column { transform: translateY(calc(6px * var(--active) - 8px * var(--light))); }
+}
+
+/* Reserve equal space for open descriptions across a row. */
+@media (width >= 60rem) {
+  .description span { min-height: calc(3lh + .75rem); }
+}
+
+@media (60rem <= width < 76rem) {
+  .description span { min-height: calc(4lh + .75rem); }
+  .stage { flex-basis: 6rem; }
+}
+
+@media (width < 60rem) {
+  .grid { grid-template-columns: 1fr; }
+  .card {
+    min-height: 18.5rem;
+    --padding: clamp(1.25rem, 5vw, 2rem);
+  }
+  .card + .card { border-left: 0; border-top: 1px solid var(--grid-rule); }
+  .card + .card::after {
+    inset: var(--joint-outset) var(--joint-outset) auto;
+    border-right: var(--joint);
+  }
+  .card button { font-size: clamp(1.25rem, 5.5vw, 1.5rem); }
+  .stage { flex-basis: 6rem; margin-block: .5rem 1rem; }
+}
+
+@media (40rem <= width < 60rem) {
+  .card {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    column-gap: 2rem;
+    align-content: center;
+    min-height: 15rem;
+    --padding: 1.5rem;
+  }
+  .stage { grid-area: 1 / 1 / 3; min-height: 10rem; margin: 0; }
+  .card h3 { align-self: end; }
+  .description { align-self: start; }
+}
+
+@media (scripting: none) {
+  .description { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  .card button { cursor: auto; }
+  .card button svg { display: none; }
+}

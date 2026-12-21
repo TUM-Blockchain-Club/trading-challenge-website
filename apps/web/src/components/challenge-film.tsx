@@ -13,6 +13,7 @@ function play(video: HTMLVideoElement) {
 }
 
 export function ChallengeFilm() {
+  const inline = useRef<HTMLVideoElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<"ready" | "started" | "error">("ready");
@@ -20,6 +21,31 @@ export function ChallengeFilm() {
   useEffect(() => {
     const modal = dialog.current!;
     const player = video.current!;
+    const preview = inline.current!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let autoplay = true;
+
+    function syncPreview() {
+      if (!visible || document.hidden || modal.open) {
+        if (!preview.paused) {
+          autoplay = preview.muted;
+          preview.pause();
+        }
+      } else if (autoplay && preview.paused && preview.muted && !reduced.matches) {
+        // A manual pause stays paused when the viewer scrolls away and back.
+        autoplay = false;
+        play(preview);
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.75;
+      syncPreview();
+    }, { threshold: 0.75 });
+    observer.observe(preview);
+    document.addEventListener("visibilitychange", syncPreview);
+
     const root = document.documentElement;
     let overflow: string | undefined;
     let opener: HTMLAnchorElement | null = null;
@@ -28,16 +54,15 @@ export function ChallengeFilm() {
       if (modal.open) return;
       overflow = root.style.overflow;
       root.style.overflow = "hidden";
-      player.poster = "/film/poster.webp";
       player.src = source;
       modal.showModal();
+      syncPreview();
     }
 
     function unload() {
       if (overflow === undefined) return;
       player.pause();
       player.removeAttribute("src");
-      player.removeAttribute("poster");
       player.load();
       root.style.overflow = overflow;
       overflow = undefined;
@@ -58,6 +83,17 @@ export function ChallengeFilm() {
       play(player);
     }
 
+    function focusFilmLink() {
+      const link = opener ?? document.querySelector<HTMLAnchorElement>(trigger);
+      link?.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    function afterBack() {
+      // Wait until the browser has restored the previous section anchor.
+      requestAnimationFrame(focusFilmLink);
+    }
+
     function syncLocation() {
       if (new URL(location.href).searchParams.get("video") === film) show();
       else if (modal.open) modal.close();
@@ -67,18 +103,20 @@ export function ChallengeFilm() {
       if (modal.open) return;
       unload();
       setStatus("ready");
-      const link = opener ?? document.querySelector<HTMLAnchorElement>(trigger);
-      const menu = document.querySelector<HTMLElement>('button[aria-controls="challenge-links"]');
-      (link?.getClientRects().length ? link : menu)?.focus({ preventScroll: true });
+      syncPreview();
 
       // Only a click from this page created a history entry we can safely go back to.
       const url = new URL(location.href);
-      if (url.searchParams.get("video") !== film) return;
-      if (history.state?.challengeFilm) history.back();
-      else {
+      if (url.searchParams.get("video") === film) {
+        if (history.state?.challengeFilm) {
+          window.addEventListener("popstate", afterBack, { once: true });
+          history.back();
+          return;
+        }
         url.searchParams.delete("video");
         history.replaceState(null, "", url);
       }
+      focusFilmLink();
     }
 
     document.addEventListener("click", followLink);
@@ -86,8 +124,11 @@ export function ChallengeFilm() {
     modal.addEventListener("close", onClose);
     syncLocation();
     return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPreview);
       document.removeEventListener("click", followLink);
       window.removeEventListener("popstate", syncLocation);
+      window.removeEventListener("popstate", afterBack);
       modal.removeEventListener("close", onClose);
       if (modal.open) modal.close();
       unload();
@@ -95,56 +136,70 @@ export function ChallengeFilm() {
   }, []);
 
   return (
-    <dialog
-      ref={dialog}
-      className={styles.dialog}
-      aria-labelledby="film-title"
-      onClick={event => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
-      }}
-    >
-      <div className={styles.stage}>
-        <div className={styles.toolbar}>
-          <h2 id="film-title">Challenge introduction</h2>
+    <>
+      <div className={styles.preview}>
+        <video
+          id="film"
+          ref={inline}
+          aria-label="Trading Challenge 2027 introduction, 35 seconds"
+          src={source}
+          width={1920}
+          height={1080}
+          muted
+          playsInline
+          controls
+          preload="metadata"
+        >
+          <a href={source}>Open the film</a>
+        </video>
+      </div>
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-labelledby="film-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className={styles.stage}>
+          <h2 id="film-title" className="sr-only">Challenge introduction</h2>
           <button type="button" className={styles.close} aria-label="Close video" onClick={() => dialog.current?.close()}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
               <path d="M5 5l14 14M19 5 5 19" />
             </svg>
           </button>
+          <video
+            ref={video}
+            aria-labelledby="film-title"
+            width={1920}
+            height={1080}
+            playsInline
+            controls={status === "started"}
+            tabIndex={status === "started" ? 0 : -1}
+            preload="metadata"
+            onPlay={() => setStatus("started")}
+            onError={event => {
+              if (event.currentTarget.error) setStatus("error");
+            }}
+          />
+          {status === "ready" && (
+            <button type="button" className={styles.play} aria-label="Play introduction" onClick={() => {
+              video.current?.focus({ preventScroll: true });
+              play(video.current!);
+            }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 3v18l15-9z" />
+              </svg>
+            </button>
+          )}
+          {status === "error" && (
+            <p role="alert" className={styles.error}>
+              This video couldn’t play.
+              <a href={source} download>Download the MP4</a>
+            </p>
+          )}
         </div>
-        <video
-          ref={video}
-          aria-labelledby="film-title"
-          width={1920}
-          height={1080}
-          playsInline
-          controls={status === "started"}
-          tabIndex={status === "started" ? 0 : -1}
-          preload="none"
-          onPlay={() => setStatus("started")}
-          onError={event => {
-            if (event.currentTarget.error) setStatus("error");
-          }}
-        >
-          <track kind="captions" label="English" srcLang="en" src="/film/captions.vtt" />
-        </video>
-        {status === "ready" && (
-          <button type="button" className={styles.play} aria-label="Play introduction" onClick={() => {
-            video.current?.focus({ preventScroll: true });
-            play(video.current!);
-          }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 3v18l15-9z" />
-            </svg>
-          </button>
-        )}
-        {status === "error" && (
-          <p role="alert" className={styles.error}>
-            This video couldn’t play.
-            <a href={source} download>Download the MP4</a>
-          </p>
-        )}
-      </div>
-    </dialog>
+      </dialog>
+    </>
   );
 }

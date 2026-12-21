@@ -1,4 +1,5 @@
 import { NewsletterDialog } from "./newsletter-dialog";
+import { RegistrationBull } from "./registration-bull";
 import Image from "next/image";
 import { clubLinks, faqs, organizerName } from "@/lib/content";
 
@@ -37,10 +38,7 @@ export function FinalSections() {
             </svg>
           </a>
         </div>
-        <div className="market-field border-y border-(--line)">
-          <Image src="/point-bull.webp" alt="" width={1774} height={887} unoptimized
-            className="market-drawing w-full mix-blend-screen" />
-        </div>
+        <RegistrationBull />
       </section>
 
       <NewsletterDialog />

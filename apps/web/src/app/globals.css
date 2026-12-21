@@ -13,11 +13,26 @@
   --warm-white: #f7f4ef;
   --muted: #a6a0ad;
   --line: rgb(247 244 239 / 0.12);
+  --grid-rule: rgb(247 244 239 / 0.23);
+  /* Odd widths put the middle pixel of each square on the 1px rule. */
+  --joint-size: 11px;
+  --joint-radius: calc((var(--joint-size) - 1px) / 2);
+  --joint-outset: calc(-1px - var(--joint-radius));
+  --joint: var(--joint-size) solid white;
   --graph-paper: linear-gradient(90deg, #f7f4ef0e 1px, transparent 1px),
     linear-gradient(#f7f4ef0e 1px, transparent 1px);
   --gutter: clamp(1.25rem, 3.8vw, 3rem);
+  --header-offset: 4rem;
   --background: var(--void);
   --foreground: var(--warm-white);
+}
+
+@media (width < 64rem) {
+  :root { --header-offset: 3.5rem; }
+}
+
+@media (width < 48rem) {
+  :root { --joint-size: 9px; }
 }
 
 @theme inline {
@@ -45,7 +60,7 @@ body {
 html {
   background: var(--void);
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: var(--header-offset);
 }
 
 a,
@@ -75,7 +90,7 @@ summary {
   max-width: 86rem;
   margin-inline: auto;
   background: var(--void);
-  box-shadow: 0 0 0 1px var(--line);
+  box-shadow: 0 0 0 1px var(--grid-rule);
 }
 
 .market-section {
@@ -89,17 +104,48 @@ summary {
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: var(--line);
+  background: var(--grid-rule);
   transform-origin: left;
 }
 
-.market-section::after {
+/* Keep the joints above adjacent panels and independent of line animations. */
+.market-section::after,
+.market-frame::after,
+.market-frame > * + *::after,
+.market-field::after {
   content: "";
   position: absolute;
-  inset: -3px auto auto var(--gutter);
-  width: 7px;
-  height: 7px;
-  background: var(--muted);
+  height: var(--joint-size);
+  border-inline: var(--joint);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.market-section::after {
+  top: calc(-1 * var(--joint-radius));
+  inset-inline: calc(var(--gutter) - var(--joint-radius));
+}
+
+.market-frame,
+.market-field {
+  position: relative;
+  border: 1px solid var(--grid-rule);
+}
+
+.market-frame::after,
+.market-field::after {
+  inset: auto var(--joint-outset) var(--joint-outset);
+}
+
+/* Multi-column frames mark each divider where it meets the bottom rule. */
+.market-frame > * + * {
+  position: relative;
+}
+
+.market-frame > * + *::after {
+  bottom: var(--joint-outset);
+  left: var(--joint-outset);
+  border-right: 0;
 }
 
 .market-field {
@@ -112,9 +158,12 @@ summary {
   @media (prefers-reduced-motion: no-preference) {
     .market-section {
       view-timeline-name: --section;
+      /* Both squares stay connected while the brighter line draws in. */
+      box-shadow: inset 0 1px var(--line);
     }
 
     .market-section::before {
+      background: var(--line);
       animation: section-line linear both;
       animation-timeline: --section;
       animation-range: entry 0% entry 30%;
@@ -170,52 +219,6 @@ summary {
 }
 
 .market-action:hover { background: var(--momentum); }
-
-.film-preview {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .375rem;
-  height: clamp(13.5rem, 27vw, 23rem);
-  border-top: 1px solid var(--line);
-  background: #06050b;
-  font-size: clamp(1.125rem, 2vw, 1.75rem);
-  font-weight: 550;
-  letter-spacing: -.025em;
-  outline-offset: -4px;
-}
-
-.film-preview img {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .75s cubic-bezier(.22, 1, .36, 1);
-}
-
-.film-play {
-  width: clamp(3.25rem, 5.75vw, 5rem);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  margin-bottom: .65rem;
-  border-radius: 50%;
-  background: var(--warm-white);
-  color: var(--void);
-  transition: background .2s;
-}
-
-.film-preview:is(:hover, :focus-visible) .film-play { background: var(--momentum); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .film-preview:is(:hover, :focus-visible) img { transform: scale(1.045); }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-candle {
