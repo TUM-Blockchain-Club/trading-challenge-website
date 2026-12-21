@@ -1,14 +1,21 @@
 "use client";
 
-import { type CSSProperties, type ReactNode } from "react";
+import { useInView } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { portfolios, sampleCloses } from "@/lib/simulation";
-import { useTradingDay } from "./trading-day";
 import styles from "./hero.module.css";
 
 const last = sampleCloses.length;
 const x = (n: number) => 12 + n * 212 / last;
 const y = (close: number) => 207 - (close - 100) * 8.15;
 const change = (close: number) => `${close >= 100 ? "+" : ""}${(close - 100).toFixed(1)}%`;
+const motionPreference = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function subscribeToMotion(update: () => void) {
+  const preference = motionPreference();
+  preference.addEventListener("change", update);
+  return () => preference.removeEventListener("change", update);
+}
 
 // Both leading edges use the same return scale. Receding lines are decorative.
 const series = portfolios.map(({ name, closes }, i) => {
@@ -29,8 +36,10 @@ function PortfolioPanel({ index, day }: { index: number; day: number }) {
   const { name, values, points, contours } = series[index];
   const square = index === 0;
   const close = values[day];
+  const position = x(day) / 2.4 + "%";
   return (
-    <div className={square ? styles.momentum : styles.steady}>
+    <div className={square ? styles.momentum : styles.steady}
+      style={{ "--position": position, "--level": y(close) / 3 + "%" } as CSSProperties}>
       <svg aria-hidden="true" viewBox="0 0 240 300" preserveAspectRatio="none" className={styles.plot}>
         <g fill="none" stroke="currentColor" strokeLinejoin="round">
           <g strokeWidth=".85" strokeDasharray={square ? undefined : "1 3"} strokeLinecap="round">
@@ -39,12 +48,11 @@ function PortfolioPanel({ index, day }: { index: number; day: number }) {
             ))}
           </g>
           <polyline points={points.join(" ")} strokeWidth="2" opacity=".32" vectorEffect="non-scaling-stroke" />
-          <polyline points={points.slice(0, day + 1).join(" ")} strokeWidth="2.25" vectorEffect="non-scaling-stroke" />
-          <line x1={x(day)} x2={x(day)} y2="300" opacity=".6" strokeDasharray="3 5" />
+          <polyline className={styles.trace} points={points.join(" ")} strokeWidth="2.25" vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
-      <span className={styles.cursor} aria-hidden="true"
-        style={{ left: x(day) / 2.4 + "%", "--level": y(close) / 3 + "%" } as CSSProperties} />
+      <span className={styles.guide} aria-hidden="true" />
+      <span className={styles.cursor} aria-hidden="true" />
       <div className={styles.readout}>
         <span className={styles.key}><span>{name}</span></span>
         <span className="sr-only">Cumulative return on day {day}</span>
@@ -55,34 +63,40 @@ function PortfolioPanel({ index, day }: { index: number; day: number }) {
 }
 
 export function MarketArtwork({ children }: { children: ReactNode }) {
-  const { day, playing, seek, togglePlayback } = useTradingDay();
-  const progress = (day - 1) / (last - 1);
+  const artwork = useRef<HTMLElement>(null);
+  const visible = useInView(artwork);
+  const reducedMotion = useSyncExternalStore(subscribeToMotion, () => motionPreference().matches, () => false);
+  const [paused, setPaused] = useState(false);
+  const [session, setSession] = useState(1);
+  const day = reducedMotion ? last : session;
+
+  // Keep the decorative loop independent of the visitor’s selections below.
+  useEffect(() => {
+    if (!visible || reducedMotion || paused) return;
+    const timer = window.setTimeout(() => {
+      setSession(day === last ? 1 : day + 1);
+    }, day === last ? 2400 : 350);
+    return () => window.clearTimeout(timer);
+  }, [day, visible, reducedMotion, paused]);
+
+  const action = paused ? "Resume portfolio animation" : "Pause portfolio animation";
   return (
-    <figure className={styles.artwork} style={{ "--progress": progress * 100 + "%" } as CSSProperties}>
-      <div className={styles.field}>
-        <PortfolioPanel index={0} day={day} />
-        <div className={styles.bull}>{children}</div>
-        <PortfolioPanel index={1} day={day} />
-      </div>
-      <figcaption className={styles.controls}>
-        <button type="button" className={styles.play} onClick={togglePlayback}
-          aria-label={playing ? "Pause portfolio demo" : day === last ? "Replay portfolio demo" : "Play portfolio demo"}>
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-            <path d={playing ? "M3 2h3v12H3zm7 0h3v12h-3z" : "M3 1v14l11-7z"} />
-          </svg>
+    <figure
+      ref={artwork}
+      className={styles.artwork}
+      aria-label="Simulated portfolio returns"
+      data-advancing={day > 1}
+      style={{ "--progress": (day - 1) / (last - 1) * 100 + "%" } as CSSProperties}
+    >
+      <PortfolioPanel index={0} day={day} />
+      <div className={styles.bull}>{children}</div>
+      <PortfolioPanel index={1} day={day} />
+      {!reducedMotion && (
+        <button type="button" className={styles.motionToggle} title={action} aria-label={action}
+          onClick={() => setPaused(value => !value)}>
+          <span>{action}</span>
         </button>
-        <span className={styles.day}>Demo · Day {String(day).padStart(2, "0")}<span> / {last}</span></span>
-        <input type="range" min="1" max={last} value={day} className="day-slider"
-          aria-label="Portfolio demo day"
-          aria-valuetext={`Day ${day} of ${last}. ${series.map(p => p.name + " " + change(p.values[day])).join(", ")}`}
-          onChange={event => seek(event.currentTarget.valueAsNumber)} />
-        <a href="#scoring" className={styles.compare} aria-label="Compare portfolios">
-          <span>Compare<span> portfolios</span></span>
-          <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <path d="M1 8h13M8 2l6 6-6 6" />
-          </svg>
-        </a>
-      </figcaption>
+      )}
     </figure>
   );
 }

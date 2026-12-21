@@ -52,7 +52,7 @@
   text-wrap: pretty;
 }
 
-.dates, .actions, .contact, .compare, .controls {
+.dates, .actions, .contact {
   display: flex;
   align-items: center;
 }
@@ -86,7 +86,7 @@
   transition: color .2s;
 }
 
-.contact, .compare {
+.contact {
   min-height: 44px;
   font-weight: 600;
   font-size: clamp(.875rem, 1.3vw, 1rem);
@@ -95,19 +95,17 @@
   transition: color .2s;
 }
 
-.contact:hover, .compare:hover, .dates a:hover strong, .play:hover { color: var(--momentum); }
+.contact:hover, .dates a:hover strong { color: var(--momentum); }
 
 .artwork {
   grid-column: 1 / -1;
   grid-row: 1;
-}
-
-.field {
+  position: relative;
   display: grid;
   overflow: clip;
   grid-template-columns: 1fr 2fr 1fr;
   height: clamp(15rem, min(29vw, 44svh), 25rem);
-  border-top: 1px solid var(--line);
+  border-block: 1px solid var(--line);
   background: black;
 }
 
@@ -137,7 +135,7 @@
 .momentum::after, .steady::after {
   content: "";
   position: absolute;
-  bottom: -4px;
+  bottom: 0;
   right: -4px;
   height: 7px;
   width: 7px;
@@ -170,8 +168,19 @@
 }
 .key { display: flex; align-items: center; gap: .5rem; text-transform: uppercase; }
 .key::before, .cursor { content: ""; width: .56rem; height: .56rem; background: currentColor; }
+.trace { clip-path: inset(0 calc(100% - var(--position)) 0 0); }
+
+.guide {
+  position: absolute;
+  inset: 0 auto 0 var(--position);
+  width: 1px;
+  opacity: .6;
+  background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 8px);
+}
+
 .cursor {
   position: absolute;
+  left: var(--position);
   top: calc(var(--level) + var(--plot-offset));
   translate: -50% -50%;
   width: .85rem;
@@ -234,34 +243,32 @@
   .hero:has(.dates a:last-child:hover) .campus { opacity: 1; }
 }
 
-.controls {
-  padding: .3rem var(--gutter);
-  gap: clamp(1rem, 2.5vw, 2rem);
-  border-block: 1px solid var(--line);
-  background: var(--panel);
+.motionToggle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  outline-offset: -3px;
 }
 
-.play {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-left: -12px;
-  margin-right: clamp(-2rem, -2.5vw, -1rem);
+.motionToggle span {
+  opacity: 0;
+  padding: .5rem .75rem;
+  background: var(--void);
+  font-size: .875rem;
 }
 
-.day {
-  font: 500 .875rem/1.35 var(--font-ibm-plex-mono), monospace;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
+.motionToggle:focus-visible span { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .plot { animation: trace .8s cubic-bezier(.22, 1, .36, 1); }
   .cursor, .bull > img { animation: illuminate .8s ease-out; }
-  .bull::after { transition: background-position .28s ease-out; }
-  .compare svg, .contact svg, .actions svg { transition: transform .18s ease-out; }
-  .compare:hover svg { transform: translateX(3px); }
+  .artwork[data-advancing="true"] {
+    .trace { transition: clip-path .35s linear; }
+    .guide { transition: left .35s linear; }
+    .cursor { transition: left .35s linear, top .35s linear; }
+    .bull::after { transition: background-position .35s linear; }
+  }
+  .actions svg { transition: transform .18s ease-out; }
   .actions a:first-child:hover svg { transform: translateY(3px); }
   .contact:hover svg { transform: translate(2px, -2px); }
   @keyframes trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -273,7 +280,7 @@
 }
 
 @media (min-width: 48rem) and (max-height: 49.99rem) {
-  .field { height: clamp(14rem, min(29vw, 40svh), 19rem); }
+  .artwork { height: clamp(14rem, min(29vw, 40svh), 19rem); }
   .heading, .details { padding-block: 1.75rem; gap: 1.125rem; }
   .heading h1 { font-size: min(8.55vw, 14svh, 6.5rem); }
   .readout strong { font-size: min(2.7vw, 1.875rem); }
@@ -283,8 +290,7 @@
   .hero { grid-template-columns: minmax(0, 1fr); }
   .heading { padding: 1.25rem var(--gutter); gap: .75rem; border: 0; }
   .heading h1 { font-size: min(15.8vw, 4.75rem); }
-  .artwork { grid-row: auto; }
-  .field { grid-template-columns: 21% 58% 21%; height: clamp(10.75rem, 51vw, 18rem); }
+  .artwork { grid-row: auto; grid-template-columns: 21% 58% 21%; height: clamp(10.75rem, 51vw, 18rem); }
   .momentum, .steady { --plot-offset: 7%; }
   .bull { overflow: visible; z-index: 1; mix-blend-mode: screen; }
   .bull > img {
@@ -296,9 +302,6 @@
     max-width: none;
     pointer-events: none;
   }
-  .controls { gap: .75rem; padding-block: 0; }
-  .play { margin-right: -.75rem; }
-  .day span, .compare span span { display: none; }
   .readout { display: flex; gap: .3rem; left: .5rem; top: .5rem; z-index: 2; }
   .steady .readout { bottom: .5rem; right: .5rem; }
   .readout strong { font-size: clamp(.875rem, 3.8vw, 1.25rem); }
@@ -311,12 +314,8 @@
 }
 
 @media (max-width: 24rem) {
-  .controls { padding-inline: .75rem; gap: .5rem; }
-  .play { margin-right: -.5rem; }
-  .day { letter-spacing: -.04em; }
   .dates, .actions { column-gap: .875rem; }
   .dates a + a { padding-left: .875rem; }
-  .compare { gap: .25rem; }
   .actions a:first-child { padding-inline: .75rem; gap: .5rem; }
   .contact { gap: .25rem; }
 }

@@ -116,7 +116,7 @@
     "Adapt the 21st Location Card (7902), Expanded Map (21987) and Gallery 6 (682) for the Munich finale. Use locally rendered maps, a fixed Audimax pin and manual photo controls.",
     "Use the Market grid. Split the artwork into 3 / 6 / 3 columns above two equal text blocks. Put the title first on phones. Draw 24px graph paper on the artwork and separate sections with 1px rules.",
     "Show Momentum in rose with squares and Steady in violet with circles. Preserve both identities and day 21 rankings while changing the selected day.",
-    "Reveal the traces in 800ms. Replay advances every 350ms only after a user action. Change phase in 240ms and the ranking selector in 220ms. Reorder rows in 380ms. Respect reduced motion."
+    "Reveal the traces in 800ms. Loop the visible hero every 21 days at 350ms per step with a 2.4s hold at the end. The format and scoring charts replay on request. Change phase in 240ms and the ranking selector in 220ms. Reorder rows in 380ms. Respect reduced motion."
   ],
   "evidence": [
     {
