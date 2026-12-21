@@ -29,3 +29,7 @@ pnpm build
 
 Import the GitHub repository into Vercel and set **Root Directory** to
 `apps/web`. Vercel will detect Next.js and the root pnpm workspace lockfile.
+
+For newsletter setup, add the six [environment variables](apps/web/.env.example)
+to the Vercel project. Keep the template blank. See the [Mailgun setup guide](apps/web/NEWSLETTER.md)
+for list permissions and confirmation tests.
