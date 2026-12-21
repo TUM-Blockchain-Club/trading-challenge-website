@@ -1,3 +1,4 @@
+import { NewsletterDialog } from "./newsletter-dialog";
 import Image from "next/image";
 import { clubLinks, faqs, organizerName } from "@/lib/content";
 
@@ -27,10 +28,10 @@ export function FinalSections() {
           <p className="market-label mb-3">Trading Challenge 2027</p>
           <h2 className="market-title">Registration</h2>
           <p className="mt-5 max-w-[42ch] text-pretty leading-relaxed text-white/75 md:text-lg">
-            Registration hasn’t opened yet. Join the {organizerName} newsletter for updates. You’ll still need to register here when entries open.
+            Registration hasn’t opened yet. Sign up for email updates to hear when entries open.
           </p>
-          <a href={clubLinks.newsletter} className="market-action group mt-7">
-            Join the newsletter
+          <a href={clubLinks.newsletter} aria-haspopup="dialog" aria-controls="newsletter" className="market-action group mt-7">
+            Get registration updates
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
               <path d="M3 13 13 3M4 3h9v9" />
             </svg>
@@ -41,6 +42,8 @@ export function FinalSections() {
             className="market-drawing w-full mix-blend-screen" />
         </div>
       </section>
+
+      <NewsletterDialog />
 
       <footer className="border-t border-(--line) bg-(--carbon)">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-(--gutter) py-6 text-sm text-white/70">

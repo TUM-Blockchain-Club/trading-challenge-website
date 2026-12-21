@@ -164,7 +164,7 @@ export function SiteHeader() {
         </div>
 
         <a
-          href="#register"
+          href="#register" aria-haspopup="dialog" aria-controls="newsletter"
           aria-current={active === "#register" ? "location" : undefined}
           onClick={() => setOpen(false)}
           className={cn(styles.register, "group")}

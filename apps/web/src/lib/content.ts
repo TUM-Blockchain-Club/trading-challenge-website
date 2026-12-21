@@ -8,6 +8,7 @@ export const finaleIntro =
 
 export const clubLinks = {
   website: "https://www.tum-blockchain.com/",
+  privacy: "https://drive.google.com/file/d/1TcXdGF5jARyVKreqJ4ht3Q2ICGOEuyPt/view",
   newsletter: "https://www.tum-blockchain.com/#newsletter",
   partnership: "mailto:trading@tum-blockchain.com?subject=Trading%20Challenge%202027%20partnership%20inquiry",
   imprint: "https://www.tum-blockchain.com/imprint",

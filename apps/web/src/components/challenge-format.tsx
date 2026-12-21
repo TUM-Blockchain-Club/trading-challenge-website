@@ -62,7 +62,13 @@ export function ChallengeFormat() {
           return (
             <li key={item.phase}>
               {"href" in item ? (
-                <a className={styles.row} href={item.href}>{label}</a>
+                <a
+                  className={styles.row} href={item.href}
+                  aria-haspopup={item.href === "#register" ? "dialog" : undefined}
+                  aria-controls={item.href === "#register" ? "newsletter" : undefined}
+                >
+                  {label}
+                </a>
               ) : (
                 <button type="button" className={styles.row} aria-controls={id}
                   aria-pressed={preview === item.preview} onClick={() => show(item.preview)}>
