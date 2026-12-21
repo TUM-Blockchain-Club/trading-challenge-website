@@ -14,10 +14,6 @@ export function ChallengeSections() {
         <ChallengeFormat />
       </SectionShell>
 
-      <SectionShell id="scoring" eyebrow="Scoring · Simulated example" title="Which portfolio wins?">
-        <ScoringDemo />
-      </SectionShell>
-
       <SectionShell eyebrow="University outreach" title="Who it’s for">
         <div id="audience" className={`market-frame ${styles.grid}`}>
           {participants.map((track) => (
@@ -26,6 +22,10 @@ export function ChallengeSections() {
             </AudienceCard>
           ))}
         </div>
+      </SectionShell>
+
+      <SectionShell id="scoring" eyebrow="Scoring · Simulated example" title="Which portfolio wins?">
+        <ScoringDemo />
       </SectionShell>
     </>
   );
