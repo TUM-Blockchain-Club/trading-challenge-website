@@ -18,14 +18,16 @@ function subscribeToMotion(update: () => void) {
 }
 
 // Both leading edges use the same return scale. Receding lines are decorative.
-const series = portfolios.map(({ name, closes }, i) => {
+const series = portfolios.map(({ name, closes }) => {
   const values = [100, ...closes];
   const points = values.map((value, j) => x(j).toFixed(2) + "," + y(value).toFixed(2));
+  // Steady recedes upward and inward so the dotted rows clear the bull divider.
+  const steady = name === "Steady";
   const contours = Array.from({ length: 32 }, (_, k) => {
     const depth = (k + 1) / 32;
     return values.map((v, j) => {
-      const px = x(j) + depth * (j - last / 2) * 5;
-      const py = y(v) + depth * ((i ? -108 : 108) + (v - 106) * 5);
+      const px = x(j) + depth * (j - last / 2) * (steady ? -2 : 5);
+      const py = y(v) + depth * ((steady ? -108 : 108) + (v - 106) * 5);
       return px.toFixed(1) + "," + py.toFixed(1);
     }).join(" ");
   });
@@ -40,19 +42,22 @@ function PortfolioPanel({ index, day }: { index: number; day: number }) {
   return (
     <div className={square ? styles.momentum : styles.steady}
       style={{ "--position": position, "--level": y(close) / 3 + "%" } as CSSProperties}>
-      <svg aria-hidden="true" viewBox="0 0 240 300" preserveAspectRatio="none" className={styles.plot}>
-        <g fill="none" stroke="currentColor" strokeLinejoin="round">
-          <g strokeWidth=".85" strokeDasharray={square ? undefined : "1 3"} strokeLinecap="round">
-            {contours.map((line, i) => (
-              <polyline key={i} points={line} opacity={.58 - i * .013} />
-            ))}
+      <div className={styles.chart} aria-hidden="true">
+        <svg viewBox="0 0 240 300" preserveAspectRatio="none" className={styles.plot}>
+          <g fill="none" stroke="currentColor" strokeLinejoin="round">
+            <g strokeWidth=".85" strokeDasharray={square ? undefined : "1 3"} strokeLinecap="round">
+              {contours.map((line, i) => (
+                <polyline key={i} points={line} opacity={.58 - i * .013}
+                  strokeDashoffset={!square && i % 2 ? 2 : undefined} />
+              ))}
+            </g>
+            <polyline points={points.join(" ")} strokeWidth="2" opacity=".32" vectorEffect="non-scaling-stroke" />
+            <polyline className={styles.trace} points={points.join(" ")} strokeWidth="2.25" vectorEffect="non-scaling-stroke" />
           </g>
-          <polyline points={points.join(" ")} strokeWidth="2" opacity=".32" vectorEffect="non-scaling-stroke" />
-          <polyline className={styles.trace} points={points.join(" ")} strokeWidth="2.25" vectorEffect="non-scaling-stroke" />
-        </g>
-      </svg>
-      <span className={styles.guide} aria-hidden="true" />
-      <span className={styles.cursor} aria-hidden="true" />
+        </svg>
+        <span className={styles.guide} />
+        <span className={styles.cursor} />
+      </div>
       <div className={styles.readout}>
         <span className={styles.key}><span>{name}</span></span>
         <span className="sr-only">Cumulative return on day {day}</span>

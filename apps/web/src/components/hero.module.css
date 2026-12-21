@@ -149,6 +149,11 @@
 
 .steady::after { left: -4px; }
 
+.chart {
+  position: absolute;
+  inset: 0;
+}
+
 .plot {
   position: absolute;
   inset: var(--plot-offset) 0 auto;
@@ -172,7 +177,8 @@
 }
 .key { display: flex; align-items: center; gap: .5rem; text-transform: uppercase; }
 .key::before, .cursor { content: ""; width: .56rem; height: .56rem; background: currentColor; }
-.trace { clip-path: inset(0 calc(100% - var(--position)) 0 0); }
+/* The guide and cursor are positioned relative to the entire SVG viewport. */
+.trace { clip-path: inset(0 calc(100% - var(--position)) 0 0) view-box; }
 
 .guide {
   position: absolute;
@@ -321,6 +327,8 @@
 @media (width < 35rem) {
   .hero { --gutter: clamp(.5rem, (100% - 15.5rem) / 2, 1.25rem); }
   .momentum, .steady { --plot-offset: 7%; }
+  /* Clear the enlarged bull's cheek at the start of the Steady trace. */
+  .steady .chart { left: .375rem; }
 }
 
 @media (width < 48rem), (height < 35rem) {
