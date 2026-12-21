@@ -22,7 +22,7 @@ The hero pairs this render with the Momentum and Steady panels. The selected day
 
 ## [Point-cloud bull](public/point-bull.webp)
 
-The registration panel reveals this image from right to left as the visitor scrolls. Reduced motion shows the complete image immediately.
+When the Registration bull enters view, particles settle along its contours from tail to horns. A glint crosses its eye at the end of the 2.8-second animation. Click, tap or activate the bull with the keyboard to replay it. Reduced motion shows the complete image immediately without a replay control.
 
 ### Generation prompt
 

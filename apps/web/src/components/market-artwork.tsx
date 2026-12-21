@@ -1,21 +1,15 @@
 "use client";
 
 import { useInView } from "motion/react";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { portfolios, sampleCloses } from "@/lib/simulation";
+import { useMotionPreference } from "./use-motion-preference";
 import styles from "./hero.module.css";
 
 const last = sampleCloses.length;
 const x = (n: number) => 12 + n * 212 / last;
 const y = (close: number) => 207 - (close - 100) * 8.15;
 const change = (close: number) => `${close >= 100 ? "+" : ""}${(close - 100).toFixed(1)}%`;
-const motionPreference = () => window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function subscribeToMotion(update: () => void) {
-  const preference = motionPreference();
-  preference.addEventListener("change", update);
-  return () => preference.removeEventListener("change", update);
-}
 
 // Both leading edges use the same return scale. Receding lines are decorative.
 const series = portfolios.map(({ name, closes }) => {
@@ -70,7 +64,7 @@ function PortfolioPanel({ index, day }: { index: number; day: number }) {
 export function MarketArtwork({ children }: { children: ReactNode }) {
   const artwork = useRef<HTMLElement>(null);
   const visible = useInView(artwork);
-  const reducedMotion = useSyncExternalStore(subscribeToMotion, () => motionPreference().matches, () => false);
+  const reducedMotion = useMotionPreference();
   const [paused, setPaused] = useState(false);
   const [session, setSession] = useState(1);
   const day = reducedMotion ? last : session;
