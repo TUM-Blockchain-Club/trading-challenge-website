@@ -1,0 +1,44 @@
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog {
+  width: min(32rem, 100% - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overscroll-behavior: contain;
+  color: var(--warm-white);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color-scheme: dark;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.dialog input:not([hidden]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  margin-top: .375rem;
+  padding-inline: .75rem;
+  background: var(--carbon);
+  border: 1px solid rgb(247 244 239 / 35%);
+  font-size: 1rem;
+}
+
+.dialog input:focus {
+  outline: 2px solid var(--steady);
+  outline-offset: -2px;
+}
+
+.dialog input::placeholder {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.dialog button:enabled {
+  cursor: pointer;
+}

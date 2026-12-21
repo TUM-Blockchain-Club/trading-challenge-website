@@ -1,0 +1,111 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 4rem clamp(.75rem, 3vw, 3rem);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  color: var(--warm-white);
+  overscroll-behavior: contain;
+}
+
+.dialog[open] {
+  display: flex;
+}
+
+.dialog::backdrop {
+  background: rgb(4 4 6 / 86%);
+  backdrop-filter: blur(1rem);
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 120rem, max(14rem, (100dvh - 8rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  background: black;
+  box-shadow: 0 0 0 1px var(--line), 0 1rem 5rem rgb(0 0 0 / 40%);
+}
+
+.stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.toolbar {
+  position: absolute;
+  inset: auto 0 calc(100% + .5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  font-size: clamp(.875rem, 1.5vw, 1.25rem);
+  font-weight: 550;
+  letter-spacing: -.025em;
+}
+
+.close,
+.play {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background .2s, color .2s;
+}
+
+.close {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(247 244 239 / 35%);
+}
+
+.close:hover {
+  color: var(--void);
+  background: var(--warm-white);
+}
+
+.play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: clamp(3rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  color: var(--void);
+  background: var(--warm-white);
+}
+
+.play:hover {
+  background: var(--momentum);
+}
+
+.error {
+  position: absolute;
+  inset: 0;
+  background: var(--panel);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: .875rem;
+}
+
+.error a {
+  padding: .75rem;
+  color: var(--momentum);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .stage {
+    animation: enter .2s ease-out;
+  }
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(.5rem); }
+  }
+}

@@ -34,7 +34,9 @@ standard workflows change.
 │   └── README.md             # Context index and known content conflicts
 ├── apps/
 │   └── web/                  # Next.js landing website deployed to Vercel
+│       ├── ARTWORK.md        # Market grid bull renders and generation prompts
 │       ├── public/brand/     # Approved TBC marks and provenance
+│       ├── public/film/      # Self-hosted introduction, poster and English captions
 │       ├── public/venue/     # Audimax photos, maps and attribution
 │       └── src/
 │           ├── app/          # Route, metadata, fonts, and global design tokens
@@ -61,9 +63,11 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - The subject is the TBC Trading Challenge. The audience is student,
   discretionary, and systematic traders; the landing page's job is to explain
   the competition credibly and drive registration interest.
-- The hero is the design baseline for the whole site: near-black trading-screen
-  surfaces, signal red and TBC violet light on a black chrome market bull,
-  solid warm-white type and prominent event dates. Avoid gradients on text.
+- Use the Market grid throughout. On desktop a chrome bull sits between two
+  portfolio plots in a 3 / 6 / 3 split, above two equal text columns. On phones
+  the title comes first. Keep near-black surfaces, solid warm-white headings,
+  red and violet light, 1px rules and the 24px graph grid in the artwork.
+  Keep Momentum rose with square markers and Steady violet with circles.
 - Use Montserrat for display/body copy and IBM Plex Mono for market data,
   labels, and utility text. Keep the interface editorial and precise rather
   than resembling a generic crypto dashboard.
@@ -115,13 +119,19 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - `apps/web/src/components/ui/candlestick-chart.tsx` renders the interactive format chart with 21 simulated daily candles, line view, playback and a keyboard-accessible day slider. The original strategy trace is retained in `apps/web/src/components/strategy-chart.tsx` for future use.
 - `challenge-sections.tsx`, `prizes-judging.tsx`, `partners.tsx`, and
   `final-sections.tsx` contain the remaining page sections.
-- The compact static footer contains the white emblem, organizer name, copyright, imprint and a back-to-top link. Registration points visitors to the club’s existing newsletter form until entries open. A newsletter subscription does not enter the competition.
-- The hero pairs `public/market-bull.webp` (original generated artwork) with the trading and finale dates, Register and Partner with us. The countdown uses Munich calendar days. Keep the partnership email and club links in `src/lib/content.ts`.
-- The format timeline follows the hero. `scoring-demo.tsx` compares two simulated portfolios using `src/lib/simulation.ts`. The daily Sharpe example is illustrative. Official scoring rules remain open.
-- The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar). Desktop groups the TBC emblem, section links and Register button in one centered notch. Below 64rem, one compact notch contains the emblem, section menu and Register link. Keep 44px touch targets, the active section indicator and Escape dismissal. Global scroll padding handles the fixed header offset.
+- The compact static footer contains the white emblem, organizer name, copyright, imprint and a back-to-top link. A newsletter subscription does not enter the competition.
+- Register links open the shared native dialog in `newsletter-dialog.tsx`. Keep first name, last name, school and email. `school-field.tsx` searches `src/lib/schools.ts` locally and also accepts unlisted names.
+- The [newsletter setup](apps/web/NEWSLETTER.md) covers the optional Mailgun double opt-in routes in `src/app/api/newsletter/`. Until configured, keep the general club newsletter link available and do not send form data. Run `node --test apps/web/tests/*.mjs` with Node 24+ for search and mail tests.
+- `hero.tsx` and `market-artwork.tsx` pair `public/grid-bull.webp` with the trading and finale dates, Register and Partner with us. Registration uses `public/point-bull.webp`. See [artwork notes](apps/web/ARTWORK.md). Keep the partnership email and club links in `src/lib/content.ts`.
+- `market-artwork.tsx` automatically loops the two hero charts while visible. Each day lasts 350 ms with a 2.4-second hold on day 21. The artwork itself toggles pause and resume. Reduced motion shows the final day. Keep the hero free of a separate control bar.
+- `trading-day.tsx` shares a day between the format chart and the scoring demo independently of the hero. Both start on day 21 and advance on request. Seeking pauses playback. `use-chart-scrub.ts` separates horizontal scrubbing from vertical scrolling.
+- `challenge-format.tsx` swaps the trading chart and credited Audimax photograph. Its calendar preserves the gap between March 21 and April 3. The format countdown uses Munich calendar days.
+- `scoring-demo.tsx` uses `src/lib/simulation.ts` for cumulative returns, daily changes and rankings. Keep the day 21 table separate from the selected day. The daily Sharpe example is illustrative. Official scoring rules remain open.
+- The fixed header in `site-header.tsx` and `site-header.module.css` adapts [Adaptive Notch](https://21st.dev/@arunachalam/components/adaptive-notch-navigation-bar) to the Market grid. It uses shared rules, an animated rose square and a Watch film link. Below 64rem the compact notch keeps the emblem, menu and Register visible. The menu contains the film link. Preserve 44px controls, active state, Escape dismissal and the fixed header offset.
+- The film poster below the hero and the Watch film link open `?video=challenge-introduction`. `challenge-film.tsx` uses a native dialog and video controls. Direct visits open paused. Load the MP4 only when opening the player and release it on close. Keep the 48-second film, captions and poster in `apps/web/public/film/` in sync. See [production notes](apps/web/ARTWORK.md#introduction-film).
 - `venue.tsx` links to Google Maps and [TUM room 0509.EG.980](https://nav.tum.de/room/0509.EG.980). `venue-views.tsx` pairs manual photo controls with Munich and campus map views. Preserve the 4:3 map extent, marker coordinates and visible credits. See `apps/web/public/venue/README.md`.
-- Audience cards use compact icon-and-text rows.
-- Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. The university outreach cards pair each audience description with its own icon. Use at least 14px for visible interface text.
+- Audience columns use technical illustrations from `audience-drawing.tsx`. The wireframe cup in `prizes-judging.tsx` accompanies the sponsorship goal.
+- Use direct public copy. State participation goals as goals, and describe unannounced details by their current status. Avoid “planning” and “expecting” language. Keep the full landing-page layout and trim repetition within sections. Use at least 14px for visible interface text.
 
 ## Commands
 
