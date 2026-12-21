@@ -161,8 +161,8 @@ export function CandlestickChart() {
           style={{ "--progress": progress * 100 + "%" } as CSSProperties} />
         <span className="shrink-0 font-mono text-sm text-white/80 uppercase">{date}</span>
       </div>
-      <dl className="mt-4 grid grid-cols-4 gap-1 font-mono text-sm">
-        {fields.map(key => <div key={key} className="flex flex-col gap-x-2 last:text-right @min-[460px]:flex-row @min-[460px]:last:justify-end">
+      <dl className="mt-4 grid grid-cols-2 gap-2 font-mono text-sm @min-[232px]:grid-cols-4 @min-[232px]:gap-1">
+        {fields.map(key => <div key={key} className="flex flex-col gap-x-2 last:text-right @max-[232px]:even:text-right @min-[460px]:flex-row @min-[460px]:last:justify-end">
           <dt className="text-(--muted) uppercase">{key}</dt>
           <dd className="text-white/90">{point[key].toFixed(2)}</dd>
         </div>)}
