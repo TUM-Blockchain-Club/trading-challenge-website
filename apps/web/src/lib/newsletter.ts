@@ -5,12 +5,13 @@ const consentTextVersion = "trading-challenge-updates-v1";
 const lifetime = 48 * 60 * 60 * 1000;
 
 export function newsletterConfig() {
-  const {
-    MAILGUN_API_KEY: apiKey, MAILGUN_DOMAIN: domain, NEWSLETTER_FROM: from,
-    TRADING_NEWSLETTER_LIST: list, TRADING_NEWSLETTER_ORIGIN: origin,
-    TRADING_NEWSLETTER_SECRET: secret,
-  } = process.env;
-  if (!apiKey || !domain || !from || !list || !secret || secret.length < 32 || !origin) return null;
+  const apiKey = process.env.MAILGUN_API_KEY?.trim();
+  const domain = process.env.MAILGUN_DOMAIN?.trim();
+  const from = process.env.NEWSLETTER_FROM?.trim();
+  const list = process.env.TRADING_NEWSLETTER_LIST?.trim();
+  const secret = process.env.TRADING_NEWSLETTER_SECRET;
+  const origin = process.env.TRADING_NEWSLETTER_ORIGIN?.trim().replace(/\/$/, "");
+  if (!apiKey || !domain || !from || !list || !secret || secret.trim().length < 32 || !origin) return null;
   if (!URL.canParse(origin) || new URL(origin).origin !== origin || !origin.startsWith("https://")) return null;
   return { apiKey, domain, from, list, origin, secret };
 }

@@ -27,9 +27,14 @@ in apps/web/.env.local so Next loads them directly.
 | TRADING_NEWSLETTER_SECRET | Independent, randomly generated secret of at least 32 characters |
 | TRADING_NEWSLETTER_ORIGIN | Canonical HTTPS site origin without a trailing slash |
 
-GET /api/newsletter reports availability for the current origin. Without the
-configuration, POST returns 503 and no mail is sent. The existing club
-newsletter remains available separately.
+After changing Vercel settings, deploy the TUM Blockchain project
+`trading-challenge-website` again. Open `/#newsletter` on the canonical site
+to go straight to the form. GET /api/newsletter reports availability for the
+current origin without sending mail. A configured deployment on an alternate
+host returns the public signup URL instead of accepting details there.
+Without configuration, POST returns 503 and the dialog offers the general
+club newsletter. The independent `trading-challenge-website-web` deployment
+does not inherit TUM Blockchain's settings.
 
 ## Signup and confirmation
 
@@ -37,7 +42,7 @@ newsletter remains available separately.
    The website field is a bot trap. The route sends a plain-text email via
    [Mailgun EU](https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun/messages/post-v3--domain-name--messages).
 2. The encrypted token carries the fields for 48 hours. GET /api/newsletter/confirm
-   displays a confirmation button. Only POST adds the member to the
+   displays a confirmation button. GET and HEAD are read-only. Only POST adds the member to the
    [Mailgun list](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/mailing-lists).
    The member address and name are accompanied by firstName, lastName, school,
    source and double opt-in timestamps and consent version in member variables.

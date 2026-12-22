@@ -1,14 +1,19 @@
 import { newsletterConfig, parseSignup, sendConfirmation } from "@/lib/newsletter";
 
 export function GET(request: Request) {
-  const enabled = newsletterConfig()?.origin === new URL(request.url).origin;
-  return Response.json({ enabled }, { headers: { "Cache-Control": "no-store" } });
+  const config = newsletterConfig();
+  const enabled = config?.origin === new URL(request.url).origin;
+  // Direct alternate hosts to the public form before collecting any information.
+  const signupUrl = config && !enabled ? config.origin + "/#newsletter" : undefined;
+  return Response.json({ enabled, signupUrl }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {
   const config = newsletterConfig();
   if (!config) return new Response(null, { status: 503 });
-  if (request.headers.get("origin") !== config.origin) return new Response(null, { status: 403 });
+  if (request.headers.get("origin") !== config.origin || new URL(request.url).origin !== config.origin) {
+    return new Response(null, { status: 403 });
+  }
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
     return new Response(null, { status: 415 });
   }

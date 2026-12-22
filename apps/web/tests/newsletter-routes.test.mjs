@@ -82,3 +82,27 @@ test("incomplete settings, invalid input, bot fields and cross-site requests sen
   assert.equal((await post(fields)).status, 503);
   assert.equal(requests.length, 0);
 });
+
+test("allow one trailing slash and direct aliases to the configured HTTPS signup page", async t => {
+  const requests = setup(t);
+  process.env.TRADING_NEWSLETTER_ORIGIN = " " + origin + "/\n";
+  const available = signup.GET(new Request(endpoint));
+  assert.equal(available.headers.get("cache-control"), "no-store");
+  assert.deepEqual(await available.json(), { enabled: true });
+  const alias = "https://preview.example.org/api/newsletter";
+  assert.deepEqual(await signup.GET(new Request(alias)).json(), {
+    enabled: false,
+    signupUrl: origin + "/#newsletter",
+  });
+  const response = await signup.POST(new Request(alias, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin },
+    body: JSON.stringify(fields),
+  }));
+  assert.equal(response.status, 403);
+  for (const invalid of ["http://example.org", origin + "/newsletter", "https://user@example.org", ""]) {
+    process.env.TRADING_NEWSLETTER_ORIGIN = invalid;
+    assert.deepEqual(await signup.GET(new Request(endpoint)).json(), { enabled: false });
+  }
+  assert.equal(requests.length, 0);
+});
