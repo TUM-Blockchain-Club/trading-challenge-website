@@ -30,8 +30,8 @@ async function confirmation(request: Request) {
   const signup = readConfirmation(config, new URL(request.url).searchParams.get("token"));
   if (!signup) return page(400, "Invalid or expired link", "Request a new link from the newsletter form.");
 
-  // Email security scanners may follow links automatically. Require a deliberate submission.
-  if (request.method === "GET") {
+  // Next also invokes GET for HEAD. Mail scanners can issue either request.
+  if (request.method !== "POST") {
     return page(200, "Confirm your subscription", "Get Trading Challenge 2027 updates by email. You’ll still need to register separately to compete.", true);
   }
   try {
