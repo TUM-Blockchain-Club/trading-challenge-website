@@ -20,8 +20,8 @@ in apps/web/.env.local so Next loads them directly.
 
 | Variable | Purpose |
 | --- | --- |
-| MAILGUN_API_KEY | Mailgun EU access to send messages and manage list members |
-| MAILGUN_DOMAIN | Verified sending domain |
+| MAILGUN_API_KEY | Raw Mailgun EU API key with permission to send messages and manage list members |
+| MAILGUN_DOMAIN | Verified sending domain only, without a scheme, path or email address |
 | NEWSLETTER_FROM | Approved sender name and address |
 | TRADING_NEWSLETTER_LIST | Dedicated Challenge mailing list address |
 | TRADING_NEWSLETTER_SECRET | Independent, randomly generated secret of at least 32 characters |
@@ -36,6 +36,23 @@ host returns the public signup URL instead of accepting details there.
 Without configuration, POST returns 503 and the dialog offers the general
 club newsletter. The independent `trading-challenge-website-web` deployment
 also offers the official form link without collecting details or needing credentials.
+
+## Troubleshooting email delivery
+
+On the canonical host, GET /api/newsletter checks the [Mailgun EU sending domain](https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun/domains/get-v4-domains--name-).
+Each server shares the result for one minute. Invalid authentication, a missing
+domain or an inactive domain disables the form. A domain lookup timeout or
+forbidden read leaves the send attempt available. An enabled form alone does
+not verify delivery or list membership.
+
+In the [production logs](https://vercel.com/tumblockchains-projects/trading-challenge-website/logs),
+search for `Newsletter Mailgun`. The app logs only the operation (`domain`, `send`
+or `subscribe`) and a status or failure category. For a failed `send`, check
+the raw API key for 401, its sending permission for 403, the verified domain
+and EU region for 404, and the sender address and message fields for 400.
+For 429, 5xx or a timeout, check provider availability and limits before retrying.
+List settings affect only the later `subscribe` operation. Do not rotate
+the confirmation secret to troubleshoot a send failure.
 
 ## Signup and confirmation
 

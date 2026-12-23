@@ -4,14 +4,20 @@ const source = "trading-challenge-2027";
 const consentTextVersion = "trading-challenge-updates-v1";
 const lifetime = 48 * 60 * 60 * 1000;
 
+// Values pasted into a hosting dashboard can retain the outer quotes from .env.
+function setting(value: string | undefined) {
+  return value?.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+}
+
 export function newsletterConfig() {
-  const apiKey = process.env.MAILGUN_API_KEY?.trim();
-  const domain = process.env.MAILGUN_DOMAIN?.trim();
-  const from = process.env.NEWSLETTER_FROM?.trim();
-  const list = process.env.TRADING_NEWSLETTER_LIST?.trim();
+  const apiKey = setting(process.env.MAILGUN_API_KEY)?.replace(/^api:/, "").trim();
+  const domain = setting(process.env.MAILGUN_DOMAIN)?.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+  const from = setting(process.env.NEWSLETTER_FROM);
+  const list = setting(process.env.TRADING_NEWSLETTER_LIST);
   const secret = process.env.TRADING_NEWSLETTER_SECRET;
-  const origin = process.env.TRADING_NEWSLETTER_ORIGIN?.trim().replace(/\/$/, "");
+  const origin = setting(process.env.TRADING_NEWSLETTER_ORIGIN)?.replace(/\/$/, "");
   if (!apiKey || !domain || !from || !list || !secret || secret.trim().length < 32 || !origin) return null;
+  if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(domain) || /\s/.test(apiKey)) return null;
   if (!URL.canParse(origin) || new URL(origin).origin !== origin || !origin.startsWith("https://")) return null;
   return { apiKey, domain, from, list, origin, secret };
 }
@@ -67,23 +73,74 @@ export function readConfirmation(config: Config, token: string | null) {
   }
 }
 
-async function mailgun(config: Config, path: string, fields: Record<string, string>) {
-  const body = new FormData();
-  for (const [key, value] of Object.entries(fields)) body.set(key, value);
-  const response = await fetch(`https://api.eu.mailgun.net/v3/${path}`, {
-    method: "POST",
-    headers: { Authorization: `Basic ${Buffer.from("api:" + config.apiKey).toString("base64")}` },
-    body,
-    signal: AbortSignal.timeout(8000),
-    redirect: "error",
-  });
-  if (!response.ok) throw new Error("Mailgun request failed");
+export class NewsletterUnavailable extends Error {}
+
+async function mailgun(config: Config, operation: "domain" | "send" | "subscribe", fields?: Record<string, string>) {
+  const paths = {
+    domain: `v4/domains/${encodeURIComponent(config.domain)}`,
+    send: `v3/${encodeURIComponent(config.domain)}/messages`,
+    subscribe: `v3/lists/${encodeURIComponent(config.list)}/members`,
+  };
+  let body: FormData | undefined;
+  if (fields) {
+    body = new FormData();
+    for (const [key, value] of Object.entries(fields)) body.set(key, value);
+  }
+  let response: Response;
+  try {
+    response = await fetch(`https://api.eu.mailgun.net/${paths[operation]}`, {
+      method: body ? "POST" : "GET",
+      headers: { Authorization: `Basic ${Buffer.from("api:" + config.apiKey).toString("base64")}` },
+      body,
+      signal: AbortSignal.timeout(body ? 8000 : 2500),
+      cache: "no-store",
+      redirect: "error",
+    });
+  } catch (error) {
+    // Provider bodies, URLs and exception messages can contain subscriber or account details.
+    console.error("Newsletter Mailgun", operation, error instanceof Error && error.name === "TimeoutError" ? "timeout" : "network");
+    throw new Error("Mailgun request failed");
+  }
+  if (!response.ok) {
+    console.error("Newsletter Mailgun", operation, response.status);
+    if (response.status === 401 || response.status === 404 || (operation !== "domain" && response.status === 403)) {
+      throw new NewsletterUnavailable();
+    }
+    throw new Error("Mailgun request failed");
+  }
+  return response;
+}
+
+async function checkDomain(config: Config) {
+  try {
+    const response = await mailgun(config, "domain");
+    const { domain } = await response.json();
+    if (domain?.state && domain.state !== "active") {
+      console.error("Newsletter Mailgun", "domain", "inactive");
+      return false;
+    }
+    return true;
+  } catch (error) {
+    // A restricted key may lack domain-read access. Transient lookup errors also
+    // do not establish that sending is unavailable.
+    return !(error instanceof NewsletterUnavailable);
+  }
+}
+
+// Coalesce concurrent opens and keep only a short-lived result on this server.
+let domainCheck: { domain: string; expires: number; result: Promise<boolean> } | undefined;
+
+export function sendingAvailable(config: Config) {
+  if (!domainCheck || domainCheck.domain !== config.domain || domainCheck.expires <= Date.now()) {
+    domainCheck = { domain: config.domain, expires: Date.now() + 60_000, result: checkDomain(config) };
+  }
+  return domainCheck.result;
 }
 
 export function sendConfirmation(config: Config, signup: Signup) {
   const link = new URL("/api/newsletter/confirm", config.origin);
   link.searchParams.set("token", seal(config, signup));
-  return mailgun(config, `${encodeURIComponent(config.domain)}/messages`, {
+  return mailgun(config, "send", {
     to: signup.email,
     from: config.from,
     subject: "Confirm your Trading Challenge 2027 updates",
@@ -100,7 +157,7 @@ export function sendConfirmation(config: Config, signup: Signup) {
 export function subscribe(config: Config, confirmed: NonNullable<ReturnType<typeof readConfirmation>>) {
   const { email, firstName, lastName, school, requestedAt } = confirmed;
   const confirmedAt = new Date().toISOString();
-  return mailgun(config, `lists/${encodeURIComponent(config.list)}/members`, {
+  return mailgun(config, "subscribe", {
     address: email,
     name: `${firstName} ${lastName}`,
     subscribed: "true",

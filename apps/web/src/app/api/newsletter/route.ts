@@ -1,10 +1,11 @@
-import { newsletterConfig, parseSignup, sendConfirmation } from "@/lib/newsletter";
+import { newsletterConfig, NewsletterUnavailable, parseSignup, sendConfirmation, sendingAvailable } from "@/lib/newsletter";
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const config = newsletterConfig();
-  const enabled = config?.origin === new URL(request.url).origin;
+  const canonical = config?.origin === new URL(request.url).origin;
+  const enabled = canonical && await sendingAvailable(config);
   // Direct alternate hosts to the public form before collecting any information.
-  const signupUrl = config && !enabled ? config.origin + "/#newsletter" : undefined;
+  const signupUrl = config && !canonical ? config.origin + "/#newsletter" : undefined;
   return Response.json({ enabled, signupUrl }, { headers: { "Cache-Control": "no-store" } });
 }
 
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   try {
     await sendConfirmation(config, signup);
     return new Response(null, { status: 202 });
-  } catch {
-    return new Response(null, { status: 502 });
+  } catch (error) {
+    return new Response(null, { status: error instanceof NewsletterUnavailable ? 503 : 502 });
   }
 }
