@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { clubLinks, navigation, notificationLabel, organizerName } from "@/lib/content";
+import { clubLinks, navigation, notificationHref, notificationLabel, organizerName } from "@/lib/content";
 import styles from "./site-header.module.css";
 
 const sections = [{ label: "Overview", href: "#top" }, ...navigation] as const;
@@ -120,7 +120,7 @@ export function SiteHeader() {
         </a>
 
         <a
-          href="#register"
+          href={notificationHref}
           aria-haspopup="dialog"
           aria-controls="newsletter"
           aria-current={active === "#register" ? "location" : undefined}

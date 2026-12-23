@@ -1,7 +1,7 @@
 import { NewsletterDialog } from "./newsletter-dialog";
 import { RegistrationBull } from "./registration-bull";
 import Image from "next/image";
-import { clubLinks, faqs, notificationLabel, organizerName } from "@/lib/content";
+import { clubLinks, faqs, notificationHref, notificationLabel, organizerName } from "@/lib/content";
 
 export function FinalSections() {
   return (
@@ -31,7 +31,7 @@ export function FinalSections() {
           <p className="mt-5 max-w-[42ch] text-pretty leading-relaxed text-white/75 md:text-lg">
             Registration hasn’t opened yet. Sign up for email updates to hear when entries open.
           </p>
-          <a href={clubLinks.newsletter} aria-haspopup="dialog" aria-controls="newsletter" className="market-action group mt-7">
+          <a href={notificationHref} aria-haspopup="dialog" aria-controls="newsletter" className="market-action group mt-7">
             {notificationLabel}
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
               <path d="M3 13 13 3M4 3h9v9" />

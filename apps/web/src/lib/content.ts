@@ -1,5 +1,6 @@
 export const organizerName = "TUM Blockchain";
 export const notificationLabel = "Get notified";
+export const notificationHref = "https://trading.tum-blockchain.com/#newsletter";
 
 export const challengeIntro =
   "Trade with virtual capital for 21 days. Compete for the highest return and the best Sharpe ratio.";
@@ -41,7 +42,7 @@ export const scoring = [
 ] as const;
 
 export const timeline = [
-  { phase: notificationLabel, detail: "We’ll publish entry rules and a signup link here.", state: "Opening TBA", href: "#register" },
+  { phase: notificationLabel, detail: "Get an email when registration opens.", state: "Opening TBA", href: notificationHref },
   { phase: "Trade online", detail: "Start with the same virtual capital as everyone else. Follow both rankings.", state: "March 1–21, 2027", preview: "trading" },
   { phase: "Review", detail: "Organizers check the rankings and contact finalists.", state: "After March 21", href: "#scoring" },
   { phase: "Meet in Munich", detail: finaleIntro, state: "April 3, 2027", date: "2027-04-03", preview: "finale" },

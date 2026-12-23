@@ -28,13 +28,14 @@ in apps/web/.env.local so Next loads them directly.
 | TRADING_NEWSLETTER_ORIGIN | Canonical HTTPS site origin without a trailing slash |
 
 After changing Vercel settings, deploy the TUM Blockchain project
-`trading-challenge-website` again. Open `/#newsletter` on the canonical site
-to go straight to the form. GET /api/newsletter reports availability for the
+`trading-challenge-website` again. Open the [official form](https://trading.tum-blockchain.com/#newsletter)
+to check the deployment. All four Get notified links use this destination
+when copied or opened in another tab. GET /api/newsletter reports availability for the
 current origin without sending mail. A configured deployment on an alternate
 host returns the public signup URL instead of accepting details there.
 Without configuration, POST returns 503 and the dialog offers the general
 club newsletter. The independent `trading-challenge-website-web` deployment
-does not inherit TUM Blockchain's settings.
+also offers the official form link without collecting details or needing credentials.
 
 ## Signup and confirmation
 
@@ -51,6 +52,7 @@ does not inherit TUM Blockchain's settings.
    unsubscribe. Rotating the secret or changing the origin, list or consent
    version invalidates all outstanding links.
 
-Run `node --test apps/web/tests/*.mjs` from the root with Node 24+ for local
-search and mocked mail tests. Before launch, use an approved test recipient
+Run `pnpm build` then `node --test apps/web/tests/*.mjs` from the root with Node 24+
+to check the rendered signup links, local search and mocked mail requests.
+Before launch, use an approved test recipient
 and test list to verify delivery, confirmation, member fields and unsubscribe.

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { useId, useRef, useState } from "react";
-import { timeline } from "@/lib/content";
+import { notificationHref, timeline } from "@/lib/content";
 import { sampleCloses } from "@/lib/simulation";
 import { useTradingDay } from "./trading-day";
 import { CandlestickChart } from "./ui/candlestick-chart";
@@ -64,8 +64,8 @@ export function ChallengeFormat() {
               {"href" in item ? (
                 <a
                   className={styles.row} href={item.href}
-                  aria-haspopup={item.href === "#register" ? "dialog" : undefined}
-                  aria-controls={item.href === "#register" ? "newsletter" : undefined}
+                  aria-haspopup={item.href === notificationHref ? "dialog" : undefined}
+                  aria-controls={item.href === notificationHref ? "newsletter" : undefined}
                 >
                   {label}
                 </a>

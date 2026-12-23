@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { clubLinks, organizerName } from "@/lib/content";
+import { clubLinks, notificationHref, organizerName } from "@/lib/content";
 import { SchoolField } from "./school-field";
 import styles from "./newsletter-dialog.module.css";
 
@@ -59,15 +59,16 @@ function NewsletterForm() {
   }
 
   if (status === "offline") {
+    const formUrl = signupUrl ?? (location.origin !== new URL(notificationHref).origin ? notificationHref : undefined);
     return (
       <div className="mt-5 grid gap-4 text-sm leading-relaxed" role="status">
-        {signupUrl ? (
-          <a className="market-action" href={signupUrl}>Open the Trading Challenge signup form</a>
+        {formUrl ? (
+          <a className="market-action text-center" href={formUrl}>Open the Trading Challenge signup form</a>
         ) : (
-          <>
-            <p>Trading Challenge email updates are temporarily unavailable. Please try again later.</p>
-            <a className="text-(--steady) underline underline-offset-4" href={clubLinks.newsletter}>Join the general {organizerName} newsletter</a>
-          </>
+          <p>Trading Challenge email updates are temporarily unavailable. Please try again later.</p>
+        )}
+        {!signupUrl && (
+          <a className="text-(--steady) underline underline-offset-4" href={clubLinks.newsletter}>Join the general {organizerName} newsletter</a>
         )}
       </div>
     );
