@@ -111,6 +111,10 @@ The 2027 brief is the [Trading Challenge v2 Notion page](https://app.notion.com/
 - Styling: Tailwind CSS.
 - Animation: Motion, imported from `motion/react` in client components or
   `motion/react-client` where compatible with server components.
+- Type checking: `tsc` runs TypeScript 7 from the `@typescript/native` alias. The
+  `typescript` package name points to `@typescript/typescript6` because
+  `typescript-eslint` still needs the TypeScript 6 API. Drop the alias once it
+  supports TypeScript 7.
 - Hosting: Vercel. Configure the Vercel project root directory as `apps/web`.
 - Shared code belongs in `packages/` only after a second consumer makes the
   boundary useful. Avoid premature package extraction.
